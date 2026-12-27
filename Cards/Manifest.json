@@ -1,0 +1,818 @@
+[
+  {
+    "id": 1,
+    "zone": 1,
+    "cat": "romantic",
+    "reveal": "self",
+    "title": "Compliment Check",
+    "prompt": "Share three specific things you find irresistible about your partner right now."
+  },
+  {
+    "id": 2,
+    "zone": 1,
+    "cat": "sensual",
+    "reveal": "pass",
+    "title": "Secret Touch",
+    "prompt": "Without telling your partner why, spend 60 seconds gently massaging their neck and shoulders."
+  },
+  {
+    "id": 3,
+    "zone": 1,
+    "cat": "playful",
+    "reveal": "self",
+    "title": "Staring Contest",
+    "prompt": "30-second staring contest—first to blink or laugh gives the winner a 15-second kiss."
+  },
+  {
+    "id": 4,
+    "zone": 1,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Permission Rule",
+    "prompt": "Until your next turn, your partner must ask 'May I touch you?' before making contact."
+  },
+  {
+    "id": 5,
+    "zone": 2,
+    "cat": "sensual",
+    "reveal": "self",
+    "title": "Two-Minute Kiss",
+    "prompt": "Set the 2-minute timer. Kiss slowly—no rushing, hands above the waist."
+  },
+  {
+    "id": 6,
+    "zone": 2,
+    "cat": "playful",
+    "reveal": "pass",
+    "title": "Wardrobe Tax",
+    "prompt": "Ask your partner to remove one outer layer or accessory—or give you 10 Sparks."
+  },
+  {
+    "id": 7,
+    "zone": 2,
+    "cat": "romantic",
+    "reveal": "self",
+    "title": "Collarbone Trail",
+    "prompt": "Kiss slowly from one side of your partner's collarbone all the way to the other."
+  },
+  {
+    "id": 8,
+    "zone": 2,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Voice Command",
+    "prompt": "Give your partner a calm, confident instruction on how to sit or hold their hands until next turn."
+  },
+  {
+    "id": 9,
+    "zone": 3,
+    "cat": "sensual",
+    "reveal": "self",
+    "title": "Total Stillness",
+    "prompt": "For 3 minutes, your partner stays completely still while you hold, kiss, or massage them."
+  },
+  {
+    "id": 10,
+    "zone": 3,
+    "cat": "playful",
+    "reveal": "pass",
+    "title": "Guided Touch",
+    "prompt": "Guide your partner's hands to show them the exact rhythm and pressure you want for 2 minutes."
+  },
+  {
+    "id": 11,
+    "zone": 3,
+    "cat": "romantic",
+    "reveal": "self",
+    "title": "Three-Minute Devotion",
+    "prompt": "Spend 3 full minutes worshipping your partner with slow kisses anywhere they choose."
+  },
+  {
+    "id": 12,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Blindfolded Sensation",
+    "prompt": "Have your partner close their eyes (or wear a blindfold) for 3 minutes of slow sensory surprises."
+  },
+  {
+    "id": 1798260539748.7239,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Shared Quiet",
+    "prompt": "Each player shares a memory of a quiet moment with their partner, and the other adds a detail they remember."
+  },
+  {
+    "id": 1798260539749.0752,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Listening Bridge",
+    "prompt": "Players take turns describing what they heard from their partner without interrupting, then the listener repeats it back."
+  },
+  {
+    "id": 1798260539749.0598,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Small Gestures",
+    "prompt": "Ask each player to name a tiny action they do for their partner when they are apart."
+  },
+  {
+    "id": 1798260539749.6638,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Unseen Thread",
+    "prompt": "Each player invents a silent signal they could use to show care without words."
+  },
+  {
+    "id": 1798260539751.88,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Words",
+    "prompt": "Players write a short message of appreciation and read it aloud to their partner."
+  },
+  {
+    "id": 1798260539751.7832,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Comfort Pause",
+    "prompt": "Each player describes a pause they took to calm down with their partner."
+  },
+  {
+    "id": 1798260539751.4177,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "A Silent Yes",
+    "prompt": "Players share a moment when they agreed without speaking, then discuss how to recreate that."
+  },
+  {
+    "id": 1798260539751.929,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Warm Glance",
+    "prompt": "Each player describes a look or glance that communicated love or understanding."
+  },
+  {
+    "id": 1798260539751.8193,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Safe Space",
+    "prompt": "Players take turns naming a place or moment where they feel safe with their partner."
+  },
+  {
+    "id": 1798260539751.5503,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Heart's Language",
+    "prompt": "Each player explains a non-verbal way they show affection."
+  },
+  {
+    "id": 1798260539751.9827,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Shared Breath",
+    "prompt": "Players breathe together for a few seconds, focusing on the rhythm they share."
+  },
+  {
+    "id": 1798260539751.4114,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Kind Space",
+    "prompt": "Each player names a kindness they have received from their partner."
+  },
+  {
+    "id": 1798260539751.9797,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Gentle Touch",
+    "prompt": "Players describe a gentle touch that feels comforting, without specifics."
+  },
+  {
+    "id": 1798260539751.666,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Lasting Echo",
+    "prompt": "Players recall a moment that still feels connected, and identify its echo."
+  },
+  {
+    "id": 1798260539751.0273,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Shared Look",
+    "prompt": "Each player describes a shared look or expression that communicates a feeling."
+  },
+  {
+    "id": 1798260631720.4443,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Favorite Memory",
+    "prompt": "What is your favorite memory of us so far?"
+  },
+  {
+    "id": 1798260631720.8088,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "First Impression",
+    "prompt": "What was your first impression of me when we met?"
+  },
+  {
+    "id": 1798260631720.0662,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Perfect Day",
+    "prompt": "Describe your perfect day spent together."
+  },
+  {
+    "id": 1798260631720.5383,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Hidden Talent",
+    "prompt": "What is something you love about me that you don't say often?"
+  },
+  {
+    "id": 1798260631720.152,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gratitude",
+    "prompt": "Name three things you appreciate about me today."
+  },
+  {
+    "id": 1798260631720.4612,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Dream Trip",
+    "prompt": "Where would you love to travel with me someday?"
+  },
+  {
+    "id": 1798260631720.5737,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Love Language",
+    "prompt": "How do you feel most loved by me?"
+  },
+  {
+    "id": 1798260631720.1814,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Comfort",
+    "prompt": "What is your favorite way we comfort each other?"
+  },
+  {
+    "id": 1798260631720.2122,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Inside Joke",
+    "prompt": "What is your favorite inside joke between us?"
+  },
+  {
+    "id": 1798260631721.5518,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Moment",
+    "prompt": "Describe a quiet moment with me that you cherish."
+  },
+  {
+    "id": 1798260631721.6008,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Admiration",
+    "prompt": "What is one quality of mine you admire?"
+  },
+  {
+    "id": 1798260631721.265,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Future",
+    "prompt": "What is something you look forward to doing with me?"
+  },
+  {
+    "id": 1798260631721.6711,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Touch",
+    "prompt": "What is your favorite way I show you physical affection?"
+  },
+  {
+    "id": 1798260631721.6062,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Laughter",
+    "prompt": "When was the last time we made each other laugh?"
+  },
+  {
+    "id": 1798260631721.8381,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Safe Place",
+    "prompt": "How do I make you feel safe?"
+  },
+  {
+    "id": 1798260665672.8748,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Partner's Mirror",
+    "prompt": "Share a small moment today where you noticed your partner's mood matching yours."
+  },
+  {
+    "id": 1798260665672.8318,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Shared Secret",
+    "prompt": "Tell your partner one thing you're grateful for about them, then they guess the reason."
+  },
+  {
+    "id": 1798260665672.1335,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Hand in Hand",
+    "prompt": "Take turns saying one word that describes how you feel right now, while holding hands."
+  },
+  {
+    "id": 1798260665672.024,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Echo Pair",
+    "prompt": "Repeat your partner's last sentence, but say it with a different tone (e.g., happy, sad)."
+  },
+  {
+    "id": 1798260665672.5654,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Twin Flames",
+    "prompt": "Share a simple hobby you both enjoy and why it's fun together."
+  },
+  {
+    "id": 1798260665672.0662,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Double Trouble",
+    "prompt": "List two things you have in common and two things you do differently in a playful way."
+  },
+  {
+    "id": 1798260665672.0718,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Intertwined",
+    "prompt": "Name one way your daily routines have blended together."
+  },
+  {
+    "id": 1798260665672.358,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Paired Up",
+    "prompt": "Choose a color that represents your relationship and share why in 10 words."
+  },
+  {
+    "id": 1798260665672.9692,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Duo Dilemma",
+    "prompt": "Decide together what to have for dinner, but each must suggest one fun option."
+  },
+  {
+    "id": 1798260665672.956,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Connected Hearts",
+    "prompt": "Recall a time when your partner made you laugh recently."
+  },
+  {
+    "id": 1798260665672.9797,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Two of a Kind",
+    "prompt": "Share two favorite things you both love that are silly or niche."
+  },
+  {
+    "id": 1798260665672.6333,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Opposite Sides",
+    "prompt": "Pick a light topic (like favorite ice cream flavor) and explain your choices without arguing."
+  },
+  {
+    "id": 1798260665672.487,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Unified We",
+    "prompt": "Create a new word that means 'us' and define it together."
+  },
+  {
+    "id": 1798260665672.388,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Mirrored Minds",
+    "prompt": "Think of a common object (like a pen) and your partner guesses it with yes/no questions."
+  },
+  {
+    "id": 1798260665672.5764,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Linked Up",
+    "prompt": "Give a high-five and say one thing you'll do tomorrow to support your partner."
+  },
+  {
+    "id": 1798262127264.258,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Inkbound Bond",
+    "prompt": "Draw matching ink cubes; when placed side-by-side they create a permanent link."
+  },
+  {
+    "id": 1798262127264.8142,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Luminous Thread",
+    "prompt": "Thick silver threads flicker between partners, doubling dim when either generates a light effect."
+  },
+  {
+    "id": 1798262127264.375,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Secrets Shared",
+    "prompt": "Each duet picks a secret at the start; clues change enemy strategies throughout the game."
+  },
+  {
+    "id": 1798262127264.4302,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Echo Resonance",
+    "prompt": "Whisper a word aloud; its tone travels back to the partner, granting them a one-time bonus."
+  },
+  {
+    "id": 1798262127264.0854,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Puzzle Partner",
+    "prompt": "Solve two separate puzzles concurrently; completing both reveals a combined treasure."
+  },
+  {
+    "id": 1798262127264.9338,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Role Exchange",
+    "prompt": "After every phase, the partners swap minifigure roles, resetting event triggers."
+  },
+  {
+    "id": 1798262127264.7263,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Crosswalk Sync",
+    "prompt": "Shared overlapping path markers enable instant movement between the two paired tiles."
+  },
+  {
+    "id": 1798262127264.9727,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Bloom Bond",
+    "prompt": "Seasonal flowers open only when both players play a nature card during spring."
+  },
+  {
+    "id": 1798262127264.0513,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Mirror Wave",
+    "prompt": "Reflected images shift oppositely each turn, forming mirrored terrain blocks."
+  },
+  {
+    "id": 1798262127264.873,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Nexus Core",
+    "prompt": "Activate a core card for a moment; it magically cages adjacent cards into mutual control."
+  },
+  {
+    "id": 1798262127264.508,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Rune Fusion",
+    "prompt": "Placement of identical runes on the same square triggers a shared aura effect."
+  },
+  {
+    "id": 1798262127264.2964,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Chain Link",
+    "prompt": "Objects bound by a chain must move identically, enforcing synchronized action."
+  },
+  {
+    "id": 1798262127265.626,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Aura Tap",
+    "prompt": "Touching glow crystals grants each partner a temporary ally of the same class."
+  },
+  {
+    "id": 1798262127265.78,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Knot Seal",
+    "prompt": "Spin a rope until it lands as a knot; a field protects all linked pieces from damage."
+  },
+  {
+    "id": 1798262127265.165,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Fusion Union",
+    "prompt": "Combine two special cards; the result gains doubled stats and resolves conflicts instantly."
+  },
+  {
+    "id": 1798262403060.0217,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Eye Contact",
+    "prompt": "Share a quiet moment looking into each other's eyes"
+  },
+  {
+    "id": 1798262403060.3035,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Memory Thread",
+    "prompt": "Recall and share a small detail from your partner's day"
+  },
+  {
+    "id": 1798262403060.89,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Silent Walk",
+    "prompt": "Take a gentle walk together without speaking, focusing on the rhythm of your steps"
+  },
+  {
+    "id": 1798262403060.2676,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Appreciation Whisper",
+    "prompt": "Whisper a thing you admire about your partner without expecting a response"
+  },
+  {
+    "id": 1798262403060.1638,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Shared Stretch",
+    "prompt": "Sit facing each other and mirror a simple stretch for a few breaths"
+  },
+  {
+    "id": 1798262403060.648,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Check-In Circle",
+    "prompt": "Ask \"How are you, really?\" and listen fully for a full pause"
+  },
+  {
+    "id": 1798262403060.7603,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Cooperative Count",
+    "prompt": "Together, count without speaking over each other, restarting if you speak at once"
+  },
+  {
+    "id": 1798262403060.472,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Soft Touch",
+    "prompt": "Hold hands gently for a short while, focusing on the sensation of connection"
+  },
+  {
+    "id": 1798262403060.568,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Laughter Trigger",
+    "prompt": "Share a silly memory that always makes you both smile"
+  },
+  {
+    "id": 1798262403060.7139,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Patience Pause",
+    "prompt": "Wait silently together for a moment without filling the space with words"
+  },
+  {
+    "id": 1798262403060.9463,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Favorite Thing",
+    "prompt": "Name your partner's favorite small comfort and why it matters to them"
+  },
+  {
+    "id": 1798262403060.5842,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Turn-Talk",
+    "prompt": "Speak about your day then switch without interrupting"
+  },
+  {
+    "id": 1798262403060.2114,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Trust Breath",
+    "prompt": "Sit back-to-back and synchronize your breathing for a moment"
+  },
+  {
+    "id": 1798262403060.7173,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Memory Lane",
+    "prompt": "Describe your first impression of your partner in a few sentences"
+  },
+  {
+    "id": 1798262403060.695,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Agreement",
+    "prompt": "Find a thing you both agree on today, no matter how small"
+  },
+  {
+    "id": 1798262969515.5398,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Echo Chamber Heist",
+    "prompt": "Pairs infiltrate a soundproof facility while sabotaging their own recordings."
+  },
+  {
+    "id": 1798262969515.5566,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Moonlit Tea Party Caper",
+    "prompt": "Nighttime meetup where secrets leak through stolen scents and whispered confessions."
+  },
+  {
+    "id": 1798262969515.8906,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Glitch in the Matrix",
+    "prompt": "Hack into each computer without crashing systems."
+  },
+  {
+    "id": 1798262969515.782,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Valley of Whispers",
+    "prompt": "Teams solve puzzles amid illusionary mazes to claim hidden tokens."
+  },
+  {
+    "id": 1798262969515.8452,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Sky High Rescue",
+    "prompt": "Save a falling cloud from a stormy sky using teamwork and swift punches."
+  },
+  {
+    "id": 1798262969515.1648,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Secret Orchard Swap",
+    "prompt": "Trade barren fruits to reveal a concealed treasure map for both."
+  },
+  {
+    "id": 1798262969515.4243,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Volcano Escape",
+    "prompt": "Dodge a molten tunnel when fire damages one person; the other protects him."
+  },
+  {
+    "id": 1798262969515.837,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Haunted Hallway Lullaby",
+    "prompt": "Face ghostly echoes while singing calming songs to cope with fear."
+  },
+  {
+    "id": 1798262969515.437,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Forest of Echoes",
+    "prompt": "Traverse endless loops and riddles in a thick woods to locate the glowing heart tree."
+  },
+  {
+    "id": 1798262969515.9465,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Arcade Race Against Time",
+    "prompt": "Battle pixel fights, yet shared score displays may cause surprise moves."
+  },
+  {
+    "id": 1798262969515.031,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Frozen Bridge Challenge",
+    "prompt": "Build bridges over an iceberg using breath and imagination for instant collaboration."
+  },
+  {
+    "id": 1798262969515.9568,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Desert Mirage Duel",
+    "prompt": "Deceive shifting sands to hide clues about a buried chest together."
+  },
+  {
+    "id": 1798262969515.6372,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Robot Roulette",
+    "prompt": "Toss dice tipped with mirrors; each result uncovers a flaw about a partner."
+  },
+  {
+    "id": 1798262969515.8547,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Underwater Catacombs",
+    "prompt": "Explore sinking tunnels and avoid floods before sunrise."
+  },
+  {
+    "id": 1798262969515.8967,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Stormflood Defense",
+    "prompt": "Prepare for a sudden flood by strengthening the team to block the water."
+  }
+]

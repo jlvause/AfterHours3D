@@ -1,0 +1,4498 @@
+[
+  {
+    "id": 1,
+    "zone": 1,
+    "cat": "romantic",
+    "reveal": "self",
+    "title": "Compliment Check",
+    "prompt": "Share three specific things you find irresistible about your partner right now."
+  },
+  {
+    "id": 2,
+    "zone": 1,
+    "cat": "sensual",
+    "reveal": "pass",
+    "title": "Secret Touch",
+    "prompt": "Without telling your partner why, spend 60 seconds gently massaging their neck and shoulders."
+  },
+  {
+    "id": 3,
+    "zone": 1,
+    "cat": "playful",
+    "reveal": "self",
+    "title": "Staring Contest",
+    "prompt": "30-second staring contest—first to blink or laugh gives the winner a 15-second kiss."
+  },
+  {
+    "id": 4,
+    "zone": 1,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Permission Rule",
+    "prompt": "Until your next turn, your partner must ask 'May I touch you?' before making contact."
+  },
+  {
+    "id": 5,
+    "zone": 2,
+    "cat": "sensual",
+    "reveal": "self",
+    "title": "Two-Minute Kiss",
+    "prompt": "Set the 2-minute timer. Kiss slowly—no rushing, hands above the waist."
+  },
+  {
+    "id": 6,
+    "zone": 2,
+    "cat": "playful",
+    "reveal": "pass",
+    "title": "Wardrobe Tax",
+    "prompt": "Ask your partner to remove one outer layer or accessory—or give you 10 Sparks."
+  },
+  {
+    "id": 7,
+    "zone": 2,
+    "cat": "romantic",
+    "reveal": "self",
+    "title": "Collarbone Trail",
+    "prompt": "Kiss slowly from one side of your partner's collarbone all the way to the other."
+  },
+  {
+    "id": 8,
+    "zone": 2,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Voice Command",
+    "prompt": "Give your partner a calm, confident instruction on how to sit or hold their hands until next turn."
+  },
+  {
+    "id": 9,
+    "zone": 3,
+    "cat": "sensual",
+    "reveal": "self",
+    "title": "Total Stillness",
+    "prompt": "For 3 minutes, your partner stays completely still while you hold, kiss, or massage them."
+  },
+  {
+    "id": 10,
+    "zone": 3,
+    "cat": "playful",
+    "reveal": "pass",
+    "title": "Guided Touch",
+    "prompt": "Guide your partner's hands to show them the exact rhythm and pressure you want for 2 minutes."
+  },
+  {
+    "id": 11,
+    "zone": 3,
+    "cat": "romantic",
+    "reveal": "self",
+    "title": "Three-Minute Devotion",
+    "prompt": "Spend 3 full minutes worshipping your partner with slow kisses anywhere they choose."
+  },
+  {
+    "id": 12,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Blindfolded Sensation",
+    "prompt": "Have your partner close their eyes (or wear a blindfold) for 3 minutes of slow sensory surprises."
+  },
+  {
+    "id": 1798260539748.7239,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Shared Quiet",
+    "prompt": "Each player shares a memory of a quiet moment with their partner, and the other adds a detail they remember."
+  },
+  {
+    "id": 1798260539749.0752,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Listening Bridge",
+    "prompt": "Players take turns describing what they heard from their partner without interrupting, then the listener repeats it back."
+  },
+  {
+    "id": 1798260539749.0598,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Small Gestures",
+    "prompt": "Ask each player to name a tiny action they do for their partner when they are apart."
+  },
+  {
+    "id": 1798260539749.6638,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Unseen Thread",
+    "prompt": "Each player invents a silent signal they could use to show care without words."
+  },
+  {
+    "id": 1798260539751.88,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Words",
+    "prompt": "Players write a short message of appreciation and read it aloud to their partner."
+  },
+  {
+    "id": 1798260539751.7832,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Comfort Pause",
+    "prompt": "Each player describes a pause they took to calm down with their partner."
+  },
+  {
+    "id": 1798260539751.4177,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "A Silent Yes",
+    "prompt": "Players share a moment when they agreed without speaking, then discuss how to recreate that."
+  },
+  {
+    "id": 1798260539751.929,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Warm Glance",
+    "prompt": "Each player describes a look or glance that communicated love or understanding."
+  },
+  {
+    "id": 1798260539751.8193,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Safe Space",
+    "prompt": "Players take turns naming a place or moment where they feel safe with their partner."
+  },
+  {
+    "id": 1798260539751.5503,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Heart's Language",
+    "prompt": "Each player explains a non-verbal way they show affection."
+  },
+  {
+    "id": 1798260539751.9827,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Shared Breath",
+    "prompt": "Players breathe together for a few seconds, focusing on the rhythm they share."
+  },
+  {
+    "id": 1798260539751.4114,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Kind Space",
+    "prompt": "Each player names a kindness they have received from their partner."
+  },
+  {
+    "id": 1798260539751.9797,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Gentle Touch",
+    "prompt": "Players describe a gentle touch that feels comforting, without specifics."
+  },
+  {
+    "id": 1798260539751.666,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Lasting Echo",
+    "prompt": "Players recall a moment that still feels connected, and identify its echo."
+  },
+  {
+    "id": 1798260539751.0273,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Shared Look",
+    "prompt": "Each player describes a shared look or expression that communicates a feeling."
+  },
+  {
+    "id": 1798260631720.4443,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Favorite Memory",
+    "prompt": "What is your favorite memory of us so far?"
+  },
+  {
+    "id": 1798260631720.8088,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "First Impression",
+    "prompt": "What was your first impression of me when we met?"
+  },
+  {
+    "id": 1798260631720.0662,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Perfect Day",
+    "prompt": "Describe your perfect day spent together."
+  },
+  {
+    "id": 1798260631720.5383,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Hidden Talent",
+    "prompt": "What is something you love about me that you don't say often?"
+  },
+  {
+    "id": 1798260631720.152,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gratitude",
+    "prompt": "Name three things you appreciate about me today."
+  },
+  {
+    "id": 1798260631720.4612,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Dream Trip",
+    "prompt": "Where would you love to travel with me someday?"
+  },
+  {
+    "id": 1798260631720.5737,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Love Language",
+    "prompt": "How do you feel most loved by me?"
+  },
+  {
+    "id": 1798260631720.1814,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Comfort",
+    "prompt": "What is your favorite way we comfort each other?"
+  },
+  {
+    "id": 1798260631720.2122,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Inside Joke",
+    "prompt": "What is your favorite inside joke between us?"
+  },
+  {
+    "id": 1798260631721.5518,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Moment",
+    "prompt": "Describe a quiet moment with me that you cherish."
+  },
+  {
+    "id": 1798260631721.6008,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Admiration",
+    "prompt": "What is one quality of mine you admire?"
+  },
+  {
+    "id": 1798260631721.265,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Future",
+    "prompt": "What is something you look forward to doing with me?"
+  },
+  {
+    "id": 1798260631721.6711,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Touch",
+    "prompt": "What is your favorite way I show you physical affection?"
+  },
+  {
+    "id": 1798260631721.6062,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Laughter",
+    "prompt": "When was the last time we made each other laugh?"
+  },
+  {
+    "id": 1798260631721.8381,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Safe Place",
+    "prompt": "How do I make you feel safe?"
+  },
+  {
+    "id": 1798260665672.8748,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Partner's Mirror",
+    "prompt": "Share a small moment today where you noticed your partner's mood matching yours."
+  },
+  {
+    "id": 1798260665672.8318,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Shared Secret",
+    "prompt": "Tell your partner one thing you're grateful for about them, then they guess the reason."
+  },
+  {
+    "id": 1798260665672.1335,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Hand in Hand",
+    "prompt": "Take turns saying one word that describes how you feel right now, while holding hands."
+  },
+  {
+    "id": 1798260665672.024,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Echo Pair",
+    "prompt": "Repeat your partner's last sentence, but say it with a different tone (e.g., happy, sad)."
+  },
+  {
+    "id": 1798260665672.5654,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Twin Flames",
+    "prompt": "Share a simple hobby you both enjoy and why it's fun together."
+  },
+  {
+    "id": 1798260665672.0662,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Double Trouble",
+    "prompt": "List two things you have in common and two things you do differently in a playful way."
+  },
+  {
+    "id": 1798260665672.0718,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Intertwined",
+    "prompt": "Name one way your daily routines have blended together."
+  },
+  {
+    "id": 1798260665672.358,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Paired Up",
+    "prompt": "Choose a color that represents your relationship and share why in 10 words."
+  },
+  {
+    "id": 1798260665672.9692,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Duo Dilemma",
+    "prompt": "Decide together what to have for dinner, but each must suggest one fun option."
+  },
+  {
+    "id": 1798260665672.956,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Connected Hearts",
+    "prompt": "Recall a time when your partner made you laugh recently."
+  },
+  {
+    "id": 1798260665672.9797,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Two of a Kind",
+    "prompt": "Share two favorite things you both love that are silly or niche."
+  },
+  {
+    "id": 1798260665672.6333,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Opposite Sides",
+    "prompt": "Pick a light topic (like favorite ice cream flavor) and explain your choices without arguing."
+  },
+  {
+    "id": 1798260665672.487,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Unified We",
+    "prompt": "Create a new word that means 'us' and define it together."
+  },
+  {
+    "id": 1798260665672.388,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Mirrored Minds",
+    "prompt": "Think of a common object (like a pen) and your partner guesses it with yes/no questions."
+  },
+  {
+    "id": 1798260665672.5764,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Linked Up",
+    "prompt": "Give a high-five and say one thing you'll do tomorrow to support your partner."
+  },
+  {
+    "id": 1798262127264.258,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Inkbound Bond",
+    "prompt": "Draw matching ink cubes; when placed side-by-side they create a permanent link."
+  },
+  {
+    "id": 1798262127264.8142,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Luminous Thread",
+    "prompt": "Thick silver threads flicker between partners, doubling dim when either generates a light effect."
+  },
+  {
+    "id": 1798262127264.375,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Secrets Shared",
+    "prompt": "Each duet picks a secret at the start; clues change enemy strategies throughout the game."
+  },
+  {
+    "id": 1798262127264.4302,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Echo Resonance",
+    "prompt": "Whisper a word aloud; its tone travels back to the partner, granting them a one-time bonus."
+  },
+  {
+    "id": 1798262127264.0854,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Puzzle Partner",
+    "prompt": "Solve two separate puzzles concurrently; completing both reveals a combined treasure."
+  },
+  {
+    "id": 1798262127264.9338,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Role Exchange",
+    "prompt": "After every phase, the partners swap minifigure roles, resetting event triggers."
+  },
+  {
+    "id": 1798262127264.7263,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Crosswalk Sync",
+    "prompt": "Shared overlapping path markers enable instant movement between the two paired tiles."
+  },
+  {
+    "id": 1798262127264.9727,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Bloom Bond",
+    "prompt": "Seasonal flowers open only when both players play a nature card during spring."
+  },
+  {
+    "id": 1798262127264.0513,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Mirror Wave",
+    "prompt": "Reflected images shift oppositely each turn, forming mirrored terrain blocks."
+  },
+  {
+    "id": 1798262127264.873,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Nexus Core",
+    "prompt": "Activate a core card for a moment; it magically cages adjacent cards into mutual control."
+  },
+  {
+    "id": 1798262127264.508,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Rune Fusion",
+    "prompt": "Placement of identical runes on the same square triggers a shared aura effect."
+  },
+  {
+    "id": 1798262127264.2964,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Chain Link",
+    "prompt": "Objects bound by a chain must move identically, enforcing synchronized action."
+  },
+  {
+    "id": 1798262127265.626,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Aura Tap",
+    "prompt": "Touching glow crystals grants each partner a temporary ally of the same class."
+  },
+  {
+    "id": 1798262127265.78,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Knot Seal",
+    "prompt": "Spin a rope until it lands as a knot; a field protects all linked pieces from damage."
+  },
+  {
+    "id": 1798262127265.165,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Fusion Union",
+    "prompt": "Combine two special cards; the result gains doubled stats and resolves conflicts instantly."
+  },
+  {
+    "id": 1798262403060.0217,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Eye Contact",
+    "prompt": "Share a quiet moment looking into each other's eyes"
+  },
+  {
+    "id": 1798262403060.3035,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Memory Thread",
+    "prompt": "Recall and share a small detail from your partner's day"
+  },
+  {
+    "id": 1798262403060.89,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Silent Walk",
+    "prompt": "Take a gentle walk together without speaking, focusing on the rhythm of your steps"
+  },
+  {
+    "id": 1798262403060.2676,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Appreciation Whisper",
+    "prompt": "Whisper a thing you admire about your partner without expecting a response"
+  },
+  {
+    "id": 1798262403060.1638,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Shared Stretch",
+    "prompt": "Sit facing each other and mirror a simple stretch for a few breaths"
+  },
+  {
+    "id": 1798262403060.648,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Check-In Circle",
+    "prompt": "Ask \"How are you, really?\" and listen fully for a full pause"
+  },
+  {
+    "id": 1798262403060.7603,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Cooperative Count",
+    "prompt": "Together, count without speaking over each other, restarting if you speak at once"
+  },
+  {
+    "id": 1798262403060.472,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Soft Touch",
+    "prompt": "Hold hands gently for a short while, focusing on the sensation of connection"
+  },
+  {
+    "id": 1798262403060.568,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Laughter Trigger",
+    "prompt": "Share a silly memory that always makes you both smile"
+  },
+  {
+    "id": 1798262403060.7139,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Patience Pause",
+    "prompt": "Wait silently together for a moment without filling the space with words"
+  },
+  {
+    "id": 1798262403060.9463,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Favorite Thing",
+    "prompt": "Name your partner's favorite small comfort and why it matters to them"
+  },
+  {
+    "id": 1798262403060.5842,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Turn-Talk",
+    "prompt": "Speak about your day then switch without interrupting"
+  },
+  {
+    "id": 1798262403060.2114,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Trust Breath",
+    "prompt": "Sit back-to-back and synchronize your breathing for a moment"
+  },
+  {
+    "id": 1798262403060.7173,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Memory Lane",
+    "prompt": "Describe your first impression of your partner in a few sentences"
+  },
+  {
+    "id": 1798262403060.695,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Agreement",
+    "prompt": "Find a thing you both agree on today, no matter how small"
+  },
+  {
+    "id": 1798262969515.5398,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Echo Chamber Heist",
+    "prompt": "Pairs infiltrate a soundproof facility while sabotaging their own recordings."
+  },
+  {
+    "id": 1798262969515.5566,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Moonlit Tea Party Caper",
+    "prompt": "Nighttime meetup where secrets leak through stolen scents and whispered confessions."
+  },
+  {
+    "id": 1798262969515.8906,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Glitch in the Matrix",
+    "prompt": "Hack into each computer without crashing systems."
+  },
+  {
+    "id": 1798262969515.782,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Valley of Whispers",
+    "prompt": "Teams solve puzzles amid illusionary mazes to claim hidden tokens."
+  },
+  {
+    "id": 1798262969515.8452,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Sky High Rescue",
+    "prompt": "Save a falling cloud from a stormy sky using teamwork and swift punches."
+  },
+  {
+    "id": 1798262969515.1648,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Secret Orchard Swap",
+    "prompt": "Trade barren fruits to reveal a concealed treasure map for both."
+  },
+  {
+    "id": 1798262969515.4243,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Volcano Escape",
+    "prompt": "Dodge a molten tunnel when fire damages one person; the other protects him."
+  },
+  {
+    "id": 1798262969515.837,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Haunted Hallway Lullaby",
+    "prompt": "Face ghostly echoes while singing calming songs to cope with fear."
+  },
+  {
+    "id": 1798262969515.437,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Forest of Echoes",
+    "prompt": "Traverse endless loops and riddles in a thick woods to locate the glowing heart tree."
+  },
+  {
+    "id": 1798262969515.9465,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Arcade Race Against Time",
+    "prompt": "Battle pixel fights, yet shared score displays may cause surprise moves."
+  },
+  {
+    "id": 1798262969515.031,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Frozen Bridge Challenge",
+    "prompt": "Build bridges over an iceberg using breath and imagination for instant collaboration."
+  },
+  {
+    "id": 1798262969515.9568,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Desert Mirage Duel",
+    "prompt": "Deceive shifting sands to hide clues about a buried chest together."
+  },
+  {
+    "id": 1798262969515.6372,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Robot Roulette",
+    "prompt": "Toss dice tipped with mirrors; each result uncovers a flaw about a partner."
+  },
+  {
+    "id": 1798262969515.8547,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Underwater Catacombs",
+    "prompt": "Explore sinking tunnels and avoid floods before sunrise."
+  },
+  {
+    "id": 1798262969515.8967,
+    "zone": 3,
+    "cat": "xxx",
+    "reveal": "self",
+    "title": "Stormflood Defense",
+    "prompt": "Prepare for a sudden flood by strengthening the team to block the water."
+  },
+  {
+    "id": 1798263081806.4446,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Total Surrender",
+    "prompt": "One partner is fully restrained and blindfolded while the other controls all sensation and movement for 20 minutes."
+  },
+  {
+    "id": 1798263081806.876,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Impact Threshold",
+    "prompt": "Alternate between spanking and soothing touches, increasing intensity until the receiving partner uses their safe word."
+  },
+  {
+    "id": 1798263081806.478,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Sensory Deprivation",
+    "prompt": "Use blindfolds, earplugs, and restraints to heighten remaining senses while the dominant partner teases with temperature and touch."
+  },
+  {
+    "id": 1798263081806.8748,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Predicament Bondage",
+    "prompt": "Tie the submissive in a position where shifting weight creates tension, forcing them to choose between two discomforts."
+  },
+  {
+    "id": 1798263081806.34,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Command and Obey",
+    "prompt": "The submissive must follow every non-sexual command from the dominant for one hour without hesitation or complaint."
+  },
+  {
+    "id": 1798263081806.744,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Wax and Ice",
+    "prompt": "Alternate dripping warm wax and applying ice cubes to sensitive areas while the submissive remains bound."
+  },
+  {
+    "id": 1798263081806.5461,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Forced Orgasm Control",
+    "prompt": "The dominant brings the submissive to the edge repeatedly but denies release until given explicit permission."
+  },
+  {
+    "id": 1798263081806.5884,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Human Furniture",
+    "prompt": "The submissive must hold a specific position while the dominant uses them as furniture for 15 minutes."
+  },
+  {
+    "id": 1798263081806.055,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Electro Sensation",
+    "prompt": "Use a violet wand or similar device on low settings across the body while the submissive is restrained and unable to move away."
+  },
+  {
+    "id": 1798263081806.048,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Public Discipline",
+    "prompt": "Within the privacy of your home, act out a scenario where the submissive is corrected for imagined disobedience with strict posture and speech rules."
+  },
+  {
+    "id": 1798263081806.0317,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Breath Play Light",
+    "prompt": "Gently restrict airflow with hands only while maintaining eye contact and constant communication, stopping immediately on signal."
+  },
+  {
+    "id": 1798263081806.257,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Needle Play Simulation",
+    "prompt": "Use safe, blunt sensation tools to simulate piercing sensations across bound skin."
+  },
+  {
+    "id": 1798263081806.0874,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Cuckold Tease",
+    "prompt": "The dominant describes intimate acts with another while the submissive is restrained and forced to watch or listen without touching themselves."
+  },
+  {
+    "id": 1798263081806.055,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Corporal Punishment",
+    "prompt": "Use a paddle, cane, or flogger to deliver measured strikes to agreed-upon areas, counting each one aloud."
+  },
+  {
+    "id": 1798263081806.996,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "self",
+    "title": "Total Power Exchange",
+    "prompt": "For one evening, the dominant controls every aspect of the submissive's movement, speech, and access to pleasure."
+  },
+  {
+    "id": 1798263367210.2915,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Never Leave Early",
+    "prompt": "The couple must finish their drinks at the same time while making eye contact, then the sober partner refills the other's glass without using hands."
+  },
+  {
+    "id": 1798263367210.7173,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Truth or Dare Sip",
+    "prompt": "A player takes a sip whenever the other says a lie, and the couple must trade sips for every contradiction."
+  },
+  {
+    "id": 1798263367210.8633,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "The Bet",
+    "prompt": "The couple chooses a new drink to create, then the couple must drink it before the other can speak."
+  },
+  {
+    "id": 1798263367210.7021,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Finish the Toast",
+    "prompt": "The couple must drink the remainder of their glasses in unison, and every missed sip forces the other to drink an additional time."
+  },
+  {
+    "id": 1798263367210.0798,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "No Hands",
+    "prompt": "The couple must alternate sips using only their mouths, with no cup touching their hands, for the entire round."
+  },
+  {
+    "id": 1798263367210.8257,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Silent Treatment",
+    "prompt": "The couple must communicate only through drinking actions for every exchange."
+  },
+  {
+    "id": 1798263367210.4722,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Raise the Glass",
+    "prompt": "The couple must toast with their glasses, drink, and then the partner who finishes a sentence chooses the next drink."
+  },
+  {
+    "id": 1798263367210.0767,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Opposite Sips",
+    "prompt": "The couple must take opposite sips, alternating high and low, while maintaining a staring contest."
+  },
+  {
+    "id": 1798263367210.989,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "The Betrayal",
+    "prompt": "The couple must reveal a secret while drinking, and every new secret requires the partners to take a sip."
+  },
+  {
+    "id": 1798263367210.8352,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Penalty Cup",
+    "prompt": "The couple must create a mixed drink together, then the couple must drink the whole thing before either can move."
+  },
+  {
+    "id": 1798263367210.63,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Finish Together",
+    "prompt": "The couple must drink until they meet eye contact, and the partner who looks away must drink again."
+  },
+  {
+    "id": 1798263367210.2869,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Shared Sip",
+    "prompt": "The couple must share a straw and take turns sipping from it while balancing the cups on their heads."
+  },
+  {
+    "id": 1798263367210.122,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "No Thumbs",
+    "prompt": "The couple must drink without using thumbs, using only fingers and lips, for a full round."
+  },
+  {
+    "id": 1798263367210.433,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "The Howl",
+    "prompt": "The couple must finish their drinks while howling, and every howl must be matched by the other."
+  },
+  {
+    "id": 1798263367210.467,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "The Closing Sip",
+    "prompt": "The couple must end a sentence at the same time, and the partner who finishes the sentence must drink."
+  },
+  {
+    "id": 1798263910487.5579,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Cinder-Lung Prophecy",
+    "prompt": "Whisper a question to the rising smoke; the ash reveals a fragmented, grim future."
+  },
+  {
+    "id": 1798263910487.4226,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Ember's Bargain",
+    "prompt": "Offer a puff to the shadowy figure; in exchange, they name a price written in thick, obsidian smoke."
+  },
+  {
+    "id": 1798263910487.637,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Ashen Oath",
+    "prompt": "Speak your vow as you exhale; the smoke seals it with a bitter, metallic aftertaste that cannot be retracted."
+  },
+  {
+    "id": 1798263910487.6565,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Silent Exhale",
+    "prompt": "After the final drag, the room holds its breath; a chill settles as the silence uncovers hidden consequences."
+  },
+  {
+    "id": 1798263910487.0227,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Smoke-Bound Ritual",
+    "prompt": "Circle the fire; each inhalation binds a restless spirit to the circle's edge, demanding a toll."
+  },
+  {
+    "id": 1798263910487.024,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Vaporous Duet",
+    "prompt": "Two players exhale in sync; the smoke pattern dictates who gains the upper hand, or suffers a backlash."
+  },
+  {
+    "id": 1798263910487.0942,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Cigarette of Lies",
+    "prompt": "Draw one card; the smoke determines whether the next statement is truth or a convincing, deadly fabrication."
+  },
+  {
+    "id": 1798263910487.2952,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Intoxicating Haze",
+    "prompt": "The room fills with scented smoke; perception shifts violently, reality bends and distorts for the affected."
+  },
+  {
+    "id": 1798263910487.067,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Ember's Whisper",
+    "prompt": "Pass the burning stick; the next speaker must incorporate the last word exhaled, or lose a turn to the ash."
+  },
+  {
+    "id": 1798263910487.4055,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Smoke-Screen Gambit",
+    "prompt": "Deploy a cloud of acrid smoke; movement and line-of-sight are obscured until someone risks clearing it."
+  },
+  {
+    "id": 1798263910487.7412,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Charred Memory",
+    "prompt": "Touch the ash; recall a lost moment, but the smoke distorts the detail into a haunting, unrecognizable vision."
+  },
+  {
+    "id": 1798263910487.4824,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Ritual Inhale",
+    "prompt": "All players take a synchronized breath; initiative order is reversed, and the intensity of the next round spikes."
+  },
+  {
+    "id": 1798263910487.8362,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Ghost-Puff",
+    "prompt": "A phantom ember appears fleeting; the player who notices it gains a temporary shield, but the smoke lingers."
+  },
+  {
+    "id": 1798263910487.7554,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Final Ash",
+    "prompt": "The last cigarette extinguishes; the player who holds it must narrate the campaign's climax with irreversible consequences."
+  },
+  {
+    "id": 1798263910487.3928,
+    "zone": 3,
+    "cat": "smoking",
+    "reveal": "self",
+    "title": "Cinder's Curse",
+    "prompt": "Blow the remaining smoke toward an opponent; they suffer a penalty until they can purge the ash from their system."
+  },
+  {
+    "id": 1798263977678.1272,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Velvet Boundaries",
+    "prompt": "Players describe a moment where trust is tested through whispered commands and the slow removal of clothing, stopping just before the final garment."
+  },
+  {
+    "id": 1798263977678.253,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Scent of Desire",
+    "prompt": "Create a scene where a single scent becomes the catalyst for an intimate encounter, with each character detailing the sensory experience."
+  },
+  {
+    "id": 1798263977678.4734,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Silk and Secrets",
+    "prompt": "Design a game mechanic where players pass a silk scarf while sharing a secret, escalating the intimacy with each turn."
+  },
+  {
+    "id": 1798263977678.7852,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Moonlit Confessions",
+    "prompt": "Narrate a dialogue between two characters under the moonlight, where each confession increases the physical closeness without touching."
+  },
+  {
+    "id": 1798263977678.7664,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The First Touch",
+    "prompt": "Describe the moment of the first intentional touch, focusing on the electric shock and the emotional impact rather than the physical act."
+  },
+  {
+    "id": 1798263977678.374,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Passion's Threshold",
+    "prompt": "Players act out a scenario where crossing a threshold (literal or metaphorical) leads to an unavoidable moment of passion."
+  },
+  {
+    "id": 1798263977678.287,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Candlelight Embrace",
+    "prompt": "Create a ritual where candlelight becomes the only source of illumination, with players describing the dance of shadows on skin."
+  },
+  {
+    "id": 1798263977678.3667,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Breath and Intimacy",
+    "prompt": "Design a breathing exercise that synchronizes the players' breaths, building tension until a shared climax of emotion."
+  },
+  {
+    "id": 1798263977679.8694,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Unbuttoned Secret",
+    "prompt": "Write a scene where a single button being undone reveals more than just clothing — it reveals a hidden truth."
+  },
+  {
+    "id": 1798263977679.0496,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Trembling Promises",
+    "prompt": "Players commit to a promise that they must keep, with the consequence of breaking it being a deep, sensual consequence (e.g., a prolonged kiss)."
+  },
+  {
+    "id": 1798263977679.9958,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Fingertip Fire",
+    "prompt": "Describe a game where the goal is to ignite passion through the lightest of fingertip touches, with each touch increasing the heat."
+  },
+  {
+    "id": 1798263977679.0781,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Midnight Confidant",
+    "prompt": "Create a scenario where a character confides in another during the darkest hour, leading to a moment of profound connection."
+  },
+  {
+    "id": 1798263977679.589,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Weight of a Gaze",
+    "prompt": "Focus on the power of a lingering look, with players describing how a single gaze can ignite an entire body."
+  },
+  {
+    "id": 1798263977679.7334,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Lace and Longing",
+    "prompt": "Design a moment where lace becomes a metaphor for the barriers between two people, and the act of removing it symbolizes surrender."
+  },
+  {
+    "id": 1798263977679.073,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Heartbeat Sync",
+    "prompt": "Players must match their heartbeats, and as they sync, the intensity of their connection grows, leading to a shared moment of vulnerability."
+  },
+  {
+    "id": 1798263977679.9897,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Taste of Anticipation",
+    "prompt": "Describe a scenario where the anticipation of a kiss is more thrilling than the kiss itself, focusing on the flavors of desire."
+  },
+  {
+    "id": 1798263977679.8374,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Shadows and Light",
+    "prompt": "Use the interplay of light and shadow to create a game where players must navigate the spaces between visibility and concealment."
+  },
+  {
+    "id": 1798263977679.6616,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Velvet Whispers",
+    "prompt": "Players whisper desires to each other, with each whispered word adding a layer of intensity to the encounter."
+  },
+  {
+    "id": 1798263977679.4988,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Edge of Pleasure",
+    "prompt": "Create a game where players stand on the edge of pleasure, with the tension of holding back making the moment explosive."
+  },
+  {
+    "id": 1798263977679.1062,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Skin to Skin",
+    "prompt": "Describe a contact game where the goal is to feel the warmth of another's skin without moving, building a slow burn of desire."
+  },
+  {
+    "id": 1798263977679.6143,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Pulse of Desire",
+    "prompt": "Players synchronize their pulses, and as they do, the room heats up, culminating in a shared expression of longing."
+  },
+  {
+    "id": 1798263977679.1252,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Last Barrier",
+    "prompt": "Narrate a moment where the final barrier (clothing, emotion, or fear) is removed, but the focus is on the emotional release."
+  },
+  {
+    "id": 1798263977679.2234,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Tangled Threads",
+    "prompt": "Use a thread as a symbol of connection; players weave a story where each knot represents a deeper level of intimacy."
+  },
+  {
+    "id": 1798263977679.5496,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Dawn's Embrace",
+    "prompt": "Create a scene set at dawn, where the first light of day reveals the aftermath of a night of passion, focusing on the quiet intimacy."
+  },
+  {
+    "id": 1798263977679.9941,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Eternal Flame",
+    "prompt": "Design a game where the goal is to keep the flame of desire burning brightly, with each act of passion adding fuel without extinguishing it."
+  },
+  {
+    "id": 1798264718526.681,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Velvet Confessions",
+    "prompt": "Whisper a secret desire; act it out together for 5 minutes."
+  },
+  {
+    "id": 1798264718526.3438,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Silk & Secrets",
+    "prompt": "Blindfold with silk, describe a memory in 3 sentences; partner guesses the setting."
+  },
+  {
+    "id": 1798264718526.1824,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Passionate Pictionary",
+    "prompt": "Draw a sensual scenario; each correct guess earns a 30-second kiss."
+  },
+  {
+    "id": 1798264718526.332,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Desire Dice",
+    "prompt": "Roll dice: 1-3 share fantasy, 4-5 give massage, 6 plan surprise."
+  },
+  {
+    "id": 1798264718526.6948,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Intimate Charades",
+    "prompt": "Act out a sensual scene silently; partner guesses to choose next move."
+  },
+  {
+    "id": 1798264718526.323,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Lace & Lullabies",
+    "prompt": "Sing a love song while tracing words on skin; partner responds with a whisper."
+  },
+  {
+    "id": 1798264718526.387,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Passion's Palette",
+    "prompt": "Use edible paint to create a design; guess the shape and kiss where it ends."
+  },
+  {
+    "id": 1798264718526.4968,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Whispering Wishes",
+    "prompt": "Write a wish, fold, place in partner's mouth; guess before swallowing."
+  },
+  {
+    "id": 1798264718526.2603,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Sensual Symphony",
+    "prompt": "Take turns setting mood with music or voice, paired with tender touch."
+  },
+  {
+    "id": 1798264718526.5576,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Velvet Vows",
+    "prompt": "Exchange 3 intimacy vows including a physical action."
+  },
+  {
+    "id": 1798264718526.6306,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Blind Taste Test",
+    "prompt": "Blindfold, feed food bites; guess each item for a kiss."
+  },
+  {
+    "id": 1798264718526.2,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Passionate Poetry",
+    "prompt": "Write a 4-line desire poem; read aloud while maintaining eye contact, then reenact."
+  },
+  {
+    "id": 1798264718526.3125,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Scent of Desire",
+    "prompt": "Choose a sensual scent; diffuse and share evoked memories."
+  },
+  {
+    "id": 1798264718526.676,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Tactile Treasure Hunt",
+    "prompt": "Hide 5 items; find and describe sensations, use in a kiss."
+  },
+  {
+    "id": 1798264718526.0159,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Moonlit Movements",
+    "prompt": "Dance slowly; each step is a consent question."
+  },
+  {
+    "id": 1798264777191.173,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Midnight Confession",
+    "prompt": "Whisper a forbidden desire you've never spoken, and feel the room charge with anticipation."
+  },
+  {
+    "id": 1798264777191.5542,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Secret Letter",
+    "prompt": "Trace a secret message across a palm with a single finger, then watch it disappear with a breath."
+  },
+  {
+    "id": 1798264777191.0894,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Velvet Blindfold",
+    "prompt": "Heighten every sense by removing sight, letting touch and sound guide you into new territory."
+  },
+  {
+    "id": 1798264777191.6487,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Forbidden Library",
+    "prompt": "Share a fantasy you've hidden away, and see how it transforms the space between you."
+  },
+  {
+    "id": 1798264777191.2542,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Electric Current",
+    "prompt": "Hold hands and build tension until the spark becomes impossible to ignore."
+  },
+  {
+    "id": 1798264777191.7463,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Silken Restraint",
+    "prompt": "Use soft ties to explore trust, surrender, and the thrill of being completely held."
+  },
+  {
+    "id": 1798264777191.3066,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Synchronized Breathing",
+    "prompt": "Lock eyes and match your rhythms until the outside world melts away."
+  },
+  {
+    "id": 1798264777191.236,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Temperature Play",
+    "prompt": "Introduce ice or warmth to awaken skin that's been waiting for a single stroke."
+  },
+  {
+    "id": 1798264777191.8433,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Unspoken Agreement",
+    "prompt": "Communicate only through lingering glances and subtle touches across a crowded room."
+  },
+  {
+    "id": 1798264777191.257,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Velvet Promise",
+    "prompt": "Vow to delay gratification, building anticipation until the release is inevitable."
+  },
+  {
+    "id": 1798264777191.4172,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Dreamwalker",
+    "prompt": "Enter their dream through a shared moment of intention and locked gaze."
+  },
+  {
+    "id": 1798264777191.088,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Forbidden Fruit",
+    "prompt": "Describe the taste of someone you're not supposed to have, but can't resist."
+  },
+  {
+    "id": 1798264777191.435,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Silent Symphony",
+    "prompt": "Create a melody of goosebumps and shivers using only the lightest of touches."
+  },
+  {
+    "id": 1798264777191.1348,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Midnight Garden",
+    "prompt": "Tend to a secret garden of desire, watering it with whispered promises and soft sighs."
+  },
+  {
+    "id": 1798264777191.1191,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Electric Touch",
+    "prompt": "Trace a path from wrist to waist, letting the current dictate every move."
+  },
+  {
+    "id": 1798264777191.0864,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Secret Signal",
+    "prompt": "Develop a private language of touches that only the two of you can interpret."
+  },
+  {
+    "id": 1798264777191.932,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Midnight Waltz",
+    "prompt": "Dance until the line between self and partner blurs into a single, moving entity."
+  },
+  {
+    "id": 1798264777191.0215,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Hidden Desires",
+    "prompt": "Reveal a desire you've kept locked away, and watch how it changes the dynamic."
+  },
+  {
+    "id": 1798264777191.1636,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Velvet Surrender",
+    "prompt": "Give control for a moment, letting the other lead you into uncharted pleasure."
+  },
+  {
+    "id": 1798264777191.7593,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Secret Garden",
+    "prompt": "Describe a private paradise where your deepest desires grow wild and uninhibited."
+  },
+  {
+    "id": 1798264777191.0393,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Electric Pulse",
+    "prompt": "Feel your heart race in time with theirs, a rhythm that belongs only to the two of you."
+  },
+  {
+    "id": 1798264777191.7283,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Silent Vow",
+    "prompt": "Make a promise in the dark where words carry the weight of actions to follow."
+  },
+  {
+    "id": 1798264777191.806,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Midnight Bliss",
+    "prompt": "Lose yourselves in a moment where time stops and only sensation remains."
+  },
+  {
+    "id": 1798264777191.6064,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Midnight Whisper",
+    "prompt": "Share a secret fantasy in a crowded room, saying it just loud enough for them to hear, but no one else."
+  },
+  {
+    "id": 1798264777191.9282,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "pass",
+    "title": "Velvet Night",
+    "prompt": "Spend an entire evening exploring each other without speaking, only through touch and eye contact."
+  },
+  {
+    "id": 1798264798810.2952,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Silk Blindfold",
+    "prompt": "Take turns blindfolding each other and guessing where your partner will kiss you next."
+  },
+  {
+    "id": 1798264798810.7747,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Warm Massage Oil",
+    "prompt": "Give your partner a slow, sensual back massage using warm oil, focusing on tension and pleasure."
+  },
+  {
+    "id": 1798264798810.4578,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Whispered Confession",
+    "prompt": "Lean close and whisper a secret fantasy you’ve never shared before."
+  },
+  {
+    "id": 1798264798810.9937,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Ice Cube Tease",
+    "prompt": "Trace an ice cube along your partner’s collarbone, inner wrist, or thigh while they stay still."
+  },
+  {
+    "id": 1798264798810.4734,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Slow Dance",
+    "prompt": "Put on one song and dance closely, letting your hands explore wherever the music leads."
+  },
+  {
+    "id": 1798264798810.1636,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Lip Lock Timer",
+    "prompt": "Set a timer for two minutes and kiss without letting your lips part or hands wander below the waist."
+  },
+  {
+    "id": 1798264798810.7517,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Fabric Feathers",
+    "prompt": "Use a soft feather or fabric to lightly stroke your partner’s most sensitive spots."
+  },
+  {
+    "id": 1798264798810.747,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Body Paint Canvas",
+    "prompt": "Use edible body paint to draw a small design on your partner’s skin, then kiss it away."
+  },
+  {
+    "id": 1798264798810.6323,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Ear Whisper",
+    "prompt": "Whisper something naughty into your partner’s ear while gently tugging their earlobe."
+  },
+  {
+    "id": 1798264798810.9502,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Tied Up Fun",
+    "prompt": "Use a silk scarf to loosely tie your partner’s wrists together for five minutes of playful teasing."
+  },
+  {
+    "id": 1798264798810.3591,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Shower Steam",
+    "prompt": "Join your partner in the shower and wash each other slowly, paying attention to every curve."
+  },
+  {
+    "id": 1798264798810.7437,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Under the Table",
+    "prompt": "During dinner, slip your hand under the table and caress your partner’s thigh without being caught."
+  },
+  {
+    "id": 1798264798810.8267,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Lingerie Reveal",
+    "prompt": "Model a new piece of lingerie for your partner while they describe what they want to do to you."
+  },
+  {
+    "id": 1798264798810.3633,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Sensory Hunger",
+    "prompt": "Feed your partner a piece of fruit or chocolate slowly, letting them lick the remnants from your fingers."
+  },
+  {
+    "id": 1798264798810.1323,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Neck Nibbles",
+    "prompt": "Spend three minutes kissing and lightly nibbling your partner’s neck and shoulders."
+  },
+  {
+    "id": 1798264798810.8394,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Mirror Appreciation",
+    "prompt": "Stand in front of a mirror together and describe out loud what turns you on about your partner’s reflection."
+  },
+  {
+    "id": 1798264798810.2832,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Foot Footsie",
+    "prompt": "Under a table or blanket, use your feet to trace up your partner’s calves and thighs."
+  },
+  {
+    "id": 1798264798810.6711,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Breath Control",
+    "prompt": "Press your foreheads together and breathe in sync, letting your lips almost touch but not quite."
+  },
+  {
+    "id": 1798264798810.5352,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Spanking Spinner",
+    "prompt": "Spin a bottle; whoever it points to gives the other three playful spanks over the clothes."
+  },
+  {
+    "id": 1798264798810.0854,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Shirt Removal",
+    "prompt": "Take turns removing one article of clothing using only your mouths."
+  },
+  {
+    "id": 1798264798810.084,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Erotic Story",
+    "prompt": "Read a short erotic paragraph aloud to each other, acting out every other sentence."
+  },
+  {
+    "id": 1798264798810.6414,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Hot Candle Wax",
+    "prompt": "Drip warm massage candle wax onto your partner’s back, then soothe it with your lips."
+  },
+  {
+    "id": 1798264798810.318,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Lap Dance",
+    "prompt": "Give your partner a slow, seductive lap dance while remaining fully clothed."
+  },
+  {
+    "id": 1798264798810.2976,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Tickle and Tease",
+    "prompt": "Tickle your partner’s sides and inner thighs until they beg you to stop, then kiss them deeply."
+  },
+  {
+    "id": 1798264798810.0237,
+    "zone": 2,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Pillow Talk Promise",
+    "prompt": "After intimacy, whisper a promise of something you want to do to them next time."
+  },
+  {
+    "id": 1798264965377.1204,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Opening Night",
+    "prompt": "A couple at a candlelit dinner, each has a secret note, they must trade a small confession to move closer."
+  },
+  {
+    "id": 1798264965377.9766,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Stolen Glance",
+    "prompt": "A couple at a party, a brief eye contact lingers, they must decide whether to approach or wait."
+  },
+  {
+    "id": 1798264965377.534,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Shared Secret",
+    "prompt": "A couple playing a quiet game, a whisper reveals a fantasy, the other chooses how to respond with warmth or restraint."
+  },
+  {
+    "id": 1798264965377.752,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Unbuttoned Collar",
+    "prompt": "After dancing, a shirt becomes slightly undone, they must decide who adjusts it and why."
+  },
+  {
+    "id": 1798264965377.564,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Rainy Window",
+    "prompt": "A couple in a car during a storm, a touch on the hand becomes a question of intimacy."
+  },
+  {
+    "id": 1798264965377.091,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Letter",
+    "prompt": "A person finds a love letter, the other must decide whether to reveal it or tease."
+  },
+  {
+    "id": 1798264965377.8918,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Candlelight Tease",
+    "prompt": "A couple alone after dinner, a match strikes, they must choose a playful dare."
+  },
+  {
+    "id": 1798264965377.6592,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Missing Sleeve",
+    "prompt": "A couple at home, a person is reading, the other watches, they must trade a small act of service."
+  },
+  {
+    "id": 1798264965377.2356,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Beneath the Blanket",
+    "prompt": "A couple lying together, a whisper reveals a desire, they must choose how to explore it gently."
+  },
+  {
+    "id": 1798264965377.6375,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Scented Kiss",
+    "prompt": "A couple in a garden, a flower scent lingers, they must decide to close the distance."
+  },
+  {
+    "id": 1798264965377.7117,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Unspoken Rule",
+    "prompt": "A couple playing cards, a hand touches, they must agree on a playful boundary."
+  },
+  {
+    "id": 1798264965377.8328,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Red Light",
+    "prompt": "A couple waiting for a bus, headlights sweep past, they must decide to speak or stay silent."
+  },
+  {
+    "id": 1798264965377.4414,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Wine Glass",
+    "prompt": "A couple toasting, glasses touch, they must choose to lower the glasses or hold eye contact."
+  },
+  {
+    "id": 1798264965377.2568,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Touch",
+    "prompt": "A couple on a couch, fingers brush, they must decide to pull away or lean in."
+  },
+  {
+    "id": 1798264965377.433,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Hidden Photograph",
+    "prompt": "A couple looking at an old photo, a person admits a regret, they must choose forgiveness."
+  },
+  {
+    "id": 1798264965377.2576,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Whispered Name",
+    "prompt": "A couple in a kitchen, a person says the other's name softly, they must respond with a smile or a step back."
+  },
+  {
+    "id": 1798264965377.8213,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Unfinished Dance",
+    "prompt": "A couple in a living room, slow music plays, they must decide to complete the dance."
+  },
+  {
+    "id": 1798264965377.0818,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Cold Hand",
+    "prompt": "A couple in winter, a hand is cold, they must warm it with intention."
+  },
+  {
+    "id": 1798264965377.5461,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Shared Joke",
+    "prompt": "A couple laughing, a touch becomes playful, they must decide if humor breaks tension or builds it."
+  },
+  {
+    "id": 1798264965377.9292,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Doorstep",
+    "prompt": "A couple arriving home, the door closes, they must choose to greet or retreat."
+  },
+  {
+    "id": 1798264965377.8638,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Borrowed Scarf",
+    "prompt": "A couple in cold weather, a person gives a scarf, they must decide if it's practical or intimate."
+  },
+  {
+    "id": 1798264965377.6292,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Train",
+    "prompt": "A couple on a train, lights dim, they must decide to speak across the aisle."
+  },
+  {
+    "id": 1798264965377.2388,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Empty Chair",
+    "prompt": "A couple at a table, a person sits opposite, they must choose to lean forward or sit back."
+  },
+  {
+    "id": 1798264965377.894,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Promise",
+    "prompt": "A couple in a quiet room, a person promises a secret, they must decide to keep or share it."
+  },
+  {
+    "id": 1798264965377.2766,
+    "zone": 1,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "The Almost Kiss",
+    "prompt": "A couple in a crowd, eyes meet, they must decide to excuse themselves or stay."
+  },
+  {
+    "id": 1798265000980.3525,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Silken Awakening",
+    "prompt": "At dawn, Maya and Ethan slip into silk sheets, their breath mingling across cool air, eager to explore sensation."
+  },
+  {
+    "id": 1798265000980.7527,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Velvet Embers",
+    "prompt": "Leo and Zara share whispered promises beneath the canopy, fingertips tracing patterns that awaken anticipation."
+  },
+  {
+    "id": 1798265000980.327,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Moonlit Murmurs",
+    "prompt": "Quinn and Finn listen to distant night bells, letting trembling murmurs guide the edge toward heat."
+  },
+  {
+    "id": 1798265000980.1372,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Gentle Rumbling Tones",
+    "prompt": "Sam and Lila sway on marble steps, soft footfalls echoing as they test each other's resistance."
+  },
+  {
+    "id": 1798265000980.6057,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "First Kiss Prelude",
+    "prompt": "Ava and Noah pause at the riverbank, breathing softly until their lips meet in tender release."
+  },
+  {
+    "id": 1798265000980.6458,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Sunrise Sensations",
+    "prompt": "Caleb and Rosa greet amber glow, feeling warmth spread along their skin through gentle nuzzles."
+  },
+  {
+    "id": 1798265000980.8643,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Curve Curiosity",
+    "prompt": "Jade and Ben discover hidden spirals in his legs, urging slow exploration of mutual pleasure."
+  },
+  {
+    "id": 1798265000980.5085,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Dreamy Dusk",
+    "prompt": "Kira and Omar drift under starry canvas, imagining shadows dancing before the final surge."
+  },
+  {
+    "id": 1798265000980.206,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Quiet Confession",
+    "prompt": "Nora and Eli sit close, sharing silent glances that deepen their desire with measured pauses."
+  },
+  {
+    "id": 1798265000980.7615,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Whispered Sparks",
+    "prompt": "Lian and Milo catch stray sparks from candles, allowing them to weave tender caresses into the air."
+  },
+  {
+    "id": 1798265000980.627,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Soft Slide Silence",
+    "prompt": "Theo and Chloe roll onto plush cushions, listening to rhythmic sighs as they inch closer."
+  },
+  {
+    "id": 1798265000980.143,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Feathered Kiss",
+    "prompt": "Zoe and Arlen flutter butterflies near her eyes, inviting cautious affectionate pats."
+  },
+  {
+    "id": 1798265000980.0894,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Tender Touch Tease",
+    "prompt": "Rowan and Faye trace fleeting fingerprints along her collarbone, savoring subtle pressure."
+  },
+  {
+    "id": 1798265000980.4265,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Moments of Mirage",
+    "prompt": "Sasha and Jude glimpse swirling visions within each other's gaze before gentle embraces."
+  },
+  {
+    "id": 1798265000980.5913,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Graceful Glissade",
+    "prompt": "Bella and Mateo glide lightly across the floorboards, each step stirring anticipation."
+  },
+  {
+    "id": 1798265000980.7332,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Hushed Hydration Scent",
+    "prompt": "Luis and Nina inhale fragrant air, letting lingering perfume amplify the buildup of longing."
+  },
+  {
+    "id": 1798265000980.6084,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Quiet Curve",
+    "prompt": "Oren and Lili stretch out, opening arms to feel the pulse of another's heartbeat."
+  },
+  {
+    "id": 1798265000980.7786,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Starlit Softness",
+    "prompt": "Mei and Jack watch constellations flicker, dreaming of first tender connections ahead."
+  },
+  {
+    "id": 1798265000980.225,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Veiled Visions",
+    "prompt": "Isla and Sam peer behind veils, hoping to read clues that lead to intimate surrender."
+  },
+  {
+    "id": 1798265000980.6123,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Balanced Breath",
+    "prompt": "Zane and Rosa sync breathing, inhaling together and exhaling desire alike."
+  },
+  {
+    "id": 1798265000980.609,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Rising Roses",
+    "prompt": "Nia and Tom plant imaginary roses in the garden, waiting for blooming signs of closeness."
+  },
+  {
+    "id": 1798265000980.3953,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Delicate Dance",
+    "prompt": "Amelia and Finn move slowly side by side, circling slowly, sensing their hearts beat in harmony."
+  },
+  {
+    "id": 1798265000980.403,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Hushed Hugging Hints",
+    "prompt": "Harper and Owen offer unexpected hugs, easing tension before sweet foreplay."
+  },
+  {
+    "id": 1798265000980.3284,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Mellow Moon Kiss",
+    "prompt": "Jun and Leah trace moonbeams onto their cheeks, inviting soft caresses."
+  },
+  {
+    "id": 1798265000980.6873,
+    "zone": 1,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Unfurl Together",
+    "prompt": "Alex and Claire unfold blankets over cool surfaces, sharing stories that stir arousal."
+  },
+  {
+    "id": 1798265054304.313,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Velvet Whisper",
+    "prompt": "Trace a single finger down their neck while maintaining steady eye contact, focusing purely on sensation"
+  },
+  {
+    "id": 1798265054304.2063,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Pulse Promise",
+    "prompt": "Match your heartbeat to theirs by placing a hand on their chest, feeling the rhythm sync naturally"
+  },
+  {
+    "id": 1798265054304.3086,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Secret Note",
+    "prompt": "Use an ice cube to trace an invisible message along their collarbone, letting them discover it with their tongue"
+  },
+  {
+    "id": 1798265054304.7656,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Threshold Touch",
+    "prompt": "Kiss the inside of their wrist, then ask what other pulse points they'd love you to map next"
+  },
+  {
+    "id": 1798265054304.4377,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Rhythm Recall",
+    "prompt": "Hum a melody while your hands move slowly across their back, pausing randomly to build tension"
+  },
+  {
+    "id": 1798265054304.226,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Whispered Wish",
+    "prompt": "Share one thing you find incredibly attractive about them, then act it out gently with a light touch"
+  },
+  {
+    "id": 1798265054304.412,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Threshold Glance",
+    "prompt": "Hold eye contact for a moment, then slowly walk toward them without breaking the gaze"
+  },
+  {
+    "id": 1798265054304.0938,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Blind Anticipation",
+    "prompt": "Use a soft scarf to cover their eyes, then surprise them with varied textures on their forearm"
+  },
+  {
+    "id": 1798265054304.5176,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Echoed Breath",
+    "prompt": "Breathe out slowly through your mouth onto their neck, matching the coolness to their warmth"
+  },
+  {
+    "id": 1798265054304.6638,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Whispered Line",
+    "prompt": "Speak a sentence in a voice lower than usual, letting the vibration linger before moving closer"
+  },
+  {
+    "id": 1798265054304.524,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Temperature Play",
+    "prompt": "Alternate between warm breath and cool air on their earlobe, asking which they crave more"
+  },
+  {
+    "id": 1798265054304.9563,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Memory Lane",
+    "prompt": "Describe a past moment of intimacy you cherish, then recreate the feeling with a new touch"
+  },
+  {
+    "id": 1798265054304.3252,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Edge Play",
+    "prompt": "Lightly trace the line of their jaw, then pull back just before they expect it, repeating the gentle tease"
+  },
+  {
+    "id": 1798265054304.062,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Shared Rhythm",
+    "prompt": "Hold hands and synchronize your movements to a slow beat, feeling the connection deepen"
+  },
+  {
+    "id": 1798265054304.3171,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Scent Trail",
+    "prompt": "Apply your favorite scent to your neck, then lean in close, letting the aroma mix with your breath"
+  },
+  {
+    "id": 1798265054304.3562,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Gentle Grip",
+    "prompt": "Interlace fingers lightly, then slowly pull apart, feeling the stretch and reconnection"
+  },
+  {
+    "id": 1798265054304.9517,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Promise Pause",
+    "prompt": "Make a silent promise with your eyes for the next hour, then honor it with your first touch"
+  },
+  {
+    "id": 1798265054304.5657,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Whispered Direction",
+    "prompt": "Guide them with only words, describing exactly where to touch you next"
+  },
+  {
+    "id": 1798265054304.0215,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Mirror Match",
+    "prompt": "Copy their exact movement, then invite them to copy yours, creating a feedback loop of touch"
+  },
+  {
+    "id": 1798265054304.622,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Velvet Voice",
+    "prompt": "Read a line of poetry in a breathy tone, then let the words fade into a kiss"
+  },
+  {
+    "id": 1798265054304.842,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Secret Signal",
+    "prompt": "Agree on a subtle hand gesture, then use it to silently steer the next move"
+  },
+  {
+    "id": 1798265054304.6196,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Pulse Point",
+    "prompt": "Trace the vein on their inner elbow, then blow gently on the damp skin"
+  },
+  {
+    "id": 1798265054304.2769,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Rhythm Response",
+    "prompt": "Tap a steady beat on their shoulder, then shift to a faster rhythm and observe their reaction"
+  },
+  {
+    "id": 1798265054304.6782,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Soft Challenge",
+    "prompt": "Gently restrain their wrists with one of your hands, then tease with the other"
+  },
+  {
+    "id": 1798265054304.9766,
+    "zone": 2,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Intention Eye",
+    "prompt": "Lock eyes and silently set an intention for the next few minutes, then act on it"
+  },
+  {
+    "id": 1798265125197.0776,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Moonlit Kiss",
+    "prompt": "Kiss with such passion that your lips bruise, holding each other tightly until you both lose breath."
+  },
+  {
+    "id": 1798265125197.8196,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Sensual Whisper",
+    "prompt": "Whisper a dare into your partner's ear, then act it out immediately with urgency and hunger."
+  },
+  {
+    "id": 1798265125197.8906,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Passionate Embrace",
+    "prompt": "Wrap your legs around your partner's waist and grind against them with desperate need, moaning loudly."
+  },
+  {
+    "id": 1798265125197.044,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Desire Hunt",
+    "prompt": "Race to find hidden toys (like a feather or ice cube) while your partner watches, then use the first item to tease them fiercely."
+  },
+  {
+    "id": 1798265125197.8804,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Breathless Connection",
+    "prompt": "Take three deep breaths, then explode into a passionate kiss, biting their lip and pulling their hair."
+  },
+  {
+    "id": 1798265125197.8142,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Velvet Touch",
+    "prompt": "Blindfold your partner and use ice cubes to trace their body, then switch to your tongue for a contrast of temperatures."
+  },
+  {
+    "id": 1798265125197.2322,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Siren's Call",
+    "prompt": "Sing a low, throaty melody while running your hands down their body, making them shiver with desire."
+  },
+  {
+    "id": 1798265125197.4348,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Ignited Passion",
+    "prompt": "Light two candles. Dance wildly around them, then ignite passion by kissing fiercely under the flames."
+  },
+  {
+    "id": 1798265125197.767,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Electric Current",
+    "prompt": "Use a vibrating toy on your partner's most sensitive spot while they do the same to you, pushing the intensity to the limit."
+  },
+  {
+    "id": 1798265125197.387,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Tempting Tease",
+    "prompt": "Wear a blindfold and let your partner push your hands to their most sensitive areas, making you beg."
+  },
+  {
+    "id": 1798265125197.979,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Starlight Serenade",
+    "prompt": "Whisper 'I want you' with every touch, undressing each other slowly while maintaining intense eye contact."
+  },
+  {
+    "id": 1798265125197.5945,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Caged Heat",
+    "prompt": "Bind your partner's wrists and ankles, then tease them until they beg, ending with a passionate kiss."
+  },
+  {
+    "id": 1798265125197.0034,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Hungry Lips",
+    "prompt": "Kiss and bite their neck and jawline, leaving visible marks, then whisper 'Mine' with a smirk."
+  },
+  {
+    "id": 1798265125197.3865,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Sensual Massage",
+    "prompt": "Massage with oil, then move your hands lower, focusing on intimate areas with slow, teasing strokes."
+  },
+  {
+    "id": 1798265125197.7366,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Fevered Embrace",
+    "prompt": "Hold each other in a tight embrace, rocking back and forth until you both climax."
+  },
+  {
+    "id": 1798265125197.4595,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Wildfire",
+    "prompt": "Start slow, then build to a frenzy, losing all inhibition and letting passion consume you completely."
+  },
+  {
+    "id": 1798265125197.6843,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Velvet Chains",
+    "prompt": "Use silk restraints to bind your partner, then explore their body with your mouth, leaving no part untouched."
+  },
+  {
+    "id": 1798265125197.7585,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Midnight Rendezvous",
+    "prompt": "In a dark room, let your hands and mouths explore each other blindly, guided only by touch."
+  },
+  {
+    "id": 1798265125197.5186,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Electric Touch",
+    "prompt": "Use a mild electric toy on your partner, then switch to your fingers for a combination of sensations."
+  },
+  {
+    "id": 1798265125197.0444,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Siren's Embrace",
+    "prompt": "Hold your partner in a deep embrace, feeling every heartbeat, and move together until you both collapse in pleasure."
+  },
+  {
+    "id": 1798265125197.8142,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Fiery Kiss",
+    "prompt": "Kiss with such force that it leaves a mark, then pull them closer for a more intense connection."
+  },
+  {
+    "id": 1798265125197.033,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Darling's Desire",
+    "prompt": "Take control and show your partner exactly how you want it, with confidence and passion."
+  },
+  {
+    "id": 1798265125197.9258,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Passion's Pulse",
+    "prompt": "Move in a rhythm that matches your racing heartbeats, building to an explosive climax."
+  },
+  {
+    "id": 1798265125197.0994,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Soul Mates",
+    "prompt": "Fuse your bodies together, moving as one until you are completely lost in each other."
+  },
+  {
+    "id": 1798265125197.693,
+    "zone": 3,
+    "cat": "foreplay",
+    "reveal": "self",
+    "title": "Ultimate Surrender",
+    "prompt": "Give yourself completely to your partner, moaning your pleasure without holding back, and let them push you to the edge."
+  },
+  {
+    "id": 1798265158139.896,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Unspoken Fear",
+    "prompt": "Share a fear you’ve never told your partner because you were afraid it would change how they see you."
+  },
+  {
+    "id": 1798265158139.923,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Broken Trust",
+    "prompt": "Describe a time you hurt your partner deeply and what you wish you had done differently in the aftermath."
+  },
+  {
+    "id": 1798265158139.375,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Body Map",
+    "prompt": "Guide your partner’s hand to a place on your body that holds emotional significance and explain why."
+  },
+  {
+    "id": 1798265158139.9133,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Silent Grief",
+    "prompt": "Reveal a loss you carry that your partner doesn’t fully understand and ask them to sit with you in it."
+  },
+  {
+    "id": 1798265158139.3696,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Mask",
+    "prompt": "Show your partner the version of you that you hide from the world and explain what it needs to feel safe."
+  },
+  {
+    "id": 1798265158139.823,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Unmet Needs",
+    "prompt": "Confess a need you’ve stopped asking for because you assumed it would never be met."
+  },
+  {
+    "id": 1798265158139.1006,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Forbidden Attraction",
+    "prompt": "Share a moment you felt drawn to someone else and what it revealed about a void in your relationship."
+  },
+  {
+    "id": 1798265158139.205,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Childhood Wound",
+    "prompt": "Describe a childhood wound that still shapes how you love and ask your partner to hold space for it."
+  },
+  {
+    "id": 1798265158139.48,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Hardest Apology",
+    "prompt": "Apologize for something you’ve never fully taken responsibility for, without making excuses."
+  },
+  {
+    "id": 1798265158139.7898,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Sexual Shadow",
+    "prompt": "Reveal a sexual desire or fantasy you’ve been too ashamed to voice and invite your partner’s honest reaction."
+  },
+  {
+    "id": 1798265158139.668,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Silent Resentment",
+    "prompt": "Name a resentment you’ve been holding and explain the story you’ve told yourself about it."
+  },
+  {
+    "id": 1798265158140.141,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Breaking Point",
+    "prompt": "Recall the moment you came closest to leaving and what kept you or what you wish had been different."
+  },
+  {
+    "id": 1798265158140.0178,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Love Language Mismatch",
+    "prompt": "Demonstrate how you most need to be loved right now and ask your partner to meet you there."
+  },
+  {
+    "id": 1798265158140.8699,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Secret Shame",
+    "prompt": "Confess something you believe would make your partner love you less if they truly knew it."
+  },
+  {
+    "id": 1798265158140.874,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Mirror Dialogue",
+    "prompt": "Look into each other’s eyes and state one truth about your relationship you’ve been avoiding."
+  },
+  {
+    "id": 1798265158140.2625,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Inherited Patterns",
+    "prompt": "Share a relationship pattern from your parents that you repeat and ask your partner to help you break it."
+  },
+  {
+    "id": 1798265158140.2795,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Unsent Letter",
+    "prompt": "Read aloud a letter you wrote to your partner but never sent, then burn it together."
+  },
+  {
+    "id": 1798265158140.834,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Sexual No",
+    "prompt": "Tell your partner about a time you said yes when you meant no and ask for their forgiveness and patience."
+  },
+  {
+    "id": 1798265158140.1714,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Future Ghost",
+    "prompt": "Describe a future you fear for your relationship and ask your partner to help you build a different one."
+  },
+  {
+    "id": 1798265158140.53,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Body Grief",
+    "prompt": "Share something about your body you struggle to accept and ask your partner to witness your vulnerability."
+  },
+  {
+    "id": 1798265158140.332,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Emotional Infidelity",
+    "prompt": "Admit to an emotional connection outside the relationship that crossed a line and discuss repair."
+  },
+  {
+    "id": 1798265158140.104,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "The Silent Treatment",
+    "prompt": "Explain what shuts you down during conflict and what your partner can do to bring you back."
+  },
+  {
+    "id": 1798265158140.2324,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Legacy of Love",
+    "prompt": "Define what kind of love story you want to leave behind and whether you’re currently writing it."
+  },
+  {
+    "id": 1798265158140.8823,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Unconditional Test",
+    "prompt": "Ask your partner to share their hardest truth and promise to receive it without judgment or defense."
+  },
+  {
+    "id": 1798265158140.157,
+    "zone": 3,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Eternal Now",
+    "prompt": "Hold each other and describe what you love about your partner in this exact moment, without referencing the past or future."
+  },
+  {
+    "id": 1798265211565.5828,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Favorite Memory",
+    "prompt": "Describe your favorite memory of us so far and why it stands out to you."
+  },
+  {
+    "id": 1798265211565.1755,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Love Language",
+    "prompt": "Share which love language makes you feel most cherished and give a recent example."
+  },
+  {
+    "id": 1798265211565.1038,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Perfect Day",
+    "prompt": "Describe what your ideal day spent together would look like from morning to night."
+  },
+  {
+    "id": 1798265211565.9412,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Appreciation",
+    "prompt": "Name three things your partner does that make your life easier or better."
+  },
+  {
+    "id": 1798265211565.3352,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "First Impression",
+    "prompt": "What was your first impression of me, and how has it changed since then?"
+  },
+  {
+    "id": 1798265211565.3208,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Safe Space",
+    "prompt": "When do you feel safest and most understood by me?"
+  },
+  {
+    "id": 1798265211565.657,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Future Dreams",
+    "prompt": "Share a dream you have for our life together in the next five years."
+  },
+  {
+    "id": 1798265211565.1401,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Small Gestures",
+    "prompt": "What small thing could I do more often to show you I care?"
+  },
+  {
+    "id": 1798265211565.5908,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Laughter",
+    "prompt": "Recall a time we laughed until we couldn't stop—what happened?"
+  },
+  {
+    "id": 1798265211565.4067,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Strengths",
+    "prompt": "What do you think is our greatest strength as a couple?"
+  },
+  {
+    "id": 1798265211565.4812,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Comfort",
+    "prompt": "Describe a moment when you felt completely comfortable being yourself around me."
+  },
+  {
+    "id": 1798265211565.8318,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gratitude",
+    "prompt": "Tell me something about me that you never properly thanked me for."
+  },
+  {
+    "id": 1798265211565.3564,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Adventure",
+    "prompt": "Where would you love to travel with me, and what would you want to do there?"
+  },
+  {
+    "id": 1798265211565.3423,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Support",
+    "prompt": "How can I better support you when you're having a hard day?"
+  },
+  {
+    "id": 1798265211565.318,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Inside Jokes",
+    "prompt": "What's your favorite inside joke or silly thing only we understand?"
+  },
+  {
+    "id": 1798265211565.161,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Moments",
+    "prompt": "Describe a quiet moment with me that you still think about often."
+  },
+  {
+    "id": 1798265211565.1885,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Growth",
+    "prompt": "How have you grown because of our relationship?"
+  },
+  {
+    "id": 1798265211565.1106,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Touch",
+    "prompt": "What kind of physical affection do you crave most from me?"
+  },
+  {
+    "id": 1798265211565.1538,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Traditions",
+    "prompt": "What tradition would you like us to start together?"
+  },
+  {
+    "id": 1798265211565.4272,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Listening",
+    "prompt": "When do you feel most heard and listened to by me?"
+  },
+  {
+    "id": 1798265211565.5989,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Surprise",
+    "prompt": "What's a surprise you'd love for me to plan for you?"
+  },
+  {
+    "id": 1798265211565.3713,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Teamwork",
+    "prompt": "What challenge did we face together that brought us closer?"
+  },
+  {
+    "id": 1798265211565.3955,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Words",
+    "prompt": "What words or phrases do you love hearing me say?"
+  },
+  {
+    "id": 1798265211565.5735,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Balance",
+    "prompt": "How do we best balance time together with time apart?"
+  },
+  {
+    "id": 1798265211565.3823,
+    "zone": 2,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Home",
+    "prompt": "What makes our time together feel like home to you?"
+  },
+  {
+    "id": 1798265246562.8472,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Echoes",
+    "prompt": "Two people sitting in comfortable silence, feeling a subtle resonance in their unspoken understanding."
+  },
+  {
+    "id": 1798265246562.0347,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Threads",
+    "prompt": "A shared cup of tea where steam rises in a quiet dance between two hands."
+  },
+  {
+    "id": 1798265246562.7234,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Soft Resonance",
+    "prompt": "A glance held for a moment longer than usual, carrying a quiet understanding."
+  },
+  {
+    "id": 1798265246562.8496,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Whispering Links",
+    "prompt": "Two friends sharing a secret smile across a crowded room."
+  },
+  {
+    "id": 1798265246562.739,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Tender Moments",
+    "prompt": "A brief touch on the arm during a conversation, warm and fleeting."
+  },
+  {
+    "id": 1798265246562.0203,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Subtle Bonds",
+    "prompt": "Two people walking side by side, matching steps without speaking."
+  },
+  {
+    "id": 1798265246562.3853,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Faint Connections",
+    "prompt": "A shared laugh that is quiet and brief, yet deeply felt."
+  },
+  {
+    "id": 1798265246562.2798,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Glance",
+    "prompt": "A fleeting look that says more than words in a quiet room."
+  },
+  {
+    "id": 1798265246562.598,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Understanding",
+    "prompt": "Two people finishing each other's sentences in a soft, natural flow."
+  },
+  {
+    "id": 1798265246562.0454,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Soft Gaze",
+    "prompt": "A sustained, gentle look that conveys care without words."
+  },
+  {
+    "id": 1798265246562.8884,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Hold",
+    "prompt": "A light, brief touch on the shoulder that offers comfort."
+  },
+  {
+    "id": 1798265246562.787,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Faint Pulse",
+    "prompt": "A synchronized heartbeat felt between two people in a quiet moment."
+  },
+  {
+    "id": 1798265246562.827,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Breath",
+    "prompt": "Two people breathing in unison during a moment of shared calm."
+  },
+  {
+    "id": 1798265246562.5542,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Nudge",
+    "prompt": "A light tap on the table to get someone's attention softly."
+  },
+  {
+    "id": 1798265246562.445,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Soft Reach",
+    "prompt": "A hand reaching out to adjust a scarf on someone else's shoulder."
+  },
+  {
+    "id": 1798265246562.2808,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Touch",
+    "prompt": "A brief, light touch on the back of a hand during a walk."
+  },
+  {
+    "id": 1798265246562.292,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Smile",
+    "prompt": "A small, warm smile exchanged between two people in a quiet setting."
+  },
+  {
+    "id": 1798265246562.2793,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Word",
+    "prompt": "A single kind word spoken softly that carries deep meaning."
+  },
+  {
+    "id": 1798265246562.6516,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Soft Eye Contact",
+    "prompt": "A moment of eye contact that feels safe and connecting."
+  },
+  {
+    "id": 1798265246562.1833,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Presence",
+    "prompt": "Two people sitting together, simply being present without needing to speak."
+  },
+  {
+    "id": 1798265246562.573,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Faint Shared Moment",
+    "prompt": "A brief, quiet moment of shared joy in a busy day."
+  },
+  {
+    "id": 1798265246562.906,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Harmony",
+    "prompt": "Two people moving in sync, like dancers without music."
+  },
+  {
+    "id": 1798265246562.5942,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Quiet Bond",
+    "prompt": "A silent agreement between two people to support each other."
+  },
+  {
+    "id": 1798265246562.7144,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Soft Memory",
+    "prompt": "A shared memory recalled with a gentle smile and quiet nod."
+  },
+  {
+    "id": 1798265246562.6,
+    "zone": 1,
+    "cat": "connection",
+    "reveal": "self",
+    "title": "Gentle Whisper",
+    "prompt": "A soft word spoken that lingers in the air between two people."
+  },
+  {
+    "id": 1798265270739.169,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Eye Contact",
+    "prompt": "Lock eyes with your partner for 30 seconds without smiling."
+  },
+  {
+    "id": 1798265270739.6768,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Compliment",
+    "prompt": "Tell your partner one thing you find irresistible about their smile."
+  },
+  {
+    "id": 1798265270739.403,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Whisper",
+    "prompt": "Lean in and whisper a secret compliment in their ear."
+  },
+  {
+    "id": 1798265270739.6157,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Hand Hold",
+    "prompt": "Hold hands and gently trace circles on their palm with your thumb."
+  },
+  {
+    "id": 1798265270739.6465,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Nickname",
+    "prompt": "Give your partner a new flirty nickname and use it for the rest of the game."
+  },
+  {
+    "id": 1798265270739.1042,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Blush",
+    "prompt": "Say something that you think will make your partner blush."
+  },
+  {
+    "id": 1798265270739.1167,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Dance",
+    "prompt": "Stand up and slow dance to an imaginary song for one minute."
+  },
+  {
+    "id": 1798265270739.8096,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Forehead Touch",
+    "prompt": "Touch foreheads and breathe together for 10 seconds."
+  },
+  {
+    "id": 1798265270739.2722,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Lip Bite",
+    "prompt": "Bite your lip playfully while looking at your partner for 5 seconds."
+  },
+  {
+    "id": 1798265270739.8054,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Text",
+    "prompt": "Send your partner a flirty text message from across the room."
+  },
+  {
+    "id": 1798265270739.2947,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Hug",
+    "prompt": "Give your partner a 20-second hug and tell them why you like being close to them."
+  },
+  {
+    "id": 1798265270739.5605,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Cheek Kiss",
+    "prompt": "Give your partner a quick kiss on the cheek."
+  },
+  {
+    "id": 1798265270739.603,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Stare",
+    "prompt": "Stare into each other's eyes and say nothing for 15 seconds."
+  },
+  {
+    "id": 1798265270739.2993,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Tease",
+    "prompt": "Playfully tease your partner about something cute they do."
+  },
+  {
+    "id": 1798265270739.684,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Arm Around",
+    "prompt": "Put your arm around your partner and pull them close."
+  },
+  {
+    "id": 1798265270739.2178,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Voice",
+    "prompt": "Say \"I like you\" in your most playful voice."
+  },
+  {
+    "id": 1798265270739.9976,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Shoulder Touch",
+    "prompt": "Gently touch your partner's shoulder and lean in close."
+  },
+  {
+    "id": 1798265270739.1948,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Laugh",
+    "prompt": "Try to make your partner laugh using only your eyes and face."
+  },
+  {
+    "id": 1798265270739.6982,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Compliment Look",
+    "prompt": "Tell your partner what your favorite thing about their appearance is today."
+  },
+  {
+    "id": 1798265270739.156,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Near Whisper",
+    "prompt": "Whisper \"you're cute\" from just inches away without touching."
+  },
+  {
+    "id": 1798265270739.7925,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Hand Kiss",
+    "prompt": "Kiss the back of your partner's hand."
+  },
+  {
+    "id": 1798265270739.1243,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Leg Touch",
+    "prompt": "Let your knees or legs touch under the table for one full round."
+  },
+  {
+    "id": 1798265270739.6982,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Smile Challenge",
+    "prompt": "See who can hold a flirty smile the longest without laughing."
+  },
+  {
+    "id": 1798265270739.4846,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Close Talk",
+    "prompt": "Stand very close but not touching and share a favorite memory together."
+  },
+  {
+    "id": 1798265270739.3948,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Admire",
+    "prompt": "Look at your partner like they're the most attractive person in the room for 10 seconds."
+  },
+  {
+    "id": 1798265483632.9868,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Whisper at the Table",
+    "prompt": "You lean close and share a secret smile while the candle flickers between you."
+  },
+  {
+    "id": 1798265483632.1865,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Shared Glance",
+    "prompt": "Across the table, catch your partner's eye and hold it a beat longer than polite."
+  },
+  {
+    "id": 1798265483632.431,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Flirty Footnote",
+    "prompt": "Slide a note under a napkin that says something bold but not crude."
+  },
+  {
+    "id": 1798265483632.7134,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Tease",
+    "prompt": "Ask your partner what they would do if the game paused and nobody looked."
+  },
+  {
+    "id": 1798265483632.1428,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Candlelight Dare",
+    "prompt": "Choose a card from the deck and read the instruction aloud with a wink."
+  },
+  {
+    "id": 1798265483632.0457,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Bidding Game",
+    "prompt": "Make a flirtatious bid for a cuddle, then let your partner decide."
+  },
+  {
+    "id": 1798265483632.2097,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Silent Auction",
+    "prompt": "Bid on an afternoon together using playful promises and knowing looks."
+  },
+  {
+    "id": 1798265483632.1145,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Question Jar",
+    "prompt": "Pick a question from the jar and answer it with your partner watching."
+  },
+  {
+    "id": 1798265483632.1355,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Confession Circle",
+    "prompt": "Admit a small, flirty secret while the others listen with amusement."
+  },
+  {
+    "id": 1798265483632.7532,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Dare List",
+    "prompt": "Invent a dare that involves a dance, a whisper, or a stolen moment."
+  },
+  {
+    "id": 1798265483632.1804,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Map of Touch",
+    "prompt": "Trace a pretend map on your partner's hand and ask them to guess each place."
+  },
+  {
+    "id": 1798265483632.8154,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Banter Pack",
+    "prompt": "Trade playful insults that sound like compliments and watch who blinks."
+  },
+  {
+    "id": 1798265483632.206,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Midnight Snack",
+    "prompt": "Offer a bite from your plate and describe it in a way that makes your partner hungry."
+  },
+  {
+    "id": 1798265483632.7366,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Invitation",
+    "prompt": "Ask your partner to join you for a private game of cards and a lot less clothing."
+  },
+  {
+    "id": 1798265483632.437,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Shared Secret",
+    "prompt": "Share a fantasy with your partner and ask them to keep it between only you."
+  },
+  {
+    "id": 1798265483632.276,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Compliment Game",
+    "prompt": "Each gives a compliment that is also a challenge to the other."
+  },
+  {
+    "id": 1798265483632.7847,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Hand Squeeze",
+    "prompt": "Squeeze your partner's hand under the table and hold on for a moment."
+  },
+  {
+    "id": 1798265483632.2532,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Flirty Pause",
+    "prompt": "Stop mid-sentence, look up, and ask a question that makes your partner blush."
+  },
+  {
+    "id": 1798265483632.0247,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Table Flip",
+    "prompt": "Pretend to dramatically reveal a hidden card and read it with a smile."
+  },
+  {
+    "id": 1798265483632.535,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Mutual Stare",
+    "prompt": "Hold eye contact until either of you laughs, then blush and look away."
+  },
+  {
+    "id": 1798265483632.8782,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Secret Signal",
+    "prompt": "Create a small gesture that invites your partner to follow and use it to change the game."
+  },
+  {
+    "id": 1798265483632.5728,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Teasing Word",
+    "prompt": "Whisper a word in your partner's ear and see how they react."
+  },
+  {
+    "id": 1798265483632.476,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Promise Card",
+    "prompt": "Draw a card that instructs your partner to ask for a promise to try something new."
+  },
+  {
+    "id": 1798265483632.2024,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Laughter Challenge",
+    "prompt": "Tell a joke that is so bad it makes your partner laugh into your shoulder."
+  },
+  {
+    "id": 1798265483632.1997,
+    "zone": 2,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "The Final Look",
+    "prompt": "End the night by saying what you want next, then let your partner choose."
+  },
+  {
+    "id": 1798265511836.397,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Sweet Nothings",
+    "prompt": "Whisper something you've been wanting to do to them later into their ear."
+  },
+  {
+    "id": 1798265511836.2795,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Eye Lock",
+    "prompt": "Look into each other's eyes for 30 seconds without smiling or looking away."
+  },
+  {
+    "id": 1798265511836.7334,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Hands On",
+    "prompt": "Give your partner a 30-second shoulder rub without them asking."
+  },
+  {
+    "id": 1798265511836.9731,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Name Drop",
+    "prompt": "Say your partner's name in your most playful, teasing voice."
+  },
+  {
+    "id": 1798265511836.5408,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Hidden Note",
+    "prompt": "Write a flirty note and slip it into their pocket or bag to find later."
+  },
+  {
+    "id": 1798265511836.99,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Slow Sway",
+    "prompt": "Slow dance to a song only you can hear for one full minute."
+  },
+  {
+    "id": 1798265511836.5974,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Smile Check",
+    "prompt": "Compliment your partner's smile and tell them what it does to you."
+  },
+  {
+    "id": 1798265511836.3503,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Apart Together",
+    "prompt": "Tell them one thing you love thinking about when you're away from them."
+  },
+  {
+    "id": 1798265511836.4211,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Hand Talk",
+    "prompt": "Hold hands and describe exactly how it feels to hold theirs."
+  },
+  {
+    "id": 1798265511836.6987,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Mirror Love",
+    "prompt": "Look at each other in a mirror and name one thing you see that you adore."
+  },
+  {
+    "id": 1798265511836.473,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Gentle Pinch",
+    "prompt": "Give them a light, playful pinch on the arm or shoulder."
+  },
+  {
+    "id": 1798265511836.5627,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Voice Tease",
+    "prompt": "Record a 10-second flirty voice message and send it right now."
+  },
+  {
+    "id": 1798265511836.499,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Kiss Map",
+    "prompt": "Trade three quick kisses anywhere except the lips."
+  },
+  {
+    "id": 1798265511836.4768,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Distance Flirt",
+    "prompt": "Text them something flirty from the next room without getting up."
+  },
+  {
+    "id": 1798265511836.7168,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "First Spark",
+    "prompt": "Share the moment you first realized you were attracted to them."
+  },
+  {
+    "id": 1798265511836.1523,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "No Tickle",
+    "prompt": "Declare a one-minute tickle truce and cuddle instead."
+  },
+  {
+    "id": 1798265511836.9626,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Heart Beat",
+    "prompt": "Place your hand on their chest and feel each other's heartbeat together."
+  },
+  {
+    "id": 1798265511836.8748,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Pet Names",
+    "prompt": "Invent a new flirty nickname for each other on the spot."
+  },
+  {
+    "id": 1798265511836.7825,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Stare Contest",
+    "prompt": "See who can hold eye contact the longest without laughing or looking away."
+  },
+  {
+    "id": 1798265511836.557,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Hair Touch",
+    "prompt": "Gently run your fingers through your partner's hair for 30 seconds."
+  },
+  {
+    "id": 1798265511836.3435,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Style Points",
+    "prompt": "Compliment something specific about their outfit or style today."
+  },
+  {
+    "id": 1798265511836.1538,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Someday Scene",
+    "prompt": "Describe a flirty date or scenario you'd love to try together someday."
+  },
+  {
+    "id": 1798265511836.0515,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Cheek Dash",
+    "prompt": "Give them a quick kiss on the cheek and playfully run away."
+  },
+  {
+    "id": 1798265511836.2734,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Shoulder Touch",
+    "prompt": "Sit close enough that your shoulders or legs are touching for two minutes."
+  },
+  {
+    "id": 1798265511836.9104,
+    "zone": 1,
+    "cat": "flirty",
+    "reveal": "self",
+    "title": "Compliment Shower",
+    "prompt": "Tell your partner three things you find attractive about them right now."
+  },
+  {
+    "id": 1798265605006.309,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Never Have I Ever",
+    "prompt": "Take a shot if you have"
+  },
+  {
+    "id": 1798265605006.5,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Truth or Drink",
+    "prompt": "Answer honestly or take a double"
+  },
+  {
+    "id": 1798265605006.792,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Categories",
+    "prompt": "Name drinks, finish glass if you fail"
+  },
+  {
+    "id": 1798265605006.1365,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Thumb Master",
+    "prompt": "Last to put thumb down drinks"
+  },
+  {
+    "id": 1798265605006.2231,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Power Hour",
+    "prompt": "Drink a shot each minute, keep going"
+  },
+  {
+    "id": 1798265605006.3284,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Ring of Fire",
+    "prompt": "Draw a card, follow the rule"
+  },
+  {
+    "id": 1798265605006.5928,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Body Shots",
+    "prompt": "Take a shot off a player's body"
+  },
+  {
+    "id": 1798265605006.869,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Never Have I Ever (Hard)",
+    "prompt": "Take multiple shots if true"
+  },
+  {
+    "id": 1798265605006.2358,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Flip Cup",
+    "prompt": "Finish and flip, loser drinks double"
+  },
+  {
+    "id": 1798265605006.277,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Kings Cup",
+    "prompt": "Draw card, rule applies for the round"
+  },
+  {
+    "id": 1798265605006.2202,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Social Drink",
+    "prompt": "Everyone drinks at the same time"
+  },
+  {
+    "id": 1798265605006.2896,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Waterfall",
+    "prompt": "Start drinking, stop when left player stops"
+  },
+  {
+    "id": 1798265605006.7861,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Never Have I Ever (Wild)",
+    "prompt": "Take a shot or do a dare"
+  },
+  {
+    "id": 1798265605006.5962,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Most Likely",
+    "prompt": "Point to a player, they drink"
+  },
+  {
+    "id": 1798265605006.437,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Drink if...",
+    "prompt": "Condition triggers a drink for the group"
+  },
+  {
+    "id": 1798265605006.6218,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Pass the Bottle",
+    "prompt": "Pass clockwise, break rule take a shot"
+  },
+  {
+    "id": 1798265605006.747,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Shotgun Race",
+    "prompt": "First to finish others take a penalty"
+  },
+  {
+    "id": 1798265605006.5146,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Never Have I Ever (Deep)",
+    "prompt": "Take multiple shots or confess a secret"
+  },
+  {
+    "id": 1798265605006.2146,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Categories (Booze)",
+    "prompt": "Name drinks, fail and drink"
+  },
+  {
+    "id": 1798265605006.636,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Truth or Dare",
+    "prompt": "Drink for refusal or completion"
+  },
+  {
+    "id": 1798265605006.1064,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Never Have I Ever (Extreme)",
+    "prompt": "Finish your drink if true"
+  },
+  {
+    "id": 1798265605006.6345,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Drink-a-thon",
+    "prompt": "Chug your drink quickly"
+  },
+  {
+    "id": 1798265605006.2866,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Never Have I Ever (Risk)",
+    "prompt": "Take a shot or accept a dare"
+  },
+  {
+    "id": 1798265605006.7463,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Spin the Bottle",
+    "prompt": "Drink based on who it lands on"
+  },
+  {
+    "id": 1798265605006.5334,
+    "zone": 3,
+    "cat": "drinking",
+    "reveal": "self",
+    "title": "Last Call",
+    "prompt": "Last to finish their drink does a penalty"
+  },
+  {
+    "id": 1798265676982.8313,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Slow Burn",
+    "prompt": "Take turns undressing each other using only your teeth and lips"
+  },
+  {
+    "id": 1798265676982.0703,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Blind Trust",
+    "prompt": "Blindfold your partner and tease their most sensitive spots with fingertips, breath, and tongue"
+  },
+  {
+    "id": 1798265676982.866,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Ice Silk",
+    "prompt": "Trace an ice cube slowly over your partner's inner thighs, chest, and neck — follow each trail with warm kisses"
+  },
+  {
+    "id": 1798265676982.8447,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Fantasy First",
+    "prompt": "Whisper your dirtiest fantasy in your partner's ear, then begin acting it out together"
+  },
+  {
+    "id": 1798265676982.7705,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Oral Devotion",
+    "prompt": "Give your partner ten uninterrupted minutes of oral pleasure — no reciprocation required tonight"
+  },
+  {
+    "id": 1798265676982.021,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Edge Play",
+    "prompt": "Bring your partner to the edge of climax three times before finally letting them come"
+  },
+  {
+    "id": 1798265676983.9229,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Mirror Game",
+    "prompt": "Make love in front of a full-length mirror and hold eye contact through the glass the entire time"
+  },
+  {
+    "id": 1798265676983.19,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Feather Touch",
+    "prompt": "Use a feather, silk scarf, and bare fingertips to arouse your partner without touching below the waist"
+  },
+  {
+    "id": 1798265676983.5725,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Silent Seduction",
+    "prompt": "Arouse each other to climax without speaking a single word"
+  },
+  {
+    "id": 1798265676983.2473,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Body Worship",
+    "prompt": "Kiss and lick every inch of your partner's body from head to toe before anything else happens"
+  },
+  {
+    "id": 1798265676983.223,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Silk Bound",
+    "prompt": "Lightly tie your partner's wrists with silk scarves and take complete control of their pleasure"
+  },
+  {
+    "id": 1798265676983.6973,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Eye Contact",
+    "prompt": "Masturbate facing each other, never breaking eye contact until you both finish"
+  },
+  {
+    "id": 1798265676983.6577,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "New Angle",
+    "prompt": "Your partner chooses a position neither of you has tried — laughter and clumsy instructions allowed"
+  },
+  {
+    "id": 1798265676983.7405,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Beg for It",
+    "prompt": "Tease your partner relentlessly until they beg out loud before you finally give them what they want"
+  },
+  {
+    "id": 1798265676983.483,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Role Reversal",
+    "prompt": "Tonight the dominant partner submits completely — switch your power dynamic entirely"
+  },
+  {
+    "id": 1798265676983.2874,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Chocolate Trail",
+    "prompt": "Drizzle chocolate or body paint over erogenous zones and lick every drop clean"
+  },
+  {
+    "id": 1798265676983.69,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Strip Show",
+    "prompt": "Perform a slow striptease while your partner watches, then let them finish undressing you"
+  },
+  {
+    "id": 1798265676983.5945,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Sixty Seconds",
+    "prompt": "Pleasure your partner orally for exactly sixty seconds on the clock — make every second count"
+  },
+  {
+    "id": 1798265676983.8179,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Hands Behind",
+    "prompt": "Pleasure each other without using your hands at all — mouths and bodies only"
+  },
+  {
+    "id": 1798265676983.257,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Countdown Climax",
+    "prompt": "Whoever climaxes first must fulfill one secret desire of the other tomorrow night"
+  },
+  {
+    "id": 1798265676983.482,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Scent and Sensation",
+    "prompt": "Blindfolded, your partner must identify your body by touch and scent alone before you touch them"
+  },
+  {
+    "id": 1798265676983.113,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Temperature Play",
+    "prompt": "Alternate warm candle wax drips from low height with ice and hot breath over the same patch of skin"
+  },
+  {
+    "id": 1798265676983.2107,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Dirty Talk",
+    "prompt": "Narrate everything you are about to do to your partner in explicit detail before doing any of it"
+  },
+  {
+    "id": 1798265676983.1648,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Against the Wall",
+    "prompt": "Take your partner against the wall — pinned, urgent, and completely unrestrained"
+  },
+  {
+    "id": 1798265676983.0786,
+    "zone": 3,
+    "cat": "erotic",
+    "reveal": "self",
+    "title": "Afterglow Truths",
+    "prompt": "After climax, whisper three things you loved most about tonight — then begin round two"
+  },
+  {
+    "id": 1798265955411.3809,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Full Submission",
+    "prompt": "Surrender complete control for one full round — every position, touch, and permission comes from the dominant partner only."
+  },
+  {
+    "id": 1798265955411.3796,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "The Blindfold Night",
+    "prompt": "Blindfold your partner completely; for twenty minutes they receive only what you choose — touch, taste, warmth, or denial."
+  },
+  {
+    "id": 1798265955411.1628,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Bound Four Corners",
+    "prompt": "Restrain wrists and ankles to the bed corners; alternate feather-light teasing and firm grips along the bound lines."
+  },
+  {
+    "id": 1798265955411.967,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Command and Obey",
+    "prompt": "Issue five escalating commands the submissive must fulfill exactly — kneeling, begging, thanking, serving, surrendering."
+  },
+  {
+    "id": 1798265955411.0872,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Edge Denied",
+    "prompt": "Bring your partner to the brink three times using hands and mouth; release only when they beg by name and pass a safeword check."
+  },
+  {
+    "id": 1798265955411.7969,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Impact Cadence",
+    "prompt": "Deliver soft paddle or hand spanks in steady rhythm while the submissive counts aloud and thanks you after every fifth strike."
+  },
+  {
+    "id": 1798265955411.259,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Collar and Devotion",
+    "prompt": "Collar your partner with ribbon or necklace; for the next hour they speak only when permitted and serve you completely."
+  },
+  {
+    "id": 1798265955411.2183,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Temperature Torment",
+    "prompt": "Alternate ice and warm oil along the spine, thighs, and neck — never linger, let the contrast drive them desperate."
+  },
+  {
+    "id": 1798265955411.658,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Whispered Control",
+    "prompt": "Whisper instructions only your partner can hear; disobedience earns a ten-minute teasing delay of all touch."
+  },
+  {
+    "id": 1798265955411.4165,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "The Waiting Pose",
+    "prompt": "The submissive kneels, hands clasped behind back, eyes lowered — denied three times before permission to move or speak is granted."
+  },
+  {
+    "id": 1798265955411.5522,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Sensation Storm",
+    "prompt": "Feather, fur, fingernails, and breath — map every nerve ending while your partner is bound and blindfolded."
+  },
+  {
+    "id": 1798265955411.0935,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Orgasm Ownership",
+    "prompt": "You alone decide tonight whether release happens — your partner must ask permission each time and thank you afterward."
+  },
+  {
+    "id": 1798265955411.1082,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Mirror Surrender",
+    "prompt": "Before a mirror, guide your partner's hands over their own body while narrating every reaction aloud."
+  },
+  {
+    "id": 1798265955411.9753,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Breath and Closeness",
+    "prompt": "Synchronize slow breathing, lips nearly touching, never quite kissing until your partner begs — withdrawal builds the ache."
+  },
+  {
+    "id": 1798265955411.6753,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Mark and Claim",
+    "prompt": "With consent, leave one visible mark where only you both will know — a bite or grip bruise, proof of ownership for the night."
+  },
+  {
+    "id": 1798265955411.1182,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Predicament Hold",
+    "prompt": "Bind wrists lightly to the headboard; the submissive must hold a raised position — dropping it pauses all pleasure until held again."
+  },
+  {
+    "id": 1798265955411.0667,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Service Kneel",
+    "prompt": "The submissive kneels and attends to your every need for thirty minutes — feet, hands, drink, undressing — with thanks for each touch."
+  },
+  {
+    "id": 1798265955411.7769,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Humble Begging",
+    "prompt": "Your partner must beg aloud for each touch, kiss, and moment of contact tonight — nothing is given freely."
+  },
+  {
+    "id": 1798265955411.1558,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Coin of Fate",
+    "prompt": "Flip a coin before each touch: heads brings pleasure, tails brings ten seconds of denial with no contact allowed."
+  },
+  {
+    "id": 1798265955411.3103,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Total Hour",
+    "prompt": "For one full hour you make every decision — clothing, position, words, pacing — with safeword check-ins every ten minutes."
+  },
+  {
+    "id": 1798265955411.091,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Sensory Deprivation",
+    "prompt": "Blindfold, earplugs, bound wrists — use only breath and whispers to build anticipation for twenty minutes."
+  },
+  {
+    "id": 1798265955411.536,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Rope Craft",
+    "prompt": "Learn three basic ties on wrists, thighs, and chest; take turns tying and being tied — keep safety scissors within reach."
+  },
+  {
+    "id": 1798265955411.8586,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Tease Marathon",
+    "prompt": "Fifteen minutes of relentless teasing of the most sensitive spots with strict denial of climax until the timer ends."
+  },
+  {
+    "id": 1798265955411.439,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Ownership Initials",
+    "prompt": "Trace your initials on your partner's body with body paint or lipstick — they wear your claim until shower time."
+  },
+  {
+    "id": 1798265955411.2046,
+    "zone": 3,
+    "cat": "bdsm",
+    "reveal": "pass",
+    "title": "Aftercare Devotion",
+    "prompt": "After tonight's intensity, wrap, hold, warm, and hydrate your partner for twenty quiet minutes — no demands, only care."
+  }
+]
