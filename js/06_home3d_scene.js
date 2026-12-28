@@ -1,0 +1,746 @@
+function addSingleCard() {
+  const title = document.getElementById("newTitle").value.trim(), prompt = document.getElementById("newPrompt").value.trim();
+  if (!title || !prompt) return;
+  deck.push({ id: Date.now(), zone: Number(document.getElementById("newZone").value), cat: document.getElementById("newCat").value, reveal: document.getElementById("newReveal").value, title, prompt });
+  localStorage.setItem("romanticDeck3D", JSON.stringify(deck));
+  broadcastDeckSync();
+  document.getElementById("newTitle").value = ""; document.getElementById("newPrompt").value = "";
+  renderCardList(); renderDeckCategoryToggles();
+}
+
+function importBulkCustomCards() {
+  const raw = document.getElementById("bulkCardLines").value.trim();
+  const fallbackCat = document.getElementById("newCat").value, fallbackZone = Number(document.getElementById("newZone").value), fallbackReveal = document.getElementById("newReveal").value;
+  if (!raw) return alert("Paste card lines first!");
+  const validCats = ALL_DECK_CATEGORIES.map(c => c.id);
+  let added = 0;
+  raw.split("\n").forEach(line => {
+    const clean = line.trim(); if (!clean) return;
+    const parts = clean.split("|").map(p => p.trim());
+    let cat = fallbackCat, zone = fallbackZone, title = "Custom Card", prompt = clean;
+    if (parts.length >= 4 && validCats.includes(parts[0].toLowerCase())) { cat = parts[0].toLowerCase(); zone = [1, 2, 3].includes(Number(parts[1])) ? Number(parts[1]) : fallbackZone; title = parts[2] || "Custom Card"; prompt = parts.slice(3).join(" | "); }
+    else if (parts.length === 3 && validCats.includes(parts[0].toLowerCase())) { cat = parts[0].toLowerCase(); title = parts[1] || "Custom Card"; prompt = parts[2]; }
+    else if (parts.length === 2) { title = parts[0] || "Custom Card"; prompt = parts[1]; }
+    if (prompt) { deck.push({ id: Date.now() + Math.random(), zone, cat, reveal: fallbackReveal, title, prompt }); added++; }
+  });
+  localStorage.setItem("romanticDeck3D", JSON.stringify(deck));
+  broadcastDeckSync();
+  document.getElementById("bulkCardLines").value = "";
+  renderCardList(); renderDeckCategoryToggles();
+  showToastBanner("🃏 Imported " + added + " Cards!", "Auto-sorted by category & zone!");
+}
+
+function exportDeckToJsonFile() {
+  const blob = new Blob([JSON.stringify(deck, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = "AfterHours_Custom_Deck.json"; a.click(); URL.revokeObjectURL(url);
+}
+function importDeckFromJsonFile(fileInput) {
+  const file = fileInput.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const imp = JSON.parse(e.target.result);
+      let added = 0;
+      imp.forEach(it => { if (it.title && it.prompt) { deck.push({ id: Date.now() + Math.random(), zone: Number(it.zone) || 1, cat: (it.cat || "connection").toLowerCase(), reveal: it.reveal || "self", title: String(it.title), prompt: String(it.prompt) }); added++; } });
+      localStorage.setItem("romanticDeck3D", JSON.stringify(deck));
+      renderCardList(); renderDeckCategoryToggles();
+      showToastBanner("📥 Deck Restored!", "Imported " + added + " cards!");
+    } catch (err) { alert("Invalid JSON file."); }
+    fileInput.value = "";
+  };
+  r.readAsText(file);
+}
+
+function applyAiEndpointPreset(preset) {
+  const u = document.getElementById("localAiUrlInput"), m = document.getElementById("localAiModelInput");
+  if (preset === "lmstudio") { u.value = "http://localhost:1234/v1/chat/completions"; m.value = "local-model"; }
+  else if (preset === "ollama") { u.value = "http://localhost:11434/v1/chat/completions"; m.value = "dolphin-llama3"; }
+  else if (preset === "openrouter") { u.value = "https://" + "openrouter.ai" + "/api/v1/chat/completions"; m.value = "openrouter/free"; }
+else if (preset === "groq") { u.value = "https://" + "groq.com" + "/openai/v1/chat/completions"; m.value = "llama-3.1-8b-instant"; }
+else if (preset === "huggingface") { u.value = "https://" + "router.huggingface.co" + "/v1/chat/completions"; m.value = "NousResearch/Hermes-3-Llama-3.1-8B"; }
+}
+
+async function generateCardsFromLocalAI() {
+  const endpoint = document.getElementById("localAiUrlInput").value.trim(), modelName = document.getElementById("localAiModelInput").value.trim() || "local-model";
+  const apiKey = document.getElementById("localAiKeyInput").value.trim(), count = Number(document.getElementById("localAiBatchCount").value) || 15;
+  const cat = document.getElementById("newCat").value, zone = Number(document.getElementById("newZone").value), reveal = document.getElementById("newReveal").value;
+  const btn = document.getElementById("localAiGenBtn");
+  localStorage.setItem("localAiEndpoint", endpoint); localStorage.setItem("localAiModelName", modelName); localStorage.setItem("localAiApiKey", apiKey);
+  updateApiKeyBadges(); sendApiKeysSync();
+  btn.disabled = true; btn.textContent = "Generating " + count + " cards...";
+  const headers = { "Content-Type": "application/json" }; if (apiKey) headers["Authorization"] = "Bearer " + apiKey;
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST", headers,
+      body: JSON.stringify({
+        model: modelName,
+        messages: [
+          { role: "system", content: "Output ONLY pipe-separated lines: Title | Prompt" },
+          { role: "user", content: "Generate " + count + " couples tabletop game cards for category '" + cat + "' at intensity " + zone + "/3. Format strictly as: Title | Prompt with NO numbers or extra text." }
+        ],
+        temperature: 0.85
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error?.message || JSON.stringify(data.error) || ("HTTP " + res.status));
+    const msg = (data.choices && data.choices.at(0) && data.choices.at(0).message) ? data.choices.at(0).message : {};
+    const rawText = String(msg.content || msg.reasoning || "");
+    if (!rawText) throw new Error("Empty model reply: " + JSON.stringify(data).slice(0, 140));
+    let added = 0;
+    rawText.split("\n").forEach(line => {
+      const clean = String(line || "").replace(/^[\d\.\-\*\s]+/, "").trim();
+      if (!clean || clean.indexOf("|") === -1) return;
+      const parts = clean.split("|");
+      const cardTitle = (parts.at(0) || "").trim();
+      const cardPrompt = parts.slice(1).join("|").trim();
+      if (cardTitle && cardPrompt) {
+        deck.push({ id: Date.now() + Math.random(), zone, cat, reveal, title: cardTitle, prompt: cardPrompt });
+        added++;
+      }
+    });
+    localStorage.setItem("romanticDeck3D", JSON.stringify(deck));
+    renderCardList(); renderDeckCategoryToggles();
+    showToastBanner("🤖 Generated " + added + " Cards!", "Added to " + cat.toUpperCase() + "!");
+  } catch (err) { alert("Generator error: " + err.message); }
+  btn.disabled = false; btn.textContent = "🤖 Generate Card Batch";
+}
+
+function renderCardList() {
+  document.getElementById("deckCount").textContent = deck.length;
+  if (document.getElementById("modalDeckCount")) document.getElementById("modalDeckCount").textContent = deck.length;
+  const container = document.getElementById("cardsListContainer"); if (!container) return;
+  const q = String(deckManagerSearchQuery || "").toLowerCase();
+  const filtered = deck.slice().reverse().filter(c => {
+    const cCat = String(c.cat || "").toLowerCase();
+    const cTitle = String(c.title || "").toLowerCase();
+    const cPrompt = String(c.prompt || "").toLowerCase();
+    return (deckManagerFilterCat === "all" || cCat === deckManagerFilterCat) &&
+           (deckManagerFilterZone === "all" || String(c.zone) === deckManagerFilterZone) &&
+           (!q || cTitle.indexOf(q) !== -1 || cPrompt.indexOf(q) !== -1);
+  });
+  container.innerHTML = '<div style="font-size:0.74rem;color:var(--muted);margin-bottom:6px;">Showing ' + Math.min(100, filtered.length) + ' of ' + filtered.length + ' matching card(s)</div>' +
+    filtered.slice(0, 100).map(c => '<div class="list-row"><div style="flex:1;"><span class="badge badge-z' + (c.zone || 1) + '">Z' + (c.zone || 1) + '</span> <span class="badge" style="background:#2b1525;color:var(--gold);">' + escapeHtml(String(c.cat || "").toUpperCase()) + '</span> <strong>' + escapeHtml(String(c.title || "")) + '</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">' + escapeHtml(String(c.prompt || "")) + '</div></div><button class="btn btn-danger" style="padding:3px 7px;" onclick="deck=deck.filter(x=>x.id!==' + c.id + ');localStorage.setItem(\'romanticDeck3D\',JSON.stringify(deck));broadcastDeckSync();renderCardList();renderDeckCategoryToggles();">✕</button></div>').join("");
+} 
+/* =========================================================
+   14. 3D WEBGL / 2D FALLBACK GAME BOARD ENGINE & AUDIO
+   ========================================================= */
+let soundOn = true, audioCtx = null, timerInt = null;
+function toggleSound() { soundOn = !soundOn; document.getElementById("soundBtn").textContent = soundOn ? "🔊 ON" : "🔇 OFF"; }
+function playTone(f, d = 0.14) { if (!soundOn) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.05, audioCtx.currentTime); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d); } catch (e) {} }
+function playV8EngineRev() { if (!soundOn) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(58, audioCtx.currentTime); o.frequency.exponentialRampToValueAtTime(145, audioCtx.currentTime + 0.22); g.gain.setValueAtTime(0.08, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.48); } catch (e) {} }
+function startTimer(sec) { stopTimer(); let r = sec; const tick = () => { document.getElementById("timerDisplay").textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0"); if (r-- <= 0) { stopTimer(); playTone(880, 0.3); } }; tick(); timerInt = setInterval(tick, 1000); }
+function stopTimer() { if (timerInt) clearInterval(timerInt); }
+
+let game = { mode: null, turn: "p1", p1: { name: "Partner 1", pos: 0, sparks: 30 }, p2: { name: "Partner 2", pos: 0, sparks: 30 }, wheelAngle: 0 };
+let frozenTurns = { p1: 0, p2: 0 }, activeOverdrive = { p1: false, p2: false }, activeGhostTurns = { p1: 0, p2: 0 }, fleetSmokeActive = { p1: false, p2: false };
+let activeWager = { type: "none", label: "Just for Fun (No Stakes)" };
+
+function setGameWager() { const val = document.getElementById("wagerSelect").value, labels = { none: "Just for Fun (No Stakes)", coins50: "🪙 50 Love Coin Trophy Pot", massage: "💆 Winner Gets a 15-Min Back Massage", dishes: "🍽️ Winner Skips Tonight's Dishes" }; activeWager = { type: val, label: labels[val] || labels.none }; document.getElementById("activeWagerLabel").textContent = activeWager.label; showToastBanner("🏆 Trophy Pot Set!", activeWager.label); }
+function claimGameWagerWinner() { if (activeWager.type === "none") return alert("Pick a wager in the dropdown first!"); const wk = confirm("Click OK if " + appData.p1Name + " won, or Cancel if " + appData.p2Name + " won.") ? "p1" : "p2", wn = wk === "p1" ? appData.p1Name : appData.p2Name; if (activeWager.type === "coins50") awardCoins(50, wn + " won the 50 Love Coin Trophy Pot!"); else { appData.wallet.unshift({ uid: Date.now(), owner: wk, tier: "Sweet", title: activeWager.label, desc: "Won in 3D Date Night Trophy Pot!", redeemed: false }); saveAppData(); renderRewardsShop(); showToastBanner("🏅 Prize Added!", wn + " received the trophy voucher!"); } activeWager = { type: "none", label: "Just for Fun (No Stakes)" }; document.getElementById("activeWagerLabel").textContent = activeWager.label; }
+
+function honkPlayerHorn(pkOverride) { const pk = pkOverride || game.turn || "p1"; if (appData.carMods?.[pk]?.horn === "stadium") { playTone(440, 0.14); setTimeout(() => playTone(554, 0.14), 110); setTimeout(() => playTone(659, 0.28), 220); } else { playTone(390, 0.12); setTimeout(() => playTone(490, 0.22), 120); } if (Engine3D.carMeshes?.[pk]) Engine3D.carMeshes[pk].position.y += 0.28; appData.stats.horns = (appData.stats.horns || 0) + 1; evaluateAll204Trophies(); }
+function useNitroBoostOnTurn() { const pk = game.turn || "p1", mods = appData.carMods?.[pk]; if (!mods || (mods.nitroCharges || 0) <= 0) return alert("No Nitro charges left! Grab a 3-pack in the Love Coin Store."); mods.nitroCharges--; game[pk].pos += 2; appData.stats.nitroUses = (appData.stats.nitroUses || 0) + 1; saveAppData(); playTone(920, 0.25); document.getElementById("spinResult").textContent = "🔥 NITRO BOOST! +2 Spaces"; updateNitroHudBadge(); }
+function updateNitroHudBadge() { const btn = document.getElementById("hudNitroBtn"); if (btn) btn.textContent = "🔥 Nitro (" + (appData.carMods?.[game.turn || "p1"]?.nitroCharges || 0) + ")"; }
+function triggerHydraulicWheelie() { const pk = game.turn || "p1"; if (!appData.carMods?.[pk]?.hydraulics) return alert("Unlock the 🕺 Hydraulic Lowrider & Wheelie Kit in the Store first!"); Engine3D.wheelieTimer[pk] = 55; playTone(180, 0.14); setTimeout(() => playTone(260, 0.18), 110); }
+function useGrapplingWinch() { const pk = game.turn || "p1", other = pk === "p1" ? "p2" : "p1"; if (!appData.carMods?.[pk]?.winch) return alert("Unlock the 🪝 Grappling Tow Winch in the Store first!"); if (game[other].pos - game[pk].pos < 3) return alert("Fire the Winch whenever your partner is 3+ spaces ahead!"); game[pk].pos = game[other].pos; saveAppData(); playTone(760, 0.22); document.getElementById("spinResult").textContent = "🪝 WINCHED! Caught up!"; }
+function useEmpFreezeRay() { const pk = game.turn || "p1", target = pk === "p1" ? "p2" : "p1"; if (!appData.carMods?.[pk]?.emp) return alert("Unlock the ❄️ EMP Freeze Ray Bumper in the Store first!"); if (appData.carMods?.[target]?.shield) return showToastBanner("🛡️ Blocked by Radar Shield!", game[target].name + "'s dome deflected the EMP!"); frozenTurns[target] = 1; playTone(290, 0.35); showToastBanner("❄️ EMP Freeze Hit!", game[target].name + " is frozen in ice for 1 turn!"); if (Engine3D.init) Engine3D.init(); }
+function triggerCarPowerUp() { const pk = game.turn || "p1", sys = appData.carPowerSystem?.[pk]; if (!sys || !sys.equippedPowerUps?.length) return alert("Equip a Power-Up in the Store first!"); if ((sys.charges || 0) <= 0) return alert("Out of charges!"); sys.charges--; const activeId = sys.equippedPowerUps[0]; if (activeId === "overdrive") { activeOverdrive[pk] = true; showToastBanner("🚀 Overdrive Armed!", "Next roll moves 2x spaces!"); } else if (activeId === "vacuum") { awardCoins(5, "Coin Vacuum Pulse!"); } else if (activeId === "ghost") { activeGhostTurns[pk] = 2; frozenTurns[pk] = 0; showToastBanner("👻 Ghost Phase Active!", "Immune to hazards for 2 turns!"); } else if (activeId === "reroll") { showToastBanner("🔄 Lucky Re-Roll!", "Spinning again!"); handlePrimaryAction(); } saveAppData(); updatePowerUpHudButton(); }
+function updatePowerUpHudButton() { const btn = document.getElementById("hudPowerUpBtn"), sys = appData.carPowerSystem?.[game.turn || "p1"]; if (btn && sys) btn.textContent = "⚡ Power-Up (" + (sys.charges || 0) + ")"; }
+
+function triggerBoardSpecificSkill() {
+  const pk = game.turn || "p1", bMods = appData.boardTokenMods?.[pk] || {}, mode = game.mode || "life";
+  if (mode === "battleship") {
+    if (bMods.fleetSonar) { playTone(980, 0.25); const sector = ["North-West", "North-East", "South-West", "South-East"][Math.floor(Math.random() * 4)]; return showToastBanner("📡 Heartbeat Sonar Ping!", "Radar detected partner's yacht wake in the " + sector + " quadrant!"); }
+    if (bMods.fleetSmoke) { fleetSmokeActive[pk] = true; playTone(540, 0.2); return showToastBanner("🌫️ Champagne Smoke Screen!", "Your fleet is cloaked—your partner's next strike is deflected!"); }
+    return alert("Unlock 📡 Heartbeat Sonar Ping or 🌫️ Champagne Smoke Screen in the Love Coin Store first!");
+  }
+  if (mode === "monopoly") { if (!bMods.estatesGoldenDeed) return alert("Unlock 📜 Golden VIP Deed in the Store first!"); game[pk].sparks += 15; return awardCoins(5, "Golden VIP Deed Dividend (+15 Sparks & +5 Love Coins)!"); }
+  if (mode === "clue") { if (!bMods.manorSecretPassage) return alert("Unlock 🕯️ Secret Fireplace Passage in the Store first!"); game[pk].pos += 4; playTone(720, 0.22); return showToastBanner("🕯️ Secret Passage!", "Slipped behind the bookcase (+4 spaces)!"); }
+  if (mode === "chutes") { if (!bMods.slidesWings) return alert("Unlock 🪽 Anti-Slide Angel Wings in the Store first!"); game[pk].pos += 3; playTone(860, 0.22); return showToastBanner("🪽 Cupid Wings!", "Flew +3 rungs higher up the board!"); }
+  if (mode === "candyland") { if (!bMods.trailSugarRush) return alert("Unlock 🍬 Sweet Sugar Rush Boost in the Store first!"); game[pk].pos += 3; playTone(880, 0.22); return showToastBanner("🍬 Sugar Rush!", "Dashed +3 spaces along the Velvet Trail!"); }
+  honkPlayerHorn(pk); if (Engine3D.spawnTrailBurst) Engine3D.spawnTrailBurst(pk, "hearts");
+}
+
+function canCrossWeatherHazard(pk) {
+  if (activeGhostTurns[pk] > 0) return { ok: true };
+  const w = WEATHER_CATALOG.find(x => x.id === (appData.weatherState?.active || "clear"));
+  if (!w || !w.hazard) return { ok: true };
+  const m = appData.carMods?.[pk] || {};
+  return (m.booster || m.wheels === "monster" || m.wheels === "mega_mudder" || m.bajaTruck || m.hoverSkirt || m.shield) ? { ok: true } : { ok: false, reason: "⚠️ Shortcut Blocked by " + w.name + "! Equip Monster Tires, Baja Truck, Hover Skirt, or Booster!" };
+}
+
+function restartActiveBoard(syncPeer = true) {
+  game.turn = "p1";
+  game.p1.pos = 0; game.p2.pos = 0;
+  game.p1.sparks = 30; game.p2.sparks = 30;
+  game.wheelAngle = 0;
+  frozenTurns = { p1: 0, p2: 0 };
+  activeOverdrive = { p1: false, p2: false };
+  activeGhostTurns = { p1: 0, p2: 0 };
+  fleetSmokeActive = { p1: false, p2: false };
+  const sr = document.getElementById("spinResult"); if (sr) sr.textContent = "Ready (Reset!)";
+  const ti = document.getElementById("turnIndicator"); if (ti) ti.textContent = "Turn: " + (appData.p1Name || "Partner 1");
+  if (syncPeer) sendNetPacket({ type: "GAME_RESTART" });
+  saveAppData(false);
+  if (game.mode) Engine3D.init();
+  showToastBanner("🔄 Board Restarted", "Both players returned to Tile 0!");
+}
+
+function toggleBoardFullscreen() {
+  const shell = document.getElementById("viewport3DShell");
+  if (!shell) return;
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl || shell.classList.contains("viewport-fullscreen")) {
+    shell.classList.remove("viewport-fullscreen");
+    if (fsEl && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (fsEl && document.webkitExitFullscreen) try { document.webkitExitFullscreen(); } catch (e) {}
+    const btn = document.getElementById("boardFullscreenBtn"); if (btn) btn.textContent = "⛶ Fullscreen";
+  } else {
+    if (shell.requestFullscreen) {
+      shell.requestFullscreen().catch(() => { shell.classList.add("viewport-fullscreen"); });
+    } else if (shell.webkitRequestFullscreen) {
+      try { shell.webkitRequestFullscreen(); } catch (e) { shell.classList.add("viewport-fullscreen"); }
+    } else {
+      shell.classList.add("viewport-fullscreen");
+    }
+    const btn = document.getElementById("boardFullscreenBtn"); if (btn) btn.textContent = "✕ Exit Full";
+  }
+  setTimeout(() => { if (Engine3D.renderer && Engine3D.camera) { const c = document.getElementById("realistic3dCanvas"); const w = c.clientWidth || window.innerWidth, h = c.clientHeight || window.innerHeight; Engine3D.renderer.setSize(w, h, false); Engine3D.camera.aspect = w / h; Engine3D.camera.updateProjectionMatrix(); } }, 180);
+}
+
+function setBoardWeatherTheme() {
+  const wSel = document.getElementById("boardWeatherSelect"), tSel = document.getElementById("boardThemeSelect");
+  if (!appData.weatherState) appData.weatherState = { active: "clear", unlocked: ["clear", "rain", "sunset"] };
+  if (wSel) appData.weatherState.active = wSel.value;
+  if (tSel) appData.weatherState.theme = tSel.value;
+  saveAppData(true);
+  if (game.mode) Engine3D.init();
+}
+
+function randomizeBoardSky() {
+  const isNight = (appData.weatherState?.active === "night") || (Math.random() > 0.65);
+  const skies = (window.ASSET_MAP?.textures || []).filter(t => t.category === (isNight ? "textures/sky/night" : "textures/sky/day"));
+  if (!appData.weatherState) appData.weatherState = { active: "clear", unlocked: ["clear", "rain", "sunset"] };
+  appData.weatherState.skyPath = skies.length ? skies[Math.floor(Math.random() * skies.length)].path : "sky_01";
+  saveAppData(true);
+  if (game.mode) Engine3D.init();
+  showToastBanner("🌌 Sky Updated", skies.length ? ("Loaded " + appData.weatherState.skyPath.split("/").pop()) : "Using sky_01 fallback!");
+}
+
+function togglePetOnBoard(enabled) {
+  appData.walkPetOnBoard = !!enabled;
+  saveAppData(true);
+  if (game.mode) Engine3D.init();
+}
+
+function launchBoard(mode) {
+  if (typeof showHome3DHub === "function") showHome3DHub(false);
+  if (window.Home3D) window.Home3D.paused = true;
+  setTimeout(() => { window.dispatchEvent(new Event("resize")); if (typeof resizeThreeBoard === "function") resizeThreeBoard(); }, 90);
+  switchMainTab("gamesTab", document.querySelector(".nav-tab[onclick*='gamesTab']"));
+  game.mode = mode; game.turn = "p1"; game.p1.name = appData.p1Name; game.p2.name = appData.p2Name;
+  document.getElementById("p1NameDisplay").textContent = appData.p1Name;
+  document.getElementById("p2NameDisplay").textContent = appData.p2Name;
+  document.getElementById("hubScreen").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+  document.getElementById("boardTitleBadge").textContent = mode.toUpperCase();
+  document.getElementById("turnIndicator").textContent = "Turn: " + game.p1.name;
+  const wSel = document.getElementById("boardWeatherSelect"); if (wSel) wSel.value = appData.weatherState?.active || "clear";
+  const tSel = document.getElementById("boardThemeSelect"); if (tSel && appData.weatherState?.theme) tSel.value = appData.weatherState.theme;
+  const petChk = document.getElementById("boardWalkPetToggle"); if (petChk) petChk.checked = !!appData.walkPetOnBoard;
+  appData.stats.gamesPlayed = (appData.stats.gamesPlayed || 0) + 1; evaluateAll204Trophies();
+  updateNitroHudBadge(); updatePowerUpHudButton();
+  Engine3D.init();
+}
+
+function returnToHub() { game.mode = null; document.getElementById("gameScreen").style.display = "none"; document.getElementById("hubScreen").style.display = "block"; }
+function setCameraPreset(p) {
+  Engine3D.driverCam = (p === "driver");
+  if (p === "top") { Engine3D.cam.pitch = 1.48; Engine3D.cam.zoom = 1.05; }
+  else if (p === "close") { Engine3D.cam.pitch = 0.42; Engine3D.cam.zoom = 1.65; }
+  else if (p === "angle") { Engine3D.cam.pitch = 0.68; Engine3D.cam.zoom = 1.0; }
+  // Toggle head/hair visibility cleanly in 1st-person driver cam
+  ["p1", "p2"].forEach(pk => {
+    const holder = Engine3D.carMeshes?.[pk]; if (!holder) return;
+    const hideSelf = Engine3D.driverCam && pk === (game.turn || "p1");
+    holder.traverse(ch => {
+      if (ch.isMesh && /(head|hair|eyebrow|eye|face|hat|crown)/i.test(ch.name || "")) {
+        ch.visible = !hideSelf;
+      }
+    });
+  });
+}
+
+function handlePrimaryAction() {
+  const pk = game.turn || "p1", other = pk === "p1" ? "p2" : "p1";
+  if (frozenTurns[pk] > 0) {
+    frozenTurns[pk] = 0; document.getElementById("spinResult").textContent = "❄️ Ice Thawed! Turn Skipped";
+    game.turn = other; document.getElementById("turnIndicator").textContent = "Turn: " + game[game.turn].name;
+    Engine3D.init(); return;
+  }
+
+  const mods = appData.carMods?.[pk] || {}, sys = appData.carPowerSystem?.[pk] || {};
+  if (mods.v8Sound || sys.engine === "eng_hemi_v8") playV8EngineRev();
+
+  const prevPos = game[pk].pos;
+  let roll = Math.floor(Math.random() * 6) + 1;
+  if (activeOverdrive[pk]) { activeOverdrive[pk] = false; roll *= 2; }
+  if (sys.engine === "eng_turbo_v6" && roll >= 4) roll += 1;
+  if (sys.engine === "eng_hemi_v8") roll += 1;
+
+  game[pk].pos += roll;
+  appData.stats.rolls = (appData.stats.rolls || 0) + 1;
+
+  const gap = game[other].pos - game[pk].pos;
+  if (mods.draft && gap > 0 && gap <= 2) { game[pk].pos += 2; showToastBanner("💨 Slipstream Draft!", "+2 bonus spaces!"); }
+
+  if (game[pk].pos % 4 === 0) {
+    const chk = canCrossWeatherHazard(pk);
+    if (!chk.ok) { game[pk].pos = Math.max(1, game[pk].pos - 1); showToastBanner("⛈️ Weather Detour!", chk.reason); }
+  }
+
+  if (mods.coinMagnet && Math.floor(game[pk].pos / 4) > Math.floor(prevPos / 4)) { awardCoins(3, "Coin Magnet Milestone!"); }
+  if (sys.engine === "eng_ev_hyper" && game[pk].pos % 4 === 0) { awardCoins(5, "Electric Hyper-Drive Milestone!"); }
+
+  if (mods.trail && Engine3D.spawnTrailBurst) Engine3D.spawnTrailBurst(pk, mods.trail);
+  if (mods.dualExhaust && roll >= 6 && Engine3D.spawnTrailBurst) Engine3D.spawnTrailBurst(pk, "hearts");
+
+  if (activeGhostTurns[pk] > 0) activeGhostTurns[pk]--;
+  game.wheelAngle += 1.4; playTone(600, 0.14);
+  document.getElementById("spinResult").textContent = "Rolled: " + roll + " (Space " + game[pk].pos + ")";
+  saveAppData(); updateNitroHudBadge(); updatePowerUpHudButton();
+
+  const zone = roll >= 5 ? 3 : (roll >= 3 ? 2 : 1);
+  triggerCard(zone);
+}
+
+function triggerCard(zone) { const c = drawFilteredCard(zone); if (c) openCardPresentationModal(c, false); }
+
+const Engine3D = {
+  cam: { yaw: 0, pitch: 0.68, zoom: 1.0 }, driverCam: false, petMesh: null,
+  scene: null, camera: null, renderer: null, boardGroup: null,
+  carMeshes: { p1: null, p2: null }, tileMarkers: [], wheelieTimer: { p1: 0, p2: 0 }, orbitBound: false,
+
+  bindBoardOrbitControls(c) {
+    if (this.orbitBound) return;
+    this.orbitBound = true;
+    let dragging = false, px = 0, py = 0, pinchDist = 0;
+    c.addEventListener("pointerdown", e => { dragging = true; px = e.clientX; py = e.clientY; c.style.cursor = "grabbing"; });
+    window.addEventListener("pointerup", () => { dragging = false; c.style.cursor = "grab"; });
+    c.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      this.cam.yaw -= (e.clientX - px) * 0.01;
+      this.cam.pitch = Math.max(0.22, Math.min(1.48, this.cam.pitch + (e.clientY - py) * 0.008));
+      px = e.clientX; py = e.clientY;
+    });
+    c.addEventListener("wheel", e => { e.preventDefault(); this.cam.zoom = Math.max(0.55, Math.min(2.2, this.cam.zoom - e.deltaY * 0.001)); }, { passive: false });
+    c.addEventListener("touchstart", e => { if (e.touches.length === 2) pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }, { passive: true });
+    c.addEventListener("touchmove", e => {
+      if (e.touches.length === 2 && pinchDist > 0) {
+        const nd = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        this.cam.zoom = Math.max(0.55, Math.min(2.2, this.cam.zoom * (nd / pinchDist)));
+        pinchDist = nd;
+      }
+    }, { passive: true });
+  },
+
+  loadTintedGLB(assetKey, tintHex, targetSize, onLoaded, customGlbPath = null) {
+    const spec = ASSET_MANIFEST[assetKey];
+    const glbUrl = customGlbPath || spec?.glb;
+    const loader = getGLTFLoader();
+    if (!glbUrl || !loader) return;
+    loader.load(glbUrl, gltf => {
+      const model = gltf.scene.clone();
+      const box = new THREE.Box3().setFromObject(model), size = new THREE.Vector3();
+      box.getSize(size);
+      model.scale.setScalar((targetSize || 1.35) / (Math.max(size.x, size.y, size.z) || 1));
+      const scaledBox = new THREE.Box3().setFromObject(model), center = new THREE.Vector3();
+      scaledBox.getCenter(center);
+      model.position.set(-center.x, -scaledBox.min.y, -center.z);
+      if (tintHex) {
+        model.traverse(ch => { if (ch.isMesh && ch.material) { ch.material = ch.material.clone(); ch.material.color.setHex(tintHex); } });
+      }
+      onLoaded(model);
+    }, undefined, () => {
+      if (customGlbPath && spec?.glb) this.loadTintedGLB(assetKey, tintHex, targetSize, onLoaded, null);
+    });
+  },
+
+  spawnTrailBurst(pk, trailType) {
+    if (!this.scene || !this.carMeshes?.[pk]) return;
+    const origin = this.carMeshes[pk].position.clone(), isHearts = trailType === "hearts";
+    for (let i = 0; i < 6; i++) {
+      const geo = isHearts ? new THREE.OctahedronGeometry(0.14, 0) : new THREE.SphereGeometry(0.16 + Math.random() * 0.1, 8, 8);
+      const mat = new THREE.MeshBasicMaterial({ color: isHearts ? (i % 2 === 0 ? 0xfb7185 : 0xfbbf24) : 0xe2e8f0, transparent: true, opacity: 0.85 });
+      const puff = new THREE.Mesh(geo, mat);
+      puff.position.set(origin.x + (Math.random() - 0.5) * 0.6, origin.y + 0.15, origin.z + (Math.random() - 0.5) * 0.6);
+      this.scene.add(puff);
+      let life = 0;
+      const
+anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.material.opacity -= 0.025; if (life < 35 && puff.material.opacity > 0) requestAnimationFrame(anim); else { this.scene.remove(puff); geo.dispose(); mat.dispose(); } };
+      anim();
+    }
+  },
+
+  init() {
+    const c = document.getElementById("realistic3dCanvas");
+    if (!c) return;
+
+    if (!window.THREE_READY) {
+      document.getElementById("stageStatusText").textContent = "2D Classic Mode Active (Using images_2d PNG assets)";
+      const ctx = c.getContext("2d"); c.width = c.clientWidth || 600; c.height = 420;
+      const draw2D = () => {
+        ctx.fillStyle = "#140811"; ctx.fillRect(0, 0, c.width, c.height);
+        if (Preloaded2DImages.life_board) ctx.drawImage(Preloaded2DImages.life_board, c.width / 2 - 170, 25, 340, 340);
+        else { ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 4; ctx.strokeRect(c.width / 2 - 160, 40, 320, 320); }
+        const p1Img = Preloaded2DImages[appData.equippedCars?.p1] || Preloaded2DImages.car_default;
+        const p2Img = Preloaded2DImages[appData.equippedCars?.p2] || Preloaded2DImages.car_default;
+        const p1X = c.width / 2 - 110 + ((game.p1.pos % 8) * 26), p2X = c.width / 2 - 110 + ((game.p2.pos % 8) * 26);
+        if (p1Img) ctx.drawImage(p1Img, p1X, 140, 56, 56); else { ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(p1X + 20, 165, 16, 0, Math.PI * 2); ctx.fill(); }
+        if (p2Img) ctx.drawImage(p2Img, p2X, 215, 56, 56); else { ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(p2X + 20, 240, 16, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = "#fdf2f8"; ctx.font = "bold 13px sans-serif"; ctx.fillText(game.p1.name + " (Space " + game.p1.pos + ")", 18, 28);
+        ctx.fillStyle = "#38bdf8"; ctx.fillText(game.p2.name + " (Space " + game.p2.pos + ")", 18, 48);
+        if (game.mode) requestAnimationFrame(draw2D);
+      };
+      draw2D();
+      return;
+    }
+
+    this.bindBoardOrbitControls(c);
+    if (!this.renderer) this.renderer = new THREE.WebGLRenderer({ canvas: c, antialias: true });
+    this.renderer.setSize(c.clientWidth || 600, 420, false);
+    this.scene = new THREE.Scene();
+
+    const wId = appData.weatherState?.active || "clear";
+    const tId = appData.weatherState?.theme || (wId === "blossom" ? "blossom" : (wId === "snow" ? "snow" : "forest"));
+    const wSpec = WEATHER_CATALOG.find(x => x.id === wId) || { id: wId, sky: wId === "night" ? 0x070a1c : (wId === "blossom" ? 0xfce7f3 : 0x1a0b1e), fog: wId === "night" ? 0x090e26 : (wId === "blossom" ? 0xfbcfe8 : 0x241022), particle: wId === "blossom" ? "petal" : (wId === "snow" ? "snow" : (wId === "rain" ? "rain" : null)) };
+    this.scene.background = new THREE.Color(wSpec.sky);
+    this.scene.fog = new THREE.FogExp2(wSpec.fog, wId === "blossom" ? 0.015 : 0.02);
+
+    // Load sky texture from asset_map.json with sky_01 procedural gradient fallback
+    const texLoader = new THREE.TextureLoader();
+    const skyFolder = wId === "night" ? "textures/sky/night" : "textures/sky/day";
+    const skyPool = (window.ASSET_MAP?.textures || []).filter(t => t.category === skyFolder);
+    const chosenSky = (appData.weatherState?.skyPath && appData.weatherState.skyPath !== "sky_01") ? appData.weatherState.skyPath : (skyPool.length ? skyPool[0].path : "sky_01");
+    if (chosenSky && chosenSky !== "sky_01") {
+      texLoader.load("./" + chosenSky, tex => {
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(95, 24, 16), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false }));
+        this.boardGroup.add(dome);
+      }, undefined, () => {});
+    } else {
+      const sC = document.createElement("canvas"); sC.width = 4; sC.height = 128; const sCtx = sC.getContext("2d");
+      const grad = sCtx.createLinearGradient(0, 0, 0, 128);
+      grad.addColorStop(0, wId === "night" ? "#030617" : (wId === "blossom" ? "#f9a8d4" : "#1e1b4b"));
+      grad.addColorStop(0.65, wId === "night" ? "#1e1b4b" : (wId === "blossom" ? "#fce7f3" : "#4c1d95"));
+      grad.addColorStop(1, wId === "night" ? "#0f172a" : "#fb7185");
+      sCtx.fillStyle = grad; sCtx.fillRect(0, 0, 4, 128);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(95, 16, 12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sC), side: THREE.BackSide, fog: false }));
+      this.boardGroup.add(dome);
+    }
+
+    this.camera = new THREE.PerspectiveCamera(42, (c.clientWidth || 600) / 420, 0.1, 200);
+    const sun = new THREE.DirectionalLight(wId === "night" ? 0xc7d2fe : 0xfffbeb, wId === "night" ? 0.75 : 1.35); sun.position.set(14, 24, 16);
+    this.scene.add(new THREE.AmbientLight(wId === "blossom" ? 0xfce7f3 : 0xffe4e6, 0.72), sun);
+
+    this.boardGroup = new THREE.Group();
+    this.scene.add(this.boardGroup);
+
+    const getHillHeight = (x, z) => Math.sin(x * 0.28) * Math.cos(z * 0.28) * 1.15 + Math.max(0, 1.4 - Math.hypot(x, z) * 0.16);
+
+    const terrainGeo = new THREE.PlaneGeometry(24, 24, 64, 64); terrainGeo.rotateX(-Math.PI / 2);
+    const posAttr = terrainGeo.attributes.position;
+    for (let i = 0; i < posAttr.count; i++) posAttr.setY(i, getHillHeight(posAttr.getX(i), posAttr.getZ(i)));
+    terrainGeo.computeVertexNormals();
+    const isBlossom = (tId === "blossom" || wId === "blossom");
+    const terrainColor = game.mode === "battleship" ? 0x0c4a6e : (isBlossom ? 0xf9a8d4 : (appData.carMods?.carbonTable ? 0x1e293b : 0x3b162e));
+    const terrainMat = new THREE.MeshStandardMaterial({ color: terrainColor, roughness: 0.78, metalness: 0.12 });
+    const themeCat = tId === "blossom" ? "textures/terrain/leaves" : ("textures/terrain/" + tId);
+    const tList = (window.ASSET_MAP?.textures || []).filter(t => t.category === themeCat && /diff|color|base/i.test(t.path));
+    if (tList.length && game.mode !== "battleship") {
+      texLoader.load("./" + tList[0].path, tex => { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(4, 4); terrainMat.map = tex; terrainMat.color.setHex(isBlossom ? 0xfbcfe8 : 0xffffff); terrainMat.needsUpdate = true; });
+    }
+    this.boardGroup.add(new THREE.Mesh(terrainGeo, terrainMat));
+
+    const roadPoints = [];
+    for (let i = 0; i <= 120; i++) {
+      const ang = (i / 120) * Math.PI * 2, rx = Math.cos(ang) * 6.8, rz = Math.sin(ang) * 6.8;
+      roadPoints.push(new THREE.Vector3(rx, getHillHeight(rx, rz) + 0.06, rz));
+    }
+    const roadCurve = new THREE.CatmullRomCurve3(roadPoints, true);
+    const roadGeo = new THREE.TubeGeometry(roadCurve, 140, 0.72, 8, true); roadGeo.scale(1, 0.12, 1);
+    const roadMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe185d, emissiveIntensity: 0.35, roughness: 0.42 });
+    const rList = (window.ASSET_MAP?.textures || []).filter(t => t.category.indexOf("textures/roads/") === 0 && /diff|color|road/i.test(t.path));
+    if (rList.length) {
+      texLoader.load("./" + rList[0].path, tex => { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(8, 1); roadMat.map = tex; roadMat.emissiveIntensity = 0.12; roadMat.needsUpdate = true; });
+    }
+    this.boardGroup.add(new THREE.Mesh(roadGeo, roadMat));
+
+    // Scatter 3D trees, buildings, props & 2D transparent decals from asset_map.json
+    const treeModels = (window.ASSET_MAP?.models || []).filter(m => m.category === "models/trees");
+    const bldgModels = (window.ASSET_MAP?.models || []).filter(m => m.category === "models/buildings");
+    const decalTexs = (window.ASSET_MAP?.textures || []).filter(t => t.category === "textures/props" && /leaf|graffiti|decal|sign|line/i.test(t.path));
+    const scatterGroup = new THREE.Group(); this.boardGroup.add(scatterGroup);
+    const gltfLoader = getGLTFLoader();
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * Math.PI * 2 + 0.2, rad = (i % 2 === 0) ? 9.4 : 4.2;
+      const sx = Math.cos(ang) * rad, sz = Math.sin(ang) * rad, sy = getHillHeight(sx, sz);
+      // Clean instant fallback tree/lantern
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.7, 8), new THREE.MeshStandardMaterial({ color: 0x5c3a21 }));
+      const crown = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.0, 8), new THREE.MeshStandardMaterial({ color: isBlossom ? 0xf472b6 : 0x166534 }));
+      trunk.position.set(sx, sy + 0.35, sz); crown.position.set(sx, sy + 0.95, sz);
+      scatterGroup.add(trunk, crown);
+      if (gltfLoader && treeModels.length && i < 4) {
+        const pick = treeModels[i % treeModels.length];
+        gltfLoader.load("./" + pick.path, gltf => {
+          const m = gltf.scene.clone(), b = new THREE.Box3().setFromObject(m), szv = new THREE.Vector3(); b.getSize(szv);
+          m.scale.setScalar(1.35 / (Math.max(szv.x, szv.y, szv.z) || 1));
+          m.position.set(sx, sy, sz);
+          if (isBlossom) m.traverse(ch => { if (ch.isMesh && ch.material) { ch.material = ch.material.clone(); ch.material.color.setHex(0xf9a8d4); } });
+          scatterGroup.remove(trunk, crown); scatterGroup.add(m);
+        }, undefined, () => {});
+      } else if (gltfLoader && bldgModels.length && i === 5) {
+        const pickB = bldgModels[i % bldgModels.length];
+        gltfLoader.load("./" + pickB.path, gltf => {
+          const m = gltf.scene.clone(), b = new THREE.Box3().setFromObject(m), szv = new THREE.Vector3(); b.getSize(szv);
+          m.scale.setScalar(2.1 / (Math.max(szv.x, szv.y, szv.z) || 1));
+          m.position.set(0, getHillHeight(0, 0), 0);
+          scatterGroup.add(m);
+        }, undefined, () => {});
+      }
+    }
+    if (decalTexs.length) {
+      texLoader.load("./" + decalTexs[0].path, tex => {
+        for (let d = 0; d < 4; d++) {
+          const ang = (d / 4) * Math.PI * 2 + 0.55, dx = Math.cos(ang) * 5.2, dz = Math.sin(ang) * 5.2;
+          const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.72, depthWrite: false }));
+          plane.rotation.x = -Math.PI / 2; plane.position.set(dx, getHillHeight(dx, dz) + 0.08, dz);
+          scatterGroup.add(plane);
+        }
+      });
+    }
+
+    const stripeGeo = new THREE.TubeGeometry(roadCurve, 140, 0.08, 6, true); stripeGeo.scale(1, 0.18, 1);
+    const stripeMesh = new THREE.Mesh(stripeGeo, new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.85 }));
+    stripeMesh.position.y = 0.03; this.boardGroup.add(stripeMesh);
+
+    this.tileMarkers = [];
+    for (let t = 0; t < 16; t++) {
+      const ang = (t / 16) * Math.PI * 2, tx = Math.cos(ang) * 6.8, tz = Math.sin(ang) * 6.8, ty = getHillHeight(tx, tz) + 0.14;
+      const isM = t % 4 === 0;
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(isM ? 0.56 : 0.42, isM ? 0.62 : 0.48, 0.12, 20), new THREE.MeshStandardMaterial({ color: isM ? 0xfbbf24 : 0x38bdf8, emissive: isM ? 0xd97706 : 0x0284c7, emissiveIntensity: isM ? 0.95 : 0.6 }));
+      pad.position.set(tx, ty, tz); this.boardGroup.add(pad); this.tileMarkers.push({ mesh: pad, isMilestone: isM });
+    }
+
+    if (wSpec.hazard) {
+      const hCol = wSpec.hazard === "puddles" ? 0x38bdf8 : (wSpec.hazard === "snowdrift" ? 0xf8fafc : 0xfbbf24);
+      for (let h = 0; h < 5; h++) {
+        const ang = (h / 5) * Math.PI * 2 + 0.4, hx = Math.cos(ang) * 6.8, hz = Math.sin(ang) * 6.8;
+        const haz = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, wSpec.hazard === "puddles" ? 0.04 : 0.35, 16), new THREE.MeshStandardMaterial({ color: hCol, transparent: true, opacity: 0.82 }));
+        haz.position.set(hx, getHillHeight(hx, hz) + 0.09, hz); this.boardGroup.add(haz);
+      }
+    }
+
+    if (wSpec.particle) {
+      const pCount = 240, pGeo = new THREE.BufferGeometry(), pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount * 3; i += 3) { pPos[i] = (Math.random() - 0.5) * 24; pPos[i + 1] = Math.random() * 14; pPos[i + 2] = (Math.random() - 0.5) * 24; }
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      const pCol = wSpec.particle === "rain" ? 0x7dd3fc : (wSpec.particle === "petal" ? 0xfda4af : (wSpec.particle === "snow" ? 0xffffff : 0xfbbf24));
+      const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: pCol, size: wSpec.particle === "rain" ? 0.14 : 0.24 }));
+      this.boardGroup.add(pts);
+      const animW = () => { if (!pts.parent) return; const arr = pts.geometry.attributes.position.array; for (let i = 1; i < arr.length; i += 3) { arr[i] -= wSpec.particle === "rain" ? 0.24 : 0.06; if (arr[i] < 0) arr[i] = 14; } pts.geometry.attributes.position.needsUpdate = true; requestAnimationFrame(animW); };
+      animW();
+    }
+
+    const spawnPlayerToken = (pk, zOff) => {
+      const mods = appData.carMods?.[pk] || { body: pk === "p1" ? "#fb7185" : "#38bdf8", trim: "#ffffff" };
+      const bMods = appData.boardTokenMods?.[pk] || {};
+      const sys = appData.carPowerSystem?.[pk] || {};
+      const bodyHex = new THREE.Color(mods.body).getHex(), trimHex = new THREE.Color(mods.trim).getHex();
+      const holder = new THREE.Group(); holder.position.set(-4, 0.45, zOff);
+
+      const tokenMat = new THREE.MeshStandardMaterial({ color: bodyHex, metalness: 0.55, roughness: 0.22 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: trimHex, emissive: trimHex, emissiveIntensity: 0.35, metalness: 0.7 });
+
+      if (game.mode === "battleship") {
+        const hullLen = bMods.fleetHull === "superyacht" ? 1.85 : (bMods.fleetHull === "racer" ? 1.65 : 1.35);
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.28, hullLen), tokenMat); hull.position.y = 0.22;
+        const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, hullLen * 0.45), accentMat); cabin.position.set(0, 0.44, -0.1);
+        holder.add(hull, cabin);
+        if (bMods.fleetHull === "galleon") { const sail = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.75), new THREE.MeshStandardMaterial({ color: 0xfda4af, side: THREE.DoubleSide })); sail.position.set(0, 0.72, 0.1); holder.add(sail); }
+        const glbKey = bMods.fleetHull === "superyacht" ? "superyacht" : (bMods.fleetHull === "galleon" ? "galleon" : "yacht_racer");
+        this.loadTintedGLB(glbKey, bodyHex, 1.45, m => { while (holder.children.length > 0) holder.remove(holder.children[0]); holder.add(m); });
+        this.boardGroup.add(holder); this.carMeshes[pk] = holder; return;
+      }
+
+      if (game.mode === "monopoly" || game.mode === "clue" || game.mode === "chutes" || game.mode === "candyland") {
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.38, 1), tokenMat); gem.position.y = 0.45;
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.04, 10, 20), accentMat); halo.rotation.x = Math.PI / 2; halo.position.y = 0.45;
+        holder.add(gem, halo);
+        const glbKey = game.mode === "monopoly" ? (bMods.estatesToken === "ring" ? "token_ring" : "token_key") : (game.mode === "clue" ? (bMods.manorToken === "mask" ? "token_mask" : "token_magnifier") : (game.mode === "chutes" ? "token_cupid_heart" : "token_crown"));
+        this.loadTintedGLB(glbKey, bodyHex, 1.15, m => { while (holder.children.length > 0) holder.remove(holder.children[0]); holder.add(m); });
+        this.boardGroup.add(holder); this.carMeshes[pk] = holder; return;
+      }
+
+      const eqCarId = appData.equippedCars?.[pk] || "car_default";
+      const specialSpec = SPECIAL_FLEET_CATALOG.find(x => x.carId === eqCarId);
+      const activeSkinId = appData.equippedSkins?.[pk]?.[eqCarId];
+      const skinObj = (VEHICLE_SKINS_MAP[eqCarId] || []).find(s => s.skinId === activeSkinId);
+
+      const fallbackGroup = new THREE.Group(); fallbackGroup.name = "placeholderCar";
+      if (specialSpec?.isAircraft) {
+        const fuselage = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 1.65, 14), tokenMat); fuselage.rotation.x = Math.PI / 2; fuselage.position.y = 0.35;
+        const wings = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.04, 0.36), accentMat); wings.position.set(0, 0.35, 0.1);
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.36, 0.26), accentMat); tail.position.set(0, 0.54, -0.68);
+        fallbackGroup.add(fuselage, wings, tail);
+      } else if (specialSpec?.isService) {
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.44, 0.55), tokenMat); cab.position.set(0, 0.38, 0.38);
+        const rearBox = new THREE.Mesh(new THREE.BoxGeometry(0.92, specialSpec.isService === "tow" ? 0.24 : 0.56, 0.92), accentMat); rearBox.position.set(0, specialSpec.isService === "tow" ? 0.28 : 0.44, -0.32);
+        fallbackGroup.add(cab, rearBox);
+      } else {
+        const wrapTex = buildCarDecalTexture(mods.body, mods.trim, mods.decal || "none");
+        const chassisMat = (mods.decal && mods.decal !== "none") ? new THREE.MeshStandardMaterial({ map: wrapTex, metalness: 0.4, roughness: 0.25 }) : tokenMat;
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.32, 1.38), chassisMat); chassis.position.y = 0.26;
+        const trimStripe = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.1, 1.42), accentMat); trimStripe.position.y = 0.28;
+        fallbackGroup.add(chassis, trimStripe);
+      }
+      holder.add(fallbackGroup);
+
+      this.loadTintedGLB(eqCarId, bodyHex, 1.35, carModel => {
+        const old = holder.getObjectByName("placeholderCar"); if (old) holder.remove(old);
+        holder.add(carModel);
+      }, skinObj?.glb || null);
+
+      if (!specialSpec?.isAircraft) {
+        const extraW = EXTRA_WHEELS_CATALOG.find(w => w.id === mods.wheels);
+        const wr = extraW ? extraW.r : 0.18, ww = extraW ? extraW.w : 0.12, wcol = extraW ? extraW.col : 0x1e293b, wem = extraW ? extraW.em : 0x000000;
+        [[-0.45, wr, 0.44], [0.45, wr, 0.44], [-0.45, wr, -0.44], [0.45, wr, -0.44]].forEach(([wx, wy, wz]) => {
+          const wg = new THREE.CylinderGeometry(wr, wr, ww, 16); if (mods.wheels !== "hover_disc") wg.rotateZ(Math.PI / 2);
+          const wm = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: wcol, emissive: wem, metalness: 0.6 })); wm.position.set(wx, wy, wz); holder.add(wm);
+        });
+      }
+
+      if (mods.booster) {
+        const flameHex = new THREE.Color(mods.flame || "#f97316").getHex();
+        [-0.24, 0.24].forEach(bx => {
+          const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.46, 12), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8 })); pod.rotation.x = Math.PI / 2; pod.position.set(bx, 0.34, -0.74);
+          const flame = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.38, 10), new THREE.MeshStandardMaterial({ color: flameHex, emissive: flameHex, emissiveIntensity: 1.45 })); flame.rotation.x = -Math.PI / 2; flame.position.set(bx, 0.34, -1.06);
+          holder.add(pod, flame);
+        });
+      }
+      if (mods.underglow) {
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.72, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(mods.glow || mods.trim).getHex(), side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
+        ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04; holder.add(ring);
+      }
+      if (mods.spoiler) { const wing = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.04, 0.22), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7 })); wing.position.set(0, 0.58, -0.60); holder.add(wing); }
+      if (mods.blower || sys.engine === "eng_hemi_v8") { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.34), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9 })); bl.position.set(0, 0.46, 0.34); holder.add(bl); }
+      if (mods.roof === "crown") { const cr = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.13, 0.14, 8), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9 })); cr.position.set(0, 0.62, 0); holder.add(cr); }
+      if (mods.roof === "surf") { const sb = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 1.15), new THREE.MeshStandardMaterial({ color: 0x38bdf8 })); sb.position.set(0, 0.56, 0); holder.add(sb); }
+      if (mods.shield) { const dome = new THREE.Mesh(new THREE.SphereGeometry(0.95, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, wireframe: true })); dome.position.y = 0.12; holder.add(dome); }
+      if (mods.bajaTruck) holder.scale.set(1.18, 1.28, 1.18);
+      if (frozenTurns[pk] > 0) { const ice = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.95, 1.75), new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.48 })); ice.position.y = 0.45; holder.add(ice); }
+
+      this.boardGroup.add(holder);
+      this.carMeshes[pk] = holder;
+    };
+
+    spawnPlayerToken("p1", -1.2);
+    spawnPlayerToken("p2", 1.2);
+
+    // Optional Pet walking beside the active player on the track
+    this.petMesh = null;
+    if (appData.walkPetOnBoard && Array.isArray(appData.pets) && appData.pets.length) {
+      const activePet = appData.pets[0];
+      const petHolder = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), new THREE.MeshStandardMaterial({ color: activePet.species === "cat" ? 0xf59e0b : 0xb45309 }));
+      body.position.y = 0.24; petHolder.add(body);
+      const gl = getGLTFLoader();
+      if (gl && activePet.model) {
+        gl.load("./" + activePet.model, gltf => {
+          while (petHolder.children.length) petHolder.remove(petHolder.children[0]);
+          const m = gltf.scene.clone(), b = new THREE.Box3().setFromObject(m), s = new THREE.Vector3(); b.getSize(s);
+          m.scale.setScalar(0.75 / (Math.max(s.x, s.y, s.z) || 1));
+          petHolder.add(m);
+        }, undefined, () => {});
+      }
+      this.boardGroup.add(petHolder); this.petMesh = petHolder;
+    }
+
+    const loop = () => {
+      if (!game.mode) return;
+      ["p1", "p2"].forEach((pk, idx) => {
+        const car = this.carMeshes[pk]; if (!car) return;
+        const hasBooster = appData.carMods?.[pk]?.booster;
+        const hoverLift = hasBooster ? (0.95 + Math.sin(Date.now() * 0.006 + idx) * 0.14) : 0.12;
+        const progress = ((game[pk].pos % 16) / 16) * Math.PI * 2;
+        const radius = idx === 0 ? 6.45 : 7.15;
+        const nx = Math.cos(progress) * radius, nz = Math.sin(progress) * radius, ny = getHillHeight(nx, nz) + hoverLift;
+        const ax = Math.cos(progress + 0.08) * radius, az = Math.sin(progress + 0.08) * radius, ay = getHillHeight(ax, az) + hoverLift;
+        car.position.set(nx, ny, nz);
+        car.lookAt(ax, ay, az);
+        if (this.wheelieTimer[pk] > 0) { this.wheelieTimer[pk]--; car.rotation.x -= 0.42; }
+      });
+
+      if (this.petMesh) {
+        const pk = game.turn || "p1";
+        const progress = (((game[pk].pos + 0.25) % 16) / 16) * Math.PI * 2;
+        const px = Math.cos(progress) * 5.75, pz = Math.sin(progress) * 5.75;
+        this.petMesh.position.set(px, getHillHeight(px, pz) + 0.12 + Math.abs(Math.sin(Date.now() * 0.008)) * 0.12, pz);
+        this.petMesh.lookAt(Math.cos(progress + 0.1) * 5.75, getHillHeight(px, pz) + 0.12, Math.sin(progress + 0.1) * 5.75);
+      }
+
+      if (this.tileMarkers) {
+        const p1T = game.p1.pos % 16, p2T = game.p2.pos % 16;
+        this.tileMarkers.forEach((tm, idx) => { tm.mesh.material.emissiveIntensity = (idx === p1T || idx === p2T) ? 1.5 : (tm.isMilestone ? 0.9 : 0.45); });
+      }
+
+      if (this.driverCam && this.carMeshes?.[game.turn || "p1"]) {
+        const cObj = this.carMeshes[game.turn || "p1"];
+        const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(cObj.quaternion);
+        this.camera.position.copy(cObj.position).add(new THREE.Vector3(0, 0.85, 0)).addScaledVector(fwd, -0.1);
+        const look = cObj.position.clone().add(new THREE.Vector3(0, 0.6, 0)).addScaledVector(fwd, 5.5);
+        this.camera.lookAt(look);
+      } else {
+        const dist = 22 / this.cam.zoom;
+        this.camera.position.set(Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch) * dist, Math.sin(this.cam.pitch) * dist, Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch) * dist);
+        this.camera.lookAt(0, 0, 0);
+      }
+      this.renderer.render(this.scene, this.camera);
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+};
+
+/* =========================================================
+   15. PWA INSTALL PROMPT, SERVICE WORKER & HYDRATE ALL UI
+   ========================================================= */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferredInstallPrompt = e;
+  const btn = document.getElementById("pwaInstallBtn"); if (btn) btn.style.display = "inline-block";
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById("pwaInstallBtn"); if (btn) btn.style.display = "none";
+  showToastBanner("📲 Installed!", "AfterHours 3D has been added to your Home Screen!");
+});
+(function checkIosInstallHint() {
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  if (isIos && !isStandalone) { const btn = document.getElementById("pwaInstallBtn"); if (btn) btn.style.display = "inline-block"; }
+})();
+async function triggerPwaInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === "accepted") { deferredInstallPrompt = null; document.getElementById("pwaInstallBtn").style.display = "none"; }
+    return;
+  }
+  alert("📲 Install to Your Home Screen:\n\n• iPhone / iPad (Safari): Tap the Share icon at the bottom, then 'Add to Home Screen'.\n• Android / Desktop (Chrome/Edge): Tap the browser menu (⋮) and select 'Install App'.");
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
+

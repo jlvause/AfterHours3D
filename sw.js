@@ -1,5 +1,5 @@
-const CACHE_NAME = "afterhours-3d-v5";
-const CORE_SHELL = ["./", "./index.html", "./manifest.json", "./asset_map.json"];
+const CACHE_NAME = "afterhours-3d-v6";
+const CORE_SHELL = ["./", "./index.html", "./manifest.json", "./asset_map.json", "./css/styles.css"];
 
 self.addEventListener("install", event => {
   self.skipWaiting();
@@ -17,7 +17,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = event.request.url;
-  if (url.endsWith(".html") || url.endsWith("asset_map.json") || url.endsWith("/")) {
+  if (url.endsWith(".html") || url.endsWith(".js") || url.endsWith(".css") || url.endsWith("asset_map.json") || url.endsWith("/")) {
     event.respondWith(
       fetch(event.request).then(res => {
         const copy = res.clone();
