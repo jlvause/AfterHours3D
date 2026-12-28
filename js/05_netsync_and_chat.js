@@ -284,6 +284,7 @@ function getWebRtcIceConfig() {
 }
 
 function openHostPeerWithCode(code) {
+  try { localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code: String(code).trim().toUpperCase(), role: "host" })); if (window.connectRelayRoom) window.connectRelayRoom(code); } catch(e) {}
   NetSync.role = "host"; NetSync.code = code; NetSync.wantReconnect = true;
   document.getElementById("hostCodeDisplay").textContent = code;
   updateNetHudBadges("Opening Room " + code + "...");
@@ -306,6 +307,7 @@ function hostTwoPhoneRoom() {
 }
 
 function joinTwoPhoneRoom() {
+  try { const _inp = document.getElementById("joinRoomInput") || document.getElementById("roomCodeInput"); const _c = (_inp && _inp.value || "").trim().toUpperCase(); if (_c) { localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code: _c, role: "guest" })); if (window.connectRelayRoom) window.connectRelayRoom(_c); } } catch(e) {}
   if (!window.Peer) return alert("PeerJS is still loading—check your internet connection and try again.");
   const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
   if (code.length !== 4) return alert("Enter the 4-letter Room Code shown on Phone 1.");

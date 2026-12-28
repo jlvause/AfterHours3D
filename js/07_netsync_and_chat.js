@@ -1565,9 +1565,10 @@ loadDependencies(() => {
     }
   }
 
-  function connectRelayRoom(code) {
+  window.connectRelayRoom = function connectRelayRoom(code) {
     const cleanCode = String(code || "").trim().toUpperCase();
-    if (!cleanCode || typeof mqtt === "undefined") return;
+    if (!cleanCode) return;
+    if (typeof mqtt === "undefined") { setTimeout(() => window.connectRelayRoom(cleanCode), 500); return; }
     if (RelaySync.client && RelaySync.roomCode === cleanCode && RelaySync.connected) return;
 
     RelaySync.roomCode = cleanCode;
