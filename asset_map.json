@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-27T15:00:26",
+  "generated_at": "2026-12-27T23:11:35",
   "stats": {
     "models_total": 471,
-    "textures_total": 723,
+    "textures_total": 737,
     "thumbnails_total": 1180
   },
   "models": [
@@ -6540,6 +6540,24 @@
       "path": "textures/roads/road_brick/red_brick_floor_diff_4k.webp"
     },
     {
+      "name": "Tropical Beach Boardwalk Road",
+      "file": "Tropical beach boardwalk road.webp",
+      "category": "textures/roads/road_brick",
+      "path": "textures/roads/road_brick/Tropical beach boardwalk road.webp"
+    },
+    {
+      "name": "Pink Cherry Blossom Cobblestone Road",
+      "file": "Pink Cherry blossom cobblestone road.webp",
+      "category": "textures/roads/road_leaves",
+      "path": "textures/roads/road_leaves/Pink Cherry blossom cobblestone road.webp"
+    },
+    {
+      "name": "Pink Rose Quartz Asphalt Track",
+      "file": "Pink rose quartz asphalt track.webp",
+      "category": "textures/roads/road_leaves",
+      "path": "textures/roads/road_leaves/Pink rose quartz asphalt track.webp"
+    },
+    {
       "name": "T Eye Brown",
       "file": "t_eye_brown.webp",
       "category": "textures/skins",
@@ -6630,6 +6648,12 @@
       "path": "textures/skins/t_superhero_male_roughness_2.webp"
     },
     {
+      "name": "Cherry Blossom",
+      "file": "Cherry Blossom.webp",
+      "category": "textures/sky/day",
+      "path": "textures/sky/day/Cherry Blossom.webp"
+    },
+    {
       "name": "Dayenvironmenthdri114 2K Tonemapped",
       "file": "dayenvironmenthdri114_2k_tonemapped.webp",
       "category": "textures/sky/day",
@@ -6642,10 +6666,34 @@
       "path": "textures/sky/day/dayskyhdri071a_2k_tonemapped.webp"
     },
     {
+      "name": "Moody Storm Clouds",
+      "file": "Moody storm clouds.webp",
+      "category": "textures/sky/day",
+      "path": "textures/sky/day/Moody storm clouds.webp"
+    },
+    {
+      "name": "Romantic Sunset",
+      "file": "Romantic sunset.webp",
+      "category": "textures/sky/day",
+      "path": "textures/sky/day/Romantic sunset.webp"
+    },
+    {
+      "name": "Snowy Winter Sky",
+      "file": "Snowy Winter sky.webp",
+      "category": "textures/sky/day",
+      "path": "textures/sky/day/Snowy Winter sky.webp"
+    },
+    {
       "name": "Nightenvironmenthdri011 2K Tonemapped",
       "file": "nightenvironmenthdri011_2k_tonemapped.webp",
       "category": "textures/sky/night",
       "path": "textures/sky/night/nightenvironmenthdri011_2k_tonemapped.webp"
+    },
+    {
+      "name": "Starry Romantic Midnight",
+      "file": "Starry Romantic Midnight.webp",
+      "category": "textures/sky/night",
+      "path": "textures/sky/night/Starry Romantic Midnight.webp"
     },
     {
       "name": "Dead Tree Diff",
@@ -7086,10 +7134,22 @@
       "path": "textures/terrain/forest/tree_trunk_rough.webp"
     },
     {
+      "name": "Tropical Palm And Hibiscus Grass Terrain",
+      "file": "Tropical palm and hibiscus grass terrain.webp",
+      "category": "textures/terrain/forest",
+      "path": "textures/terrain/forest/Tropical palm and hibiscus grass terrain.webp"
+    },
+    {
       "name": "Dry River Pebbles Diff 4K",
       "file": "dry_river_pebbles_diff_4k.webp",
       "category": "textures/terrain/gravel",
       "path": "textures/terrain/gravel/dry_river_pebbles_diff_4k.webp"
+    },
+    {
+      "name": "Cherry Blossom Petal Ground Grass 2",
+      "file": "Cherry blossom petal ground grass 2.webp",
+      "category": "textures/terrain/leaves",
+      "path": "textures/terrain/leaves/Cherry blossom petal ground grass 2.webp"
     },
     {
       "name": "Forest Leaves 04 Diff",
@@ -7380,6 +7440,12 @@
       "path": "textures/terrain/leaves/leafset030_2k_jpg_roughness.webp"
     },
     {
+      "name": "Pink Cherry Blossom Petal Ground Grass",
+      "file": "Pink Cherry blossom petal ground grass.webp",
+      "category": "textures/terrain/leaves",
+      "path": "textures/terrain/leaves/Pink Cherry blossom petal ground grass.webp"
+    },
+    {
       "name": "Brown Mud Dry Diff 4K",
       "file": "brown_mud_dry_diff_4k.webp",
       "category": "textures/terrain/mud",
@@ -7564,6 +7630,24 @@
       "file": "sand_01_rough_4k.webp",
       "category": "textures/terrain/sand",
       "path": "textures/terrain/sand/sand_01_rough_4k.webp"
+    },
+    {
+      "name": "Tropical Coastal Stone Path 2",
+      "file": "Tropical coastal stone path 2.webp",
+      "category": "textures/terrain/sand",
+      "path": "textures/terrain/sand/Tropical coastal stone path 2.webp"
+    },
+    {
+      "name": "Tropical Coastal Stone Path",
+      "file": "Tropical coastal stone path.webp",
+      "category": "textures/terrain/sand",
+      "path": "textures/terrain/sand/Tropical coastal stone path.webp"
+    },
+    {
+      "name": "Tropixal White And Golden Beach Sand Terrain",
+      "file": "Tropixal white and golden beach sand terrain.webp",
+      "category": "textures/terrain/sand",
+      "path": "textures/terrain/sand/Tropixal white and golden beach sand terrain.webp"
     },
     {
       "name": "Wall Brick Sand Both",
