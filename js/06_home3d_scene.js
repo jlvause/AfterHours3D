@@ -614,10 +614,21 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
       if (!specialSpec?.isAircraft) {
         const extraW = EXTRA_WHEELS_CATALOG.find(w => w.id === mods.wheels);
         const wr = extraW ? extraW.r : 0.18, ww = extraW ? extraW.w : 0.12, wcol = extraW ? extraW.col : 0x1e293b, wem = extraW ? extraW.em : 0x000000;
+        const wheelGroups = [];
         [[-0.45, wr, 0.44], [0.45, wr, 0.44], [-0.45, wr, -0.44], [0.45, wr, -0.44]].forEach(([wx, wy, wz]) => {
+          const wheelGroup = new THREE.Group();
+          wheelGroup.name = "boardWheel";
+          wheelGroup.position.set(wx, wy, wz);
           const wg = new THREE.CylinderGeometry(wr, wr, ww, 16); if (mods.wheels !== "hover_disc") wg.rotateZ(Math.PI / 2);
-          const wm = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: wcol, emissive: wem, metalness: 0.6 })); wm.position.set(wx, wy, wz); holder.add(wm);
+          const wm = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: wcol, emissive: wem, metalness: 0.6 }));
+          wheelGroup.add(wm);
+          holder.add(wheelGroup);
+          wheelGroups.push(wheelGroup);
         });
+        holder.userData.wheelGroups = wheelGroups;
+        holder.userData.lastWheelPosition = game[pk].pos;
+        holder.userData.wheelSpinVelocity = 0;
+        holder.userData.hoverWheels = mods.wheels === "hover_disc";
       }
 
       if (mods.booster) {
@@ -678,6 +689,20 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
         const ax = Math.cos(progress + 0.08) * radius, az = Math.sin(progress + 0.08) * radius, ay = getHillHeight(ax, az) + hoverLift;
         car.position.set(nx, ny, nz);
         car.lookAt(ax, ay, az);
+        if (car.userData.wheelGroups) {
+          const positionDelta = game[pk].pos - car.userData.lastWheelPosition;
+          if (positionDelta) {
+            car.userData.wheelSpinVelocity = Math.sign(positionDelta) * Math.min(0.42, Math.abs(positionDelta) * 0.07);
+            car.userData.lastWheelPosition = game[pk].pos;
+          }
+          if (Math.abs(car.userData.wheelSpinVelocity) > 0.002) {
+            car.userData.wheelGroups.forEach(wheel => {
+              if (car.userData.hoverWheels) wheel.rotation.y += car.userData.wheelSpinVelocity;
+              else wheel.rotation.x += car.userData.wheelSpinVelocity;
+            });
+            car.userData.wheelSpinVelocity *= 0.92;
+          }
+        }
         if (this.wheelieTimer[pk] > 0) { this.wheelieTimer[pk]--; car.rotation.x -= 0.42; }
       });
 
