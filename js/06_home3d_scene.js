@@ -170,6 +170,20 @@ function canCrossWeatherHazard(pk) {
   return (m.booster || m.wheels === "monster" || m.wheels === "mega_mudder" || m.bajaTruck || m.hoverSkirt || m.shield) ? { ok: true } : { ok: false, reason: "⚠️ Shortcut Blocked by " + w.name + "! Equip Monster Tires, Baja Truck, Hover Skirt, or Booster!" };
 }
 
+function showHome3DHub(show) {
+  const hub = document.getElementById("home3DHub");
+  if (!hub) return;
+  const isVisible = show !== false;
+  hub.classList.toggle("hidden", !isVisible);
+  hub.setAttribute("aria-hidden", String(!isVisible));
+  if (window.Home3D) {
+    window.Home3D.paused = !isVisible;
+    if (isVisible) window.Home3D.resize();
+  }
+}
+
+window.showHome3DHub = showHome3DHub;
+
 function restartActiveBoard(syncPeer = true) {
   game.turn = "p1";
   game.p1.pos = 0; game.p2.pos = 0;

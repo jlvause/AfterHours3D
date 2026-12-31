@@ -150,6 +150,43 @@ function speakVoiceConfirmation(reply) {
    12. TWO-PHONE INTERNET SYNC (PEERJS WEBRTC + HEARTBEAT)
    ========================================================= */
 const NetSync = { peer: null, conn: null, role: "solo", code: "", pingTimer: null, lastPong: 0, wantReconnect: false };
+function mergeCharacterStudioState(localState, incomingState, incomingNames) {
+  const merged = Object.assign({}, localState || {});
+  ["p1", "p2"].forEach(slot => {
+    const incoming = incomingState && incomingState[slot];
+    if (!incoming || typeof incoming !== "object") return;
+    const current = merged[slot] && typeof merged[slot] === "object" ? merged[slot] : {};
+    if (!merged[slot] || (Number(incoming.updatedAt) || 0) > (Number(current.updatedAt) || 0)) {
+      merged[slot] = incoming;
+      const name = incoming.name || (incomingNames && incomingNames[slot]);
+      if (name) appData[slot === "p1" ? "p1Name" : "p2Name"] = name;
+    }
+  });
+  return merged;
+}
+function handleAvatarNetPacket(pkt) {
+  if (!pkt || (pkt.type !== "AVATAR_SYNC" && pkt.type !== "AVATAR_STATUS")) return false;
+  const slot = pkt.slot;
+  if (slot !== "p1" && slot !== "p2") return true;
+  if (pkt.type === "AVATAR_SYNC" && pkt.avatar && typeof pkt.avatar === "object") {
+    const incoming = Object.assign({}, pkt.avatar, { updatedAt: Number(pkt.updatedAt) || Date.now() });
+    const current = appData.characterStudio && appData.characterStudio[slot];
+    if ((Number(incoming.updatedAt) || 0) > (Number(current && current.updatedAt) || 0)) {
+      appData.characterStudio = Object.assign({}, appData.characterStudio || {}, { [slot]: incoming });
+      if (typeof pkt.name === "string" && pkt.name.trim()) appData[slot === "p1" ? "p1Name" : "p2Name"] = pkt.name.trim();
+      if (typeof saveAppData === "function") saveAppData(false);
+      if (typeof syncPartnerNames === "function") syncPartnerNames(false);
+      if (window.Home3D && typeof Home3D.syncVisuals === "function") Home3D.syncVisuals();
+    }
+  }
+  if (window.Home3D && typeof Home3D.receiveAvatarStatus === "function") {
+    Home3D.receiveAvatarStatus(slot, pkt.status, pkt.updatedAt);
+  }
+  return true;
+}
+window.handleIncomingNetPacket = function (pkt) {
+  return handleAvatarNetPacket(pkt);
+};
 function openTwoPhoneModal() { document.getElementById("twoPhoneModal").classList.add("open"); }
 function sendNetPacket(pkt) { if (NetSync.conn && NetSync.conn.open) try { NetSync.conn.send(pkt); } catch (e) {} }
 function broadcastDeckSync() { sendNetPacket({ type: "DECK_SYNC", deck }); }
@@ -214,12 +251,21 @@ function bindNetConnection(conn) {
     if (pkt.type === "PING") { sendNetPacket({ type: "PONG", ts: pkt.ts || Date.now() }); return; }
     if (pkt.type === "PONG") { NetSync.lastPong = Date.now(); return; }
     if (pkt.type === "APP_DATA" && pkt.data) {
+      const localCharacterStudio = appData.characterStudio;
+      const localNames = { p1: appData.p1Name, p2: appData.p2Name };
       appData = { ...appData, ...pkt.data };
+      appData.p1Name = localNames.p1;
+      appData.p2Name = localNames.p2;
+      appData.characterStudio = mergeCharacterStudioState(localCharacterStudio, pkt.data.characterStudio, {
+        p1: pkt.data.p1Name,
+        p2: pkt.data.p2Name
+      });
       saveAppData(false);
       hydrateAllUI();
       if (window.Home3D && Home3D.syncVisuals) Home3D.syncVisuals();
       if (typeof renderWeeklyCouponModal === "function" && document.getElementById("weeklyCouponModal")?.classList.contains("open")) renderWeeklyCouponModal();
     }
+    if (handleAvatarNetPacket(pkt)) return;
     if (pkt.type === "CHAT" && pkt.payload) {
       chatHistory.push(pkt.payload);
       localStorage.setItem("afterHoursChat", JSON.stringify(chatHistory));

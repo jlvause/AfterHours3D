@@ -25,19 +25,11 @@
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
     <h1>AfterHours Couples Suite</h1>
     <span class="pill" id="loveCoinsPill">🪙 50 Love Coins</span>
-    <span class="pill" id="engineStatusPill">WebGL Ready</span>
   </div>
   <div style="display:flex; gap:6px; flex-wrap:wrap;">
     <button class="btn btn-gold" id="openHome3DBtn" onclick="showHome3DHub(true)">🏡 3D Home</button>
-    <button class="btn btn-gold" id="openCouponBtn" onclick="openWeeklyCouponModal()">🎟️ 7-Day Coupon</button>
     <button class="btn btn-gold" id="pwaInstallBtn" style="display:none;" onclick="triggerPwaInstall()">📲 Install App</button>
-    <button class="btn btn-secondary" id="netSyncBtn" onclick="openTwoPhoneModal()">🌐 2-Phone: Solo</button>
     <button class="btn btn-gold" id="chatToggleBtn" onclick="toggleChatDrawer()">💬 Chat <span class="unread-dot" id="chatUnreadBadge">0</span></button>
-    <button class="btn btn-secondary" id="heyGeminiBtn" onclick="toggleHeyGeminiWakeWord()">🎙️ Hey Gemini: OFF</button>
-    <button class="btn btn-secondary" id="notifPermBtn" onclick="requestChatNotifications()">🔔 Alerts</button>
-    <button class="btn btn-secondary" onclick="openCustomizeModal()">🎛️ Customize</button>
-    <button class="btn btn-secondary" id="soundBtn" onclick="toggleSound()">🔊 ON</button>
-    <button class="btn btn-secondary" onclick="openDeckManager()">🃏 Cards (<span id="deckCount">0</span>)</button>
   </div>
 </header>
 
@@ -1194,24 +1186,42 @@
 </div>
 
 <!-- FULLSCREEN 3D HOME & ATTACHED GARAGE HUB (Main Stage on Launch) -->
-<section id="home3DHub" class="home3d-shell">
+<section id="home3DHub" class="home3d-shell" aria-label="3D house hub" aria-hidden="false">
   <div class="home3d-hud">
-    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+    <div class="home3d-hud-group">
       <span class="home3d-pill" id="homeCoinsPill">🪙 50</span>
-      <button class="home3d-pill" id="homeNetPill" onclick="openTwoPhoneModal()">🌐 Sync</button>
-      <button class="home3d-pill" onclick="openWeeklyCouponModal()">🎟️ 7-Day Coupon</button>
-    </div>
-    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-      <button class="home3d-pill" id="homeDecorBtn" onclick="Home3D.toggleDecorMode()">🛋️ Decorate</button>
-      <button class="home3d-pill" onclick="openCharacterStudio()">👤 Avatars</button>
+      <button type="button" class="home3d-pill" id="homeActivePartnerBtn" onclick="Home3D.setActivePartner()">🚶 Partner 1</button>
+      <div class="home3d-menu-group">
+        <button type="button" class="home3d-pill home3d-menu-tab" id="quickActionsMenuTab" aria-expanded="false" aria-controls="quickActionsMenu" onclick="toggleHomeHudMenu('quickActionsMenu')">✨ Menu</button>
+        <div class="home3d-menu-panel" id="quickActionsMenu" aria-label="Quick actions">
+          <button type="button" class="home3d-menu-action" onclick="openCharacterStudio()">👤 Avatars</button>
+          <button type="button" class="home3d-menu-action" id="homeDecorBtn" onclick="Home3D.toggleDecorMode()">🛋️ Decorate</button>
+          <button type="button" class="home3d-menu-action" id="openCouponBtn" onclick="openWeeklyCouponModal()">🎟️ 7-Day Coupon</button>
+        </div>
+      </div>
       <button class="home3d-pill" onclick="showHome3DHub(false)">📱 App Suite</button>
     </div>
+    <div class="home3d-hud-group">
+      <div class="home3d-menu-group">
+        <button type="button" class="home3d-pill home3d-menu-tab" id="settingsMenuTab" aria-expanded="false" aria-controls="settingsMenu" onclick="toggleHomeHudMenu('settingsMenu')">⚙️ Settings</button>
+        <div class="home3d-menu-panel home3d-settings-panel" id="settingsMenu" aria-label="Settings">
+          <div class="home3d-status-row"><span>Web3D Status</span><span class="pill" id="engineStatusPill">WebGL Ready</span></div>
+          <button type="button" class="home3d-menu-action" id="heyGeminiBtn" onclick="toggleHeyGeminiWakeWord()">🎙️ Hey Gemini: OFF</button>
+          <button type="button" class="home3d-menu-action" id="notifPermBtn" onclick="requestChatNotifications()">🔔 Alerts</button>
+          <button type="button" class="home3d-menu-action" onclick="openCustomizeModal()">🎛️ Customize</button>
+          <button type="button" class="home3d-menu-action" id="soundBtn" onclick="toggleSound()">🔊 ON</button>
+          <button type="button" class="home3d-menu-action" id="netSyncBtn" onclick="openTwoPhoneModal()">🌐 2-Phone: Solo</button>
+          <button type="button" class="home3d-menu-action" onclick="openDeckManager()">🃏 Cards (<span id="deckCount">0</span>)</button>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="home3d-hint" id="home3DHint">Tap Coffee Table (Games/Cards/Die), Garage Cars, Vanity, Fireplace, Frames or Pet Corner!</div>
-  <canvas id="home3DCanvas"></canvas>
+  <div class="home3d-hint" id="home3DHint">Tap the staircase to move the selected partner between floors.</div>
+  <canvas id="home3DCanvas" aria-label="Open-roof 3D house interior"></canvas>
   <aside id="home3DDrawer" class="home3d-drawer"></aside>
   <div class="home3d-cam-bar">
     <button class="home3d-pill active" id="camLivingBtn" onclick="Home3D.focusRoom('living', this)">🛋️ Living Room</button>
+    <button class="home3d-pill" id="camLoftBtn" onclick="Home3D.focusRoom('upstairs', this)">🪜 Upstairs</button>
     <button class="home3d-pill" id="camBedroomBtn" onclick="Home3D.focusRoom('bedroom', this)">🛏️ Bedroom</button>
     <button class="home3d-pill" id="camGarageBtn" onclick="Home3D.focusRoom('garage', this)">🏎️ Garage</button>
     <button class="home3d-pill" id="camPetBtn" onclick="Home3D.focusRoom('pet', this)">🐾 Pet Corner</button>
@@ -1329,5 +1339,34 @@
 <script src="./js/11_character_studio.js"></script>
 <script src="./js/12_romantic_monopoly.js"></script>
 <script src="./js/13_visual_polish.js"></script>
+<script>
+  function toggleHomeHudMenu(menuId) {
+    const menus = document.querySelectorAll(".home3d-menu-panel");
+    const target = menuId ? document.getElementById(menuId) : null;
+    const shouldOpen = target && !target.classList.contains("open");
+
+    menus.forEach(menu => {
+      menu.classList.remove("open");
+      const tab = document.querySelector('[aria-controls="' + menu.id + '"]');
+      if (tab) tab.setAttribute("aria-expanded", "false");
+    });
+
+    if (shouldOpen) {
+      target.classList.add("open");
+      const tab = document.querySelector('[aria-controls="' + target.id + '"]');
+      if (tab) tab.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    if (!event.target.closest(".home3d-menu-group") || event.target.closest(".home3d-menu-action")) {
+      toggleHomeHudMenu(null);
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") toggleHomeHudMenu(null);
+  });
+</script>
 </body>
 </html>

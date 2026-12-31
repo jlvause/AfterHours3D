@@ -1,4 +1,4 @@
-const CACHE_NAME = "afterhours-3d-v18";
+const CACHE_NAME = "afterhours-3d-v19";
 const CORE_SHELL = ["./", "./index.html", "./manifest.json", "./asset_map.json", "./css/styles.css"];
 
 self.addEventListener("install", event => {

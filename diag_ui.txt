@@ -1,0 +1,98 @@
+--- qchat-head ---
+}
+  .qchat-dock.minimized .qchat-body { display: none; }
+  .qchat-head { padding: 7px 12px; background: #140811; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 800; color: #fda4af; }
+  .qchat-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .qchat-log { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-size: 0.76rem; }
+  .qchat-msg { padding: 5px 8px; border-radius: 9px; background: #2b1525; }
+  .qchat-msg.p2 { background: #2c1e12; align-self: flex-end; }
+  .qchat-badge { background: #ef4444; color: #fff; font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; display: none; }
+
+  /* Fullscreen viewport fallback for mobile */
+  .viewport-3d-shell.viewport-fullscreen { position: fixed !important; inset: 0 !important; z-index: 95 !important; border-radius: 0 !important; margin: 0 !important; border: none !important; height: 100vh !important; }
+  .vie
+--- petAdoptionModal ---
+ appData.pets is empty) -->
+<div class="modal-backdrop" id="petAdoptionModal">
+  <div class="modal" style="max-width:480px; border-color:var(--gold);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 style="margin:0; color:var(--gold);">🐾 Adopt Your Free Starter Pet!</h2>
+      <button class="btn btn-secondary" style="padding:4px 9px;" onclick="document.getElementById('petAdoptionModal').classList.remove('open')">Later</button>
+    </div>
+    <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">Pick a free companion to live in your 3D Home's Pet Corner & walk tracks with your Sims. You can adopt more breeds/skins later with Love Coins!</p>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <label class="list-row" style="flex-direction:column; cursor:pointer; text-align:center; border-color:var(--gold);">
+        <img id="adoptCatThumb" src="./images_2d/thumbs/starter_cat.webp" onerror="this.style.display='none'" s
+--- buildRooms() ---
+);
+    this.scene.add(hemi, key, this.fireLight);
+
+    this.buildRooms();
+    this.buildTabletop();
+    this.buildGarageCars();
+    this.buildSims();
+    this.refreshPets();
+    this.rebuildDecorFurniture();
+    this.bindInteractions(c);
+
+    const tick = () => {
+      requestAnimationFrame(tick);
+      if (document.getElementById("home3DHub")?.classList.contains("hidden")) return;
+      this.camera.position.lerp(this.camTargetPos, 0.08);
+      this.currentLook.lerp(this.camTargetLook, 0.08);
+      this.camera.lookAt(this.currentLook);
+
+      if (this.fireMesh && ensureHomeState().fireOn) {
+        const t = Date.now() * 0.008;
+        this.fireMesh.scale.set(1 + Math.sin(t) * 0.1, 1 + Math.cos(t * 1.4) * 0.16, 1);
+        this.fireLight.intensity = 1.65 + Math.sin(t * 1.9) * 0.35;
+      }
+      if (this.petGroup) {
+        this.petGroup.position.y = Math.abs(Math.sin(Date.now() * 0.0035)) * 0.05;
+      }
+      if (this.dieAnim && this.dieMesh) {
+        this.dieAnim.t += 0.04;
+        const p =
+--- dieMesh ---
+: null,
+  frameMeshes: [], fireLight: null, fireMesh: null, dieMesh: null, dieAnim: null,
+  cardStacks: {}, decorGrid: null, decorGroup: null, tabletopBoard: null,
+
+  init() {
+    const c = document.getElementById("home3DCanvas");
+    if (!c || !window.THREE_READY) return;
+    ensureHomeState();
+    if (this.initialized) { this.resize(); this.syncVisuals(); return; }
+    this.initialized = true;
+
+    this.renderer = new THREE.WebGLRenderer({ canvas: c, antialias: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0x120812);
+    this.scene.fog = new THREE.FogExp2(0x120812, 0.022);
+
+    this.camera = new THREE.PerspectiveCamera(48, (c.clientWidth || window.innerWidth) / (c.clientHeight || window.innerHeight), 0.1, 120);
+    this.camTargetPos = new THREE.Vector3(...HOME_ROOMS.living.pos);
+    this.camTargetLook = new THREE.Vector3(...HOME_ROOMS.living.look);
+    this.currentLook = this.
+--- const Engine3D ---
+dCard(zone); if (c) openCardPresentationModal(c, false); }
+
+const Engine3D = {
+  cam: { yaw: 0, pitch: 0.68, zoom: 1.0 }, driverCam: false, petMesh: null,
+  scene: null, camera: null, renderer: null, boardGroup: null,
+  carMeshes: { p1: null, p2: null }, tileMarkers: [], wheelieTimer: { p1: 0, p2: 0 }, orbitBound: false,
+
+  bindBoardOrbitControls(c) {
+    if (this.orbitBound) return;
+    this.orbitBound = true;
+    let dragging = false, px = 0, py = 0, pinchDist = 0;
+    c.addEventListener("pointerdown", e => { dragging = true; px = e.clientX; py = e.clientY; c.style.cursor = "grabbing"; });
+    window.addEventListener("pointerup", () => { dragging = false; c.style.cursor = "grab"; });
+    c.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      this.cam.yaw -= (e.clientX - px) * 0.01;
+      this.cam.pitch = Math.max(0.22, Math.min(1.48, this.cam.pitch + (e.clientY - py) * 0.008));
+      px = e.clientX; py = e.clientY;
+    });
+    c.addEventListener("wheel", e => { e.preventDe

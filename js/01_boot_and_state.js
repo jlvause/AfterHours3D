@@ -30,6 +30,16 @@ window.THREE_READY = false;
    ========================================================= */
 let appData = JSON.parse(localStorage.getItem("afterHoursSuiteV2")) || {
   coins: 50, weeklyDone: 3, weeklyGoal: 4, freezeShields: 2,
+  houseState: {
+    activePartner: "p1",
+    players: {
+      p1: { floor: "downstairs", x: -0.8, y: 0, z: 1.55 },
+      p2: { floor: "downstairs", x: 0.8, y: 0, z: 1.55 }
+    }
+  },
+  wallStyles: {},
+  equippedFurniture: { livingTable: "table_starter", gameTable: "table_starter", fireplace: "fireplace_starter" },
+  ownedDecor: ["paint_ivory", "paint_sage", "table_starter", "fireplace_starter"],
   p1Name: "Partner 1", p2Name: "Partner 2",
   p1Mental: 75, p1Love: 80, p2Mental: 70, p2Love: 75,
   dailyPrompt: "What is one small thing I did recently that made you feel deeply loved or appreciated?",
