@@ -1011,7 +1011,10 @@
       <button class="btn btn-secondary" onclick="document.getElementById('twoPhoneModal').classList.remove('open')">Close</button>
     </div>
     <div style="background:#140811; border:1px solid var(--border); border-radius:10px; padding:9px; margin-bottom:10px; font-size:0.84rem;">
-      Status: <strong style="color:var(--gold);" id="netStatusText">Not Connected (Single Phone Mode)</strong>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--gold);" id="netStatusText">Not Connected (Single Phone Mode)</strong>
+        <button type="button" class="btn btn-secondary" id="netRetryBtn" style="display:none;padding:4px 9px;font-size:0.72rem;" onclick="retryTwoPhoneConnection()">Retry Connection</button>
+      </div>
     </div>
     <div class="grid-2">
       <div style="background:#140811; border:1px solid var(--border); border-radius:10px; padding:10px;">
@@ -1340,6 +1343,24 @@
 <script src="./js/12_romantic_monopoly.js"></script>
 <script src="./js/13_visual_polish.js"></script>
 <script>
+  function positionSettingsHudMenu() {
+    const panel = document.getElementById("settingsMenu");
+    const tab = document.getElementById("settingsMenuTab");
+    if (!panel || !tab || !panel.classList.contains("open")) return;
+    panel.style.position = "fixed";
+    panel.style.top = "10px";
+    panel.style.left = "10px";
+    panel.style.right = "auto";
+    panel.style.maxHeight = "";
+    const tabBounds = tab.getBoundingClientRect();
+    const top = tabBounds.bottom + 8;
+    const cssMaxHeight = parseFloat(getComputedStyle(panel).maxHeight) || window.innerHeight - 80;
+    panel.style.maxHeight = Math.max(0, Math.min(cssMaxHeight, window.innerHeight - top - 10)) + "px";
+    const left = Math.max(10, Math.min(tabBounds.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 10));
+    panel.style.left = left + "px";
+    panel.style.top = top + "px";
+  }
+
   function toggleHomeHudMenu(menuId) {
     const menus = document.querySelectorAll(".home3d-menu-panel");
     const target = menuId ? document.getElementById(menuId) : null;
@@ -1355,9 +1376,11 @@
       target.classList.add("open");
       const tab = document.querySelector('[aria-controls="' + target.id + '"]');
       if (tab) tab.setAttribute("aria-expanded", "true");
+      if (target.id === "settingsMenu") positionSettingsHudMenu();
     }
   }
 
+  window.addEventListener("resize", positionSettingsHudMenu);
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element)) return;
     if (!event.target.closest(".home3d-menu-group") || event.target.closest(".home3d-menu-action")) {

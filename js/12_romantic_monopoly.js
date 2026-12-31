@@ -344,8 +344,9 @@
   }
 
   function renderMonopoly3D() {
-    const canvas = document.getElementById("realistic3dCanvas");
+    let canvas = document.getElementById("realistic3dCanvas");
     if (!canvas || !window.THREE_READY) return;
+    canvas = replaceFallbackBoardCanvas(canvas);
     Engine3D.driverCam = false;
     Engine3D.bindBoardOrbitControls(canvas);
     if (!Engine3D.renderer) Engine3D.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -427,6 +428,7 @@
   function renderMonopolyFallback() {
     const canvas = document.getElementById("realistic3dCanvas");
     if (!canvas) return;
+    canvas.dataset.fallback2d = "true";
     const context = canvas.getContext("2d");
     canvas.width = canvas.clientWidth || 600;
     canvas.height = canvas.clientHeight || 420;
@@ -493,8 +495,7 @@
 
   originalLaunchBoard = launchBoard;
   window.launchBoard = function (mode) {
-    if (mode !== "monopoly") return originalLaunchBoard.apply(this, arguments);
-    resetMonopolyState();
+    if (mode === "monopoly") resetMonopolyState();
     if (!window.THREE_READY && typeof loadDependencies === "function") {
       const launchContext = this;
       const launchArguments = arguments;

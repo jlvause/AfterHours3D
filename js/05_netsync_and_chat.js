@@ -149,7 +149,7 @@ function speakVoiceConfirmation(reply) {
 /* =========================================================
    12. TWO-PHONE INTERNET SYNC (PEERJS WEBRTC + HEARTBEAT)
    ========================================================= */
-const NetSync = { peer: null, conn: null, role: "solo", code: "", pingTimer: null, lastPong: 0, wantReconnect: false };
+const NetSync = { peer: null, conn: null, role: "solo", code: "", pingTimer: null, peerOpenTimer: null, connOpenTimer: null, loadingPeerJs: false, lastPong: 0, wantReconnect: false };
 function mergeCharacterStudioState(localState, incomingState, incomingNames) {
   const merged = Object.assign({}, localState || {});
   ["p1", "p2"].forEach(slot => {
@@ -187,13 +187,43 @@ function handleAvatarNetPacket(pkt) {
 window.handleIncomingNetPacket = function (pkt) {
   return handleAvatarNetPacket(pkt);
 };
-function openTwoPhoneModal() { document.getElementById("twoPhoneModal").classList.add("open"); }
+function openTwoPhoneModal() {
+  const modal = document.getElementById("twoPhoneModal");
+  if (modal) modal.classList.add("open");
+}
 function sendNetPacket(pkt) { if (NetSync.conn && NetSync.conn.open) try { NetSync.conn.send(pkt); } catch (e) {} }
 function broadcastDeckSync() { sendNetPacket({ type: "DECK_SYNC", deck }); }
-function updateNetHudBadges(label) {
+function clearNetTimeout(name) {
+  if (NetSync[name]) {
+    clearTimeout(NetSync[name]);
+    NetSync[name] = null;
+  }
+}
+function updateNetHudBadges(label, canRetry) {
   const s1 = document.getElementById("netStatusText"); if (s1) s1.textContent = label;
   const s2 = document.getElementById("netSyncBtn"); if (s2) s2.textContent = label.indexOf("Connected") === 0 ? ("🌐 2-Phone: Live (" + NetSync.code + ")") : label.indexOf("Room") === 0 ? ("🌐 Hosting: " + NetSync.code) : "🌐 2-Phone: Solo";
   const s3 = document.getElementById("homeNetPill"); if (s3) s3.textContent = label.indexOf("Connected") === 0 ? ("🟢 Live " + NetSync.code) : (label.indexOf("Room") === 0 ? ("🟡 Host " + NetSync.code) : "🌐 Sync");
+  const retryButton = document.getElementById("netRetryBtn");
+  if (retryButton) retryButton.style.display = canRetry ? "inline-block" : "none";
+}
+function reportPeerError(label, error) {
+  const detail = error && (error.type || error.message) ? (error.type || error.message) : "unknown error";
+  updateNetHudBadges(label + " (" + detail + "). Check your connection and retry.", true);
+  if (typeof showToastBanner === "function") showToastBanner("🌐 Sync connection failed", detail);
+}
+function startPeerOpenTimeout(peer) {
+  clearNetTimeout("peerOpenTimer");
+  NetSync.peerOpenTimer = setTimeout(() => {
+    if (NetSync.peer !== peer || peer.open) return;
+    updateNetHudBadges("PeerJS signaling timed out. Check your connection and retry.", true);
+  }, 15000);
+}
+function startConnectionOpenTimeout(conn) {
+  clearNetTimeout("connOpenTimer");
+  NetSync.connOpenTimer = setTimeout(() => {
+    if (NetSync.conn !== conn || conn.open) return;
+    updateNetHudBadges("Room connection timed out. Check the room code and retry.", true);
+  }, 15000);
 }
 function startNetHeartbeat() {
   if (NetSync.pingTimer) clearInterval(NetSync.pingTimer);
@@ -207,22 +237,32 @@ function startNetHeartbeat() {
   }, 5000);
 }
 function attemptNetReconnect() {
-  if (!window.Peer || !NetSync.code || !NetSync.wantReconnect) return;
+  if (!NetSync.code || !NetSync.wantReconnect) return;
   if (NetSync.conn && NetSync.conn.open) return;
+  if (!window.Peer) {
+    if (NetSync.loadingPeerJs) return;
+    NetSync.loadingPeerJs = true;
+    window.ensurePeerJs().then(() => {
+      NetSync.loadingPeerJs = false;
+      attemptNetReconnect();
+    }).catch(error => {
+      NetSync.loadingPeerJs = false;
+      reportPeerError("PeerJS could not be loaded", error);
+    });
+    return;
+  }
   if (NetSync.role === "guest") {
     try {
       if (!NetSync.peer || NetSync.peer.destroyed) {
-        NetSync.peer = new Peer({ config: getWebRtcIceConfig() });
-        NetSync.peer.on("open", () => {
-          const c = NetSync.peer.connect("afterhours-" + NetSync.code, { reliable: true });
-          bindNetConnection(c);
-        });
+        openGuestPeerWithCode(NetSync.code);
       } else {
         const c = NetSync.peer.connect("afterhours-" + NetSync.code, { reliable: true });
         bindNetConnection(c);
       }
       updateNetHudBadges("Reconnecting (" + NetSync.code + ")...");
-    } catch (e) {}
+    } catch (error) {
+      reportPeerError("Could not reconnect to Room " + NetSync.code, error);
+    }
   } else if (NetSync.role === "host" && (!NetSync.peer || NetSync.peer.destroyed)) {
     openHostPeerWithCode(NetSync.code);
   }
@@ -235,10 +275,12 @@ document.addEventListener("visibilitychange", () => {
 });
 function bindNetConnection(conn) {
   NetSync.conn = conn;
+  startConnectionOpenTimeout(conn);
   conn.on("open", () => {
+    clearNetTimeout("connOpenTimer");
     NetSync.wantReconnect = true;
     NetSync.lastPong = Date.now();
-    updateNetHudBadges("Connected (" + NetSync.role.toUpperCase() + " • Room " + NetSync.code + ")");
+    updateNetHudBadges("Connected (" + NetSync.role.toUpperCase() + " • Room " + NetSync.code + ")", false);
     showToastBanner("🌐 2-Phone Connected!", "Live sync, deck, API keys & chat active in Room " + NetSync.code);
     startNetHeartbeat();
     // Share deck & API keys regardless of host or guest — larger deck wins automatically
@@ -306,7 +348,12 @@ function bindNetConnection(conn) {
     }
   });
   conn.on("close", () => {
-    updateNetHudBadges(NetSync.wantReconnect ? "Disconnected — Reconnecting..." : "Disconnected");
+    clearNetTimeout("connOpenTimer");
+    updateNetHudBadges(NetSync.wantReconnect ? "Disconnected — Reconnecting..." : "Disconnected", NetSync.wantReconnect);
+  });
+  conn.on("error", error => {
+    clearNetTimeout("connOpenTimer");
+    reportPeerError("Room connection error", error);
   });
 }
 
@@ -332,51 +379,122 @@ function getWebRtcIceConfig() {
 function openHostPeerWithCode(code) {
   try { localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code: String(code).trim().toUpperCase(), role: "host" })); if (window.connectRelayRoom) window.connectRelayRoom(code); } catch(e) {}
   NetSync.role = "host"; NetSync.code = code; NetSync.wantReconnect = true;
-  document.getElementById("hostCodeDisplay").textContent = code;
+  const codeDisplay = document.getElementById("hostCodeDisplay");
+  if (codeDisplay) codeDisplay.textContent = code;
   updateNetHudBadges("Opening Room " + code + "...");
-  NetSync.peer = new Peer("afterhours-" + code, { config: getWebRtcIceConfig() });
-  NetSync.peer.on("open", () => {
+  try {
+    NetSync.peer = new window.Peer("afterhours-" + code, { config: getWebRtcIceConfig() });
+  } catch (error) {
+    reportPeerError("Could not create Room " + code, error);
+    return;
+  }
+  const peer = NetSync.peer;
+  peer.on("open", () => {
+    clearNetTimeout("peerOpenTimer");
     updateNetHudBadges("Room " + code + " Open — Enter " + code + " on Phone 2");
     startNetHeartbeat();
   });
-  NetSync.peer.on("connection", conn => bindNetConnection(conn));
-  NetSync.peer.on("error", err => {
-    updateNetHudBadges("Host Error: " + err.type);
+  peer.on("connection", conn => bindNetConnection(conn));
+  peer.on("error", error => {
+    clearNetTimeout("peerOpenTimer");
+    reportPeerError("Host signaling error", error);
   });
+  startPeerOpenTimeout(peer);
 }
 
 function hostTwoPhoneRoom() {
-  if (!window.Peer) return alert("PeerJS is still loading—check your internet connection and try again.");
   disconnectTwoPhone();
   const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-  openHostPeerWithCode(code);
+  NetSync.role = "host";
+  NetSync.code = code;
+  NetSync.wantReconnect = true;
+  const codeDisplay = document.getElementById("hostCodeDisplay");
+  if (codeDisplay) codeDisplay.textContent = code;
+  updateNetHudBadges("Loading PeerJS to open Room " + code + "...");
+  window.ensurePeerJs().then(() => {
+    openHostPeerWithCode(code);
+  }).catch(error => {
+    reportPeerError("PeerJS could not be loaded", error);
+  });
 }
 
 function joinTwoPhoneRoom() {
-  try { const _inp = document.getElementById("joinRoomInput") || document.getElementById("roomCodeInput"); const _c = (_inp && _inp.value || "").trim().toUpperCase(); if (_c) { localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code: _c, role: "guest" })); if (window.connectRelayRoom) window.connectRelayRoom(_c); } } catch(e) {}
-  if (!window.Peer) return alert("PeerJS is still loading—check your internet connection and try again.");
-  const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
+  const codeInput = document.getElementById("joinCodeInput");
+  const code = codeInput ? codeInput.value.trim().toUpperCase() : "";
   if (code.length !== 4) return alert("Enter the 4-letter Room Code shown on Phone 1.");
   disconnectTwoPhone();
   NetSync.role = "guest"; NetSync.code = code; NetSync.wantReconnect = true;
-  updateNetHudBadges("Connecting to Room " + code + "...");
-  NetSync.peer = new Peer({ config: getWebRtcIceConfig() });
-  NetSync.peer.on("open", () => {
-    const conn = NetSync.peer.connect("afterhours-" + code, { reliable: true });
-    bindNetConnection(conn);
+  try {
+    localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code, role: "guest" }));
+    if (window.connectRelayRoom) window.connectRelayRoom(code);
+  } catch (error) {
+    console.warn("Could not persist the sync room code.", error);
+  }
+  updateNetHudBadges("Loading PeerJS to join Room " + code + "...");
+  window.ensurePeerJs().then(() => {
+    openGuestPeerWithCode(code);
+  }).catch(error => {
+    reportPeerError("PeerJS could not be loaded", error);
   });
-  NetSync.peer.on("error", err => {
-    updateNetHudBadges("Join Error (" + err.type + ") — Check Room Code");
+}
+function openGuestPeerWithCode(code) {
+  NetSync.role = "guest";
+  NetSync.code = code;
+  NetSync.wantReconnect = true;
+  updateNetHudBadges("Connecting to Room " + code + "...");
+  try {
+    NetSync.peer = new window.Peer({ config: getWebRtcIceConfig() });
+  } catch (error) {
+    reportPeerError("Could not connect to Room " + code, error);
+    return;
+  }
+  const peer = NetSync.peer;
+  peer.on("open", () => {
+    clearNetTimeout("peerOpenTimer");
+    try {
+      bindNetConnection(peer.connect("afterhours-" + code, { reliable: true }));
+    } catch (error) {
+      reportPeerError("Could not open Room " + code, error);
+    }
+  });
+  peer.on("error", error => {
+    clearNetTimeout("peerOpenTimer");
+    reportPeerError("Join signaling error", error);
+  });
+  startPeerOpenTimeout(peer);
+}
+function retryTwoPhoneConnection() {
+  const role = NetSync.role;
+  const code = NetSync.code;
+  if (!code || (role !== "host" && role !== "guest")) {
+    updateNetHudBadges("Start or join a room before retrying.", false);
+    return;
+  }
+  clearNetTimeout("peerOpenTimer");
+  clearNetTimeout("connOpenTimer");
+  if (NetSync.conn) try { NetSync.conn.close(); } catch (error) {}
+  NetSync.conn = null;
+  if (NetSync.peer) try { NetSync.peer.destroy(); } catch (error) {}
+  NetSync.peer = null;
+  NetSync.wantReconnect = true;
+  updateNetHudBadges("Retrying Room " + code + "...");
+  window.ensurePeerJs().then(() => {
+    if (role === "host") openHostPeerWithCode(code);
+    else openGuestPeerWithCode(code);
+  }).catch(error => {
+    reportPeerError("PeerJS could not be loaded", error);
   });
 }
 function disconnectTwoPhone() {
   NetSync.wantReconnect = false;
+  clearNetTimeout("peerOpenTimer");
+  clearNetTimeout("connOpenTimer");
   if (NetSync.pingTimer) { clearInterval(NetSync.pingTimer); NetSync.pingTimer = null; }
   if (NetSync.conn) try { NetSync.conn.close(); } catch (e) {}
   NetSync.conn = null;
   if (NetSync.peer) try { NetSync.peer.destroy(); } catch (e) {}
   NetSync.peer = null; NetSync.role = "solo"; NetSync.code = "";
-  updateNetHudBadges("Disconnected");
+  updateNetHudBadges("Disconnected", false);
 }
 
 /* =========================================================

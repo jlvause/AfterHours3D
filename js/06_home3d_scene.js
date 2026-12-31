@@ -250,6 +250,8 @@ function togglePetOnBoard(enabled) {
 
 function launchBoard(mode) {
   if (typeof showHome3DHub === "function") showHome3DHub(false);
+  const tableDrawer = document.getElementById("home3DDrawer");
+  if (tableDrawer) tableDrawer.classList.remove("open");
   if (window.Home3D) window.Home3D.paused = true;
   setTimeout(() => { window.dispatchEvent(new Event("resize")); if (typeof resizeThreeBoard === "function") resizeThreeBoard(); }, 90);
   switchMainTab("gamesTab", document.querySelector(".nav-tab[onclick*='gamesTab']"));
@@ -331,6 +333,16 @@ function handlePrimaryAction() {
 
 function triggerCard(zone) { const c = drawFilteredCard(zone); if (c) openCardPresentationModal(c, false); }
 
+function replaceFallbackBoardCanvas(canvas) {
+  if (!canvas || canvas.dataset.fallback2d !== "true") return canvas;
+  const replacement = canvas.cloneNode(false);
+  delete replacement.dataset.fallback2d;
+  canvas.parentNode.replaceChild(replacement, canvas);
+  Engine3D.orbitBound = false;
+  Engine3D.renderer = null;
+  return replacement;
+}
+
 const Engine3D = {
   cam: { yaw: 0, pitch: 0.68, zoom: 1.0 }, driverCam: false, petMesh: null,
   scene: null, camera: null, renderer: null, boardGroup: null,
@@ -398,11 +410,12 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
   },
 
   init() {
-    const c = document.getElementById("realistic3dCanvas");
+    let c = document.getElementById("realistic3dCanvas");
     if (!c) return;
 
     if (!window.THREE_READY) {
       document.getElementById("stageStatusText").textContent = "2D Classic Mode Active (Using images_2d PNG assets)";
+      c.dataset.fallback2d = "true";
       const ctx = c.getContext("2d"); c.width = c.clientWidth || 600; c.height = 420;
       const draw2D = () => {
         ctx.fillStyle = "#140811"; ctx.fillRect(0, 0, c.width, c.height);
@@ -421,6 +434,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
       return;
     }
 
+    c = replaceFallbackBoardCanvas(c);
     this.bindBoardOrbitControls(c);
     if (!this.renderer) this.renderer = new THREE.WebGLRenderer({ canvas: c, antialias: true });
     this.renderer.setSize(c.clientWidth || 600, 420, false);
@@ -431,6 +445,8 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     const wSpec = WEATHER_CATALOG.find(x => x.id === wId) || { id: wId, sky: wId === "night" ? 0x070a1c : (wId === "blossom" ? 0xfce7f3 : 0x1a0b1e), fog: wId === "night" ? 0x090e26 : (wId === "blossom" ? 0xfbcfe8 : 0x241022), particle: wId === "blossom" ? "petal" : (wId === "snow" ? "snow" : (wId === "rain" ? "rain" : null)) };
     this.scene.background = new THREE.Color(wSpec.sky);
     this.scene.fog = new THREE.FogExp2(wSpec.fog, wId === "blossom" ? 0.015 : 0.02);
+    this.boardGroup = new THREE.Group();
+    this.scene.add(this.boardGroup);
 
     // Load sky texture from asset_map.json with sky_01 procedural gradient fallback
     const texLoader = new THREE.TextureLoader();
@@ -456,9 +472,6 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     this.camera = new THREE.PerspectiveCamera(42, (c.clientWidth || 600) / 420, 0.1, 200);
     const sun = new THREE.DirectionalLight(wId === "night" ? 0xc7d2fe : 0xfffbeb, wId === "night" ? 0.75 : 1.35); sun.position.set(14, 24, 16);
     this.scene.add(new THREE.AmbientLight(wId === "blossom" ? 0xfce7f3 : 0xffe4e6, 0.72), sun);
-
-    this.boardGroup = new THREE.Group();
-    this.scene.add(this.boardGroup);
 
     const getHillHeight = (x, z) => Math.sin(x * 0.28) * Math.cos(z * 0.28) * 1.15 + Math.max(0, 1.4 - Math.hypot(x, z) * 0.16);
 

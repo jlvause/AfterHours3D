@@ -1,27 +1,82 @@
 window.THREE_READY = false;
+let peerJsLoading = null;
+let dependenciesLoading = null;
   function loadScript(src) {
     return new Promise((res, rej) => {
       const s = document.createElement("script");
-      s.src = src; s.onload = res; s.onerror = rej;
+      const timeout = setTimeout(() => {
+        s.onload = null;
+        s.onerror = null;
+        if (s.parentNode) s.parentNode.removeChild(s);
+        rej(new Error("Timed out loading " + src));
+      }, 15000);
+      s.src = src;
+      s.onload = () => {
+        clearTimeout(timeout);
+        res();
+      };
+      s.onerror = () => {
+        clearTimeout(timeout);
+        rej(new Error("Could not load " + src));
+      };
       document.head.appendChild(s);
     });
   }
+  function ensurePeerJs() {
+    if (window.Peer) return Promise.resolve(window.Peer);
+    if (!peerJsLoading) {
+      peerJsLoading = (async () => {
+        const sources = [
+          "https://" + "unpkg.com" + "/peerjs@1.5.4/dist/peerjs.min.js",
+          "https://" + "cdn.jsdelivr.net" + "/npm/peerjs@1.5.4/dist/peerjs.min.js"
+        ];
+        let lastError = null;
+        for (const src of sources) {
+          if (window.Peer) return window.Peer;
+          try {
+            await loadScript(src);
+            if (window.Peer) return window.Peer;
+            lastError = new Error("PeerJS script loaded without defining Peer.");
+          } catch (error) {
+            lastError = error;
+          }
+        }
+        const error = new Error("Unable to load PeerJS from the available CDNs.");
+        if (lastError) error.loadError = lastError;
+        throw error;
+      })().catch(error => {
+        peerJsLoading = null;
+        throw error;
+      });
+    }
+    return peerJsLoading;
+  }
+  window.ensurePeerJs = ensurePeerJs;
+  ensurePeerJs().catch(() => {});
+
   async function loadDependencies(cb) {
-  try { await loadScript("./three.min.js"); } catch (e) {
-    try { await loadScript("https://" + "cdnjs.cloudflare.com" + "/ajax/libs/three.js/r128/three.min.js"); } catch (err) {}
-  }
-  if (window.THREE) {
-    try { await loadScript("./GLTFLoader.js"); } catch (e) {
-      try { await loadScript("https://" + "cdn.jsdelivr.net" + "/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"); } catch (err) {}
+    if (!dependenciesLoading) {
+      dependenciesLoading = (async () => {
+        if (!window.THREE) {
+          try { await loadScript("./three.min.js"); } catch (e) {
+            try { await loadScript("https://" + "cdnjs.cloudflare.com" + "/ajax/libs/three.js/r128/three.min.js"); } catch (err) {}
+          }
+        }
+        if (window.THREE) {
+          const loadOptionalLoader = (localSrc, remoteSrc) => {
+            loadScript(localSrc).catch(() => loadScript(remoteSrc)).catch(() => {});
+          };
+          if (!window.THREE.GLTFLoader) loadOptionalLoader("./GLTFLoader.js", "https://" + "cdn.jsdelivr.net" + "/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js");
+          if (!window.THREE.DRACOLoader) loadOptionalLoader("./DRACOLoader.js", "https://" + "cdn.jsdelivr.net" + "/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js");
+        }
+        window.THREE_READY = !!window.THREE;
+      })().finally(() => {
+        dependenciesLoading = null;
+      });
     }
-    try { await loadScript("./DRACOLoader.js"); } catch (e) {
-      try { await loadScript("https://" + "cdn.jsdelivr.net" + "/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"); } catch (err) {}
-    }
+    await dependenciesLoading;
+    if (typeof cb === "function") cb();
   }
-  window.THREE_READY = !!window.THREE;
-  try { await loadScript("https://" + "unpkg.com" + "/peerjs@1.5.4/dist/peerjs.min.js"); } catch (e) {}
-  cb();
-}
 
 // ==========================================
 
