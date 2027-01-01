@@ -478,9 +478,10 @@ Object.assign(Engine3D, {
   },
 
   loadTintedGLB(assetKey, tintHex, targetSize, onLoaded, customGlbPath = null) {
-    const spec = ASSET_MANIFEST[assetKey];
+    const manifest = typeof ASSET_MANIFEST !== "undefined" ? ASSET_MANIFEST : (window.ASSET_MANIFEST || {});
+    const spec = manifest?.[assetKey];
     const glbUrl = customGlbPath || spec?.glb;
-    const loader = getGLTFLoader();
+    const loader = typeof getGLTFLoader === "function" ? getGLTFLoader() : null;
     if (!glbUrl || !loader) return;
     loader.load(glbUrl, gltf => {
       const model = gltf.scene.clone();
@@ -543,6 +544,8 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     c = replaceFallbackBoardCanvas(c);
     this.bindBoardOrbitControls(c);
     if (!this.renderer) this.renderer = new THREE.WebGLRenderer({ canvas: c, antialias: true });
+    this.renderer.shadowMap.enabled = game.mode === "life";
+    if (game.mode === "life") this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.setSize(c.clientWidth || 600, c.clientHeight || 420, false);
     this.bindDriverControls();
     this.scene = new THREE.Scene();
@@ -579,9 +582,40 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     this.camera = new THREE.PerspectiveCamera(42, (c.clientWidth || 600) / (c.clientHeight || 420), 0.1, 200);
     observeBoardCanvasSize(c);
     const sun = new THREE.DirectionalLight(wId === "night" ? 0xc7d2fe : 0xfffbeb, wId === "night" ? 0.75 : 1.35); sun.position.set(14, 24, 16);
+    if (game.mode === "life") {
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+      sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
+      sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 60;
+      sun.shadow.camera.updateProjectionMatrix();
+    }
     this.scene.add(new THREE.AmbientLight(wId === "blossom" ? 0xfce7f3 : 0xffe4e6, 0.72), sun);
 
     const getHillHeight = (x, z) => Math.sin(x * 0.28) * Math.cos(z * 0.28) * 1.15 + Math.max(0, 1.4 - Math.hypot(x, z) * 0.16);
+    const groundModel = (model, x, z, targetSize) => {
+      const bounds = new THREE.Box3().setFromObject(model), size = new THREE.Vector3();
+      bounds.getSize(size);
+      model.scale.setScalar(targetSize / (Math.max(size.x, size.y, size.z) || 1));
+      bounds.setFromObject(model);
+      model.position.x += x - (bounds.min.x + bounds.max.x) / 2;
+      model.position.y += getHillHeight(x, z) - bounds.min.y;
+      model.position.z += z - (bounds.min.z + bounds.max.z) / 2;
+      return model;
+    };
+    const flattenTube = (geometry, curve, tubularSegments, radialSegments, verticalScale) => {
+      const positions = geometry.attributes.position;
+      const ringSize = radialSegments + 1;
+      for (let ring = 0; ring <= tubularSegments; ring++) {
+        const centerY = curve.getPointAt(ring / tubularSegments).y;
+        for (let vertex = 0; vertex <= radialSegments; vertex++) {
+          const index = ring * ringSize + vertex;
+          positions.setY(index, centerY + (positions.getY(index) - centerY) * verticalScale);
+        }
+      }
+      positions.needsUpdate = true;
+      geometry.computeVertexNormals();
+    };
 
     const terrainGeo = new THREE.PlaneGeometry(24, 24, 64, 64); terrainGeo.rotateX(-Math.PI / 2);
     const posAttr = terrainGeo.attributes.position;
@@ -595,13 +629,15 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     if (tList.length && game.mode !== "battleship") {
       texLoader.load("./" + tList[0].path, tex => { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(4, 4); terrainMat.map = tex; terrainMat.color.setHex(isBlossom ? 0xfbcfe8 : 0xffffff); terrainMat.needsUpdate = true; });
     }
-    this.boardGroup.add(new THREE.Mesh(terrainGeo, terrainMat));
+    const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+    terrainMesh.receiveShadow = true;
+    this.boardGroup.add(terrainMesh);
 
     const mainTrackPoints = Array.from({ length: 16 }, (_, index) => {
       const angle = (index / 16) * Math.PI * 2;
       const x = Math.cos(angle) * 6.8 + Math.sin(angle * 3) * 0.72;
       const z = Math.sin(angle) * 6.8 + Math.cos(angle * 2) * 0.48;
-      return new THREE.Vector3(x, getHillHeight(x, z) + 0.06, z);
+      return new THREE.Vector3(x, getHillHeight(x, z) + 0.24, z);
     });
     const lifeForkTiles = [5, 12];
     const getForkPoint = (tile, side) => {
@@ -613,7 +649,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
       const base = mainTrackPoints[tile];
       const x = base.x + normalX * side * 1.65;
       const z = base.z + normalZ * side * 1.65;
-      return new THREE.Vector3(x, getHillHeight(x, z) + 0.13, z);
+      return new THREE.Vector3(x, getHillHeight(x, z) + 0.24, z);
     };
     const getTileTrackPoint = (tile, slot, absolutePosition) => {
       const index = ((tile % 16) + 16) % 16;
@@ -639,7 +675,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     }
     roadCurves.forEach(roadCurve => {
       const roadGeo = new THREE.TubeGeometry(roadCurve, 120, 0.72, 8, game.mode !== "life");
-      roadGeo.scale(1, 0.12, 1);
+      flattenTube(roadGeo, roadCurve, 120, 8, 0.12);
       this.boardGroup.add(new THREE.Mesh(roadGeo, roadMat));
     });
     if (game.mode === "life") {
@@ -657,7 +693,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
           const color = fork.colors[side < 0 ? 0 : 1];
           const pathMat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.3, roughness: 0.5 });
           const branchRoad = new THREE.TubeGeometry(routeCurve, 48, 0.48, 8, false);
-          branchRoad.scale(1, 0.12, 1);
+          flattenTube(branchRoad, routeCurve, 48, 8, 0.12);
           this.boardGroup.add(new THREE.Mesh(branchRoad, pathMat));
 
           const choicePad = new THREE.Mesh(
@@ -699,32 +735,307 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     const bldgModels = (window.ASSET_MAP?.models || []).filter(m => m.category === "models/buildings");
     const decalTexs = (window.ASSET_MAP?.textures || []).filter(t => t.category === "textures/props" && /leaf|graffiti|decal|sign|line/i.test(t.path));
     const scatterGroup = new THREE.Group(); this.boardGroup.add(scatterGroup);
-    const gltfLoader = getGLTFLoader();
-    for (let i = 0; i < 8; i++) {
-      const ang = (i / 8) * Math.PI * 2 + 0.2, rad = (i % 2 === 0) ? 9.4 : 4.2;
-      const sx = Math.cos(ang) * rad, sz = Math.sin(ang) * rad, sy = getHillHeight(sx, sz);
-      // Clean instant fallback tree/lantern
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.7, 8), new THREE.MeshStandardMaterial({ color: 0x5c3a21 }));
-      const crown = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.0, 8), new THREE.MeshStandardMaterial({ color: isBlossom ? 0xf472b6 : 0x166534 }));
-      trunk.position.set(sx, sy + 0.35, sz); crown.position.set(sx, sy + 0.95, sz);
-      scatterGroup.add(trunk, crown);
-      if (gltfLoader && treeModels.length && i < 4) {
-        const pick = treeModels[i % treeModels.length];
-        gltfLoader.load("./" + pick.path, gltf => {
-          const m = gltf.scene.clone(), b = new THREE.Box3().setFromObject(m), szv = new THREE.Vector3(); b.getSize(szv);
-          m.scale.setScalar(1.35 / (Math.max(szv.x, szv.y, szv.z) || 1));
-          m.position.set(sx, sy, sz);
-          if (isBlossom) m.traverse(ch => { if (ch.isMesh && ch.material) { ch.material = ch.material.clone(); ch.material.color.setHex(0xf9a8d4); } });
-          scatterGroup.remove(trunk, crown); scatterGroup.add(m);
+    const gltfLoader = typeof getGLTFLoader === "function" ? getGLTFLoader() : null;
+    if (game.mode === "life") {
+      const boardProps = window.ASSET_MAP?.boardProps || {};
+      const shadowize = root => root.traverse(child => {
+        if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; }
+      });
+      const addPart = (parent, geometry, material, x, y, z, rotationY) => {
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set(x, y, z);
+        if (rotationY) mesh.rotation.y = rotationY;
+        mesh.castShadow = true; mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+      };
+      const boxMaterial = (color, roughness = 0.72, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+      const makeSign = (parent, text, color, x, y, z, width) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512; canvas.height = 160;
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#201226"; context.fillRect(0, 0, 512, 160);
+        context.strokeStyle = "#" + color.toString(16).padStart(6, "0"); context.lineWidth = 12;
+        context.strokeRect(6, 6, 500, 148);
+        context.fillStyle = "#fff7ed"; context.font = "bold 54px sans-serif";
+        context.textAlign = "center"; context.textBaseline = "middle";
+        context.fillText(text, 256, 80, 460);
+        const sign = addPart(parent, new THREE.PlaneGeometry(width, width * 0.32),
+          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), side: THREE.DoubleSide }),
+          x, y, z);
+        sign.castShadow = false;
+        return sign;
+      };
+      const makeBuildingFallback = kind => {
+        const group = new THREE.Group();
+        const palette = {
+          college: { wall: 0xd8c6a5, trim: 0x78553a, roof: 0x3b4058, glass: 0x78bce0, label: "COLLEGE", labelColor: 0x38bdf8 },
+          career_office: { wall: 0xaab8c8, trim: 0x334155, roof: 0x26384e, glass: 0x71d2e8, label: "CAREERS", labelColor: 0xfbbf24 },
+          shop_cafe: { wall: 0xf3d8b5, trim: 0x9a4f52, roof: 0x6b3542, glass: 0x94d8d2, label: "CAFE", labelColor: 0xfb7185 },
+          house_starter: { wall: 0xe7c69b, trim: 0x8e5e43, roof: 0x813b4b, glass: 0x8bc6dc, label: "HOME", labelColor: 0x34d399 },
+          mansion: { wall: 0xf0e3cb, trim: 0x806447, roof: 0x3d344e, glass: 0x83c9e8, label: "ESTATE", labelColor: 0xfbbf24 }
+        }[kind];
+        const config = {
+          college: { width: 2.75, height: 1.85, depth: 1.75, floors: 2 },
+          career_office: { width: 2.05, height: 2.75, depth: 1.65, floors: 3 },
+          shop_cafe: { width: 1.9, height: 1.35, depth: 1.55, floors: 1 },
+          house_starter: { width: 1.65, height: 1.35, depth: 1.45, floors: 1 },
+          mansion: { width: 2.75, height: 1.8, depth: 1.8, floors: 2 }
+        }[kind];
+        const { width, height, depth, floors } = config;
+        const wallMat = boxMaterial(palette.wall), trimMat = boxMaterial(palette.trim), roofMat = boxMaterial(palette.roof);
+        const glassMat = new THREE.MeshStandardMaterial({ color: palette.glass, emissive: palette.glass, emissiveIntensity: 0.12, roughness: 0.22, metalness: 0.18 });
+        const foundationH = 0.16;
+        addPart(group, new THREE.BoxGeometry(width + 0.2, foundationH, depth + 0.2), trimMat, 0, foundationH / 2, 0);
+        addPart(group, new THREE.BoxGeometry(width, height, depth), wallMat, 0, foundationH + height / 2, 0);
+        addPart(group, new THREE.BoxGeometry(width + 0.14, 0.12, depth + 0.14), trimMat, 0, foundationH + height - 0.04, 0);
+        const windowRows = floors === 1 ? [foundationH + height * 0.57] : Array.from({ length: floors }, (_, i) => foundationH + height * ((i + 0.5) / floors));
+        const columns = kind === "career_office" ? 4 : (kind === "shop_cafe" ? 3 : 4);
+        const windowWidth = Math.min(0.3, width / (columns * 2.1));
+        windowRows.forEach((wy, row) => {
+          for (let col = 0; col < columns; col++) {
+            const wx = -width * 0.34 + col * (width * 0.68 / Math.max(1, columns - 1));
+            const wh = kind === "career_office" ? 0.43 : (kind === "shop_cafe" ? 0.48 : 0.34);
+            addPart(group, new THREE.BoxGeometry(windowWidth, wh, 0.045), glassMat, wx, wy, depth / 2 + 0.025);
+            addPart(group, new THREE.BoxGeometry(windowWidth + 0.075, 0.045, 0.075), trimMat, wx, wy - wh / 2 - 0.025, depth / 2 + 0.035);
+            if (kind === "career_office") {
+              addPart(group, new THREE.BoxGeometry(0.035, wh + 0.06, 0.06), trimMat, wx, wy, depth / 2 + 0.045);
+            }
+          }
+          if (row < windowRows.length - 1) addPart(group, new THREE.BoxGeometry(width + 0.06, 0.07, depth + 0.08), trimMat, 0, foundationH + height * (row + 1) / floors, 0);
+        });
+        addPart(group, new THREE.BoxGeometry(0.36, 0.68, 0.08), trimMat, 0, foundationH + 0.34, depth / 2 + 0.05);
+        addPart(group, new THREE.BoxGeometry(0.06, 0.13, 0.025), boxMaterial(0xfbbf24, 0.35, 0.55), 0.1, foundationH + 0.34, depth / 2 + 0.1);
+
+        if (kind === "college" || kind === "mansion") {
+          [-1, 1].forEach(side => {
+            const wingW = kind === "college" ? 0.58 : 0.72;
+            addPart(group, new THREE.BoxGeometry(wingW, height * 0.72, depth * 0.94), wallMat,
+              side * (width * 0.39), foundationH + height * 0.36, 0);
+            addPart(group, new THREE.BoxGeometry(wingW + 0.12, 0.1, depth + 0.05), roofMat,
+              side * (width * 0.39), foundationH + height * 0.73, 0);
+          });
+        }
+        if (kind === "college") {
+          for (let col = -1; col <= 1; col++) {
+            addPart(group, new THREE.CylinderGeometry(0.07, 0.09, 0.92, 10), boxMaterial(0xf0e4cc),
+              col * 0.4, foundationH + 0.46, depth / 2 + 0.12);
+          }
+          addPart(group, new THREE.BoxGeometry(1.55, 0.16, 0.34), trimMat, 0, foundationH + height + 0.12, depth / 2 + 0.08);
+          makeSign(group, palette.label, palette.labelColor, 0, foundationH + height + 0.12, depth / 2 + 0.26, 1.42);
+        } else if (kind === "career_office") {
+          addPart(group, new THREE.BoxGeometry(width + 0.2, 0.12, depth + 0.18), roofMat, 0, foundationH + height + 0.02, 0);
+          addPart(group, new THREE.BoxGeometry(0.72, 0.12, 0.12), boxMaterial(0xfbbf24, 0.3, 0.35),
+            0, foundationH + height + 0.14, depth / 2 + 0.12);
+          makeSign(group, palette.label, palette.labelColor, 0, foundationH + height * 0.78, depth / 2 + 0.1, 1.18);
+        } else if (kind === "shop_cafe") {
+          addPart(group, new THREE.BoxGeometry(width + 0.36, 0.13, depth + 0.28), roofMat, 0, foundationH + height + 0.08, 0);
+          addPart(group, new THREE.BoxGeometry(width + 0.22, 0.24, 0.42), boxMaterial(0xfb7185), 0, foundationH + height * 0.72, depth / 2 + 0.18);
+          makeSign(group, palette.label, palette.labelColor, 0, foundationH + height * 0.72, depth / 2 + 0.4, 1.05);
+          [-0.48, 0.48].forEach(x => addPart(group, new THREE.CylinderGeometry(0.025, 0.03, 0.8, 8), trimMat, x, foundationH + 0.4, depth / 2 + 0.3));
+          [-0.53, 0.53].forEach(x => {
+            addPart(group, new THREE.CylinderGeometry(0.12, 0.12, 0.055, 12), trimMat, x, 0.38, depth / 2 + 0.62);
+            addPart(group, new THREE.CylinderGeometry(0.025, 0.025, 0.34, 8), trimMat, x, 0.2, depth / 2 + 0.62);
+          });
+        } else {
+          const roof = addPart(group, new THREE.ConeGeometry(width * 0.78, kind === "mansion" ? 0.8 : 0.68, 4), roofMat,
+            0, foundationH + height + (kind === "mansion" ? 0.38 : 0.32), 0, Math.PI / 4);
+          roof.scale.z = depth / width;
+          if (kind === "house_starter") {
+            addPart(group, new THREE.BoxGeometry(0.24, 0.52, 0.24), trimMat, width * 0.28, foundationH + height + 0.56, -depth * 0.22);
+          } else {
+            [-0.82, 0.82].forEach(x => {
+              addPart(group, new THREE.ConeGeometry(0.38, 0.58, 4), roofMat, x, foundationH + height + 0.53, 0, Math.PI / 4);
+              addPart(group, new THREE.BoxGeometry(0.12, 0.36, 0.12), trimMat, x, foundationH + height + 0.21, 0);
+            });
+          }
+          makeSign(group, palette.label, palette.labelColor, 0, foundationH + height + 0.1, depth / 2 + 0.08, 0.82);
+        }
+        return group;
+      };
+      const makeBridgeFallback = () => {
+        const group = new THREE.Group();
+        const stone = boxMaterial(0x9a7a68), deck = boxMaterial(0x86614a), rail = boxMaterial(0xe4c49c);
+        addPart(group, new THREE.BoxGeometry(3.4, 0.28, 1.15), deck, 0, 0.55, 0);
+        addPart(group, new THREE.BoxGeometry(3.55, 0.13, 1.32), boxMaterial(0xc69b6b), 0, 0.74, 0);
+        [-1.25, 1.25].forEach(x => {
+          addPart(group, new THREE.BoxGeometry(0.22, 0.75, 0.42), stone, x, 0.28, 0);
+          addPart(group, new THREE.BoxGeometry(0.1, 0.44, 1.16), rail, x, 1.0, 0);
+          for (let post = -1; post <= 1; post++) {
+            addPart(group, new THREE.BoxGeometry(0.12, 0.55, 0.12), stone, x, 0.98, post * 0.48);
+          }
+        });
+        [-0.74, 0, 0.74].forEach(z => addPart(group, new THREE.BoxGeometry(0.42, 0.035, 0.035), boxMaterial(0x5b3b32), 0, 0.83, z));
+        return group;
+      };
+      const makeWheelFallback = () => {
+        const group = new THREE.Group();
+        const metal = boxMaterial(0xd3a74f, 0.3, 0.72), trim = boxMaterial(0x6d3552, 0.45, 0.3);
+        const wheel = new THREE.Group(); wheel.position.set(0, 1.6, 0.05); group.add(wheel);
+        addPart(wheel, new THREE.TorusGeometry(1.18, 0.09, 12, 32), metal, 0, 0, 0);
+        addPart(wheel, new THREE.TorusGeometry(0.96, 0.035, 8, 28), trim, 0, 0, 0.015);
+        for (let i = 0; i < 10; i++) {
+          const angle = i * Math.PI * 2 / 10;
+          const spoke = addPart(wheel, new THREE.BoxGeometry(0.055, 1.9, 0.08), metal, 0, 0, 0.04);
+          spoke.rotation.z = angle;
+          const gondola = addPart(wheel, new THREE.BoxGeometry(0.27, 0.23, 0.22),
+            boxMaterial(i % 2 ? 0xfb7185 : 0x38bdf8, 0.35, 0.22),
+            Math.sin(angle) * 1.08, Math.cos(angle) * 1.08, 0.13);
+          gondola.rotation.z = -angle;
+        }
+        addPart(wheel, new THREE.CylinderGeometry(0.22, 0.22, 0.24, 16), metal, 0, 0, 0.08);
+        addPart(group, new THREE.BoxGeometry(0.22, 1.42, 0.24), trim, 0, 0.72, 0);
+        [-0.77, 0.77].forEach(x => {
+          const leg = addPart(group, new THREE.BoxGeometry(0.14, 1.55, 0.18), metal, x, 0.72, -0.02);
+          leg.rotation.z = x < 0 ? -0.24 : 0.24;
+        });
+        addPart(group, new THREE.BoxGeometry(2.35, 0.12, 0.22), trim, 0, 0.08, 0);
+        return group;
+      };
+      const makeLampFallback = () => {
+        const group = new THREE.Group();
+        const iron = boxMaterial(0x293449, 0.38, 0.68);
+        const glow = new THREE.MeshStandardMaterial({ color: 0xffe6a3, emissive: 0xffbf55, emissiveIntensity: 0.85, roughness: 0.3 });
+        addPart(group, new THREE.CylinderGeometry(0.12, 0.18, 0.16, 10), iron, 0, 0.08, 0);
+        addPart(group, new THREE.CylinderGeometry(0.045, 0.07, 2.05, 10), iron, 0, 1.12, 0);
+        addPart(group, new THREE.BoxGeometry(0.45, 0.07, 0.07), iron, 0.18, 2.12, 0);
+        addPart(group, new THREE.ConeGeometry(0.25, 0.28, 8), iron, 0.36, 2.08, 0);
+        addPart(group, new THREE.SphereGeometry(0.14, 12, 10), glow, 0.36, 1.9, 0);
+        return group;
+      };
+      const makeRoadsideFallback = type => {
+        const group = new THREE.Group(), wood = boxMaterial(0x76513d), dark = boxMaterial(0x334155);
+        if (type === "sign") {
+          addPart(group, new THREE.CylinderGeometry(0.045, 0.06, 1.15, 8), wood, 0, 0.58, 0);
+          addPart(group, new THREE.BoxGeometry(0.92, 0.42, 0.08), wood, 0, 1.12, 0);
+          makeSign(group, "LIFE", 0xfbbf24, 0, 1.12, 0.052, 0.78);
+        } else if (type === "bench") {
+          addPart(group, new THREE.BoxGeometry(0.95, 0.12, 0.32), wood, 0, 0.46, 0);
+          addPart(group, new THREE.BoxGeometry(0.95, 0.38, 0.1), wood, 0, 0.72, -0.11);
+          [-0.36, 0.36].forEach(x => addPart(group, new THREE.BoxGeometry(0.1, 0.43, 0.3), dark, x, 0.22, 0));
+          for (let i = 0; i < 3; i++) addPart(group, new THREE.BoxGeometry(0.9, 0.035, 0.045), boxMaterial(0xc1956a), 0, 0.4 + i * 0.17, -0.11);
+        } else {
+          addPart(group, new THREE.CylinderGeometry(0.18, 0.23, 0.4, 12), boxMaterial(0x8f6870), 0, 0.2, 0);
+          [-0.12, 0.12].forEach(x => addPart(group, new THREE.SphereGeometry(0.2, 10, 8), boxMaterial(isBlossom ? 0xf472b6 : 0x2d7b50), x, 0.52, 0));
+          addPart(group, new THREE.SphereGeometry(0.16, 10, 8), boxMaterial(isBlossom ? 0xfbcfe8 : 0x3d965f), 0, 0.7, 0.04);
+        }
+        return group;
+      };
+      const addLifeAsset = (key, x, z, targetSize, fallbackFactory, pathOverride) => {
+        const fallback = fallbackFactory();
+        fallback.position.set(x, getHillHeight(x, z), z);
+        shadowize(fallback);
+        scatterGroup.add(fallback);
+        const path = pathOverride === false ? null : (pathOverride || boardProps[key] || ("./models/board/" + key + ".glb"));
+        if (!gltfLoader || !path) return;
+        gltfLoader.load(path, gltf => {
+          const model = groundModel(gltf.scene.clone(true), x, z, targetSize);
+          shadowize(model);
+          scatterGroup.remove(fallback);
+          scatterGroup.add(model);
         }, undefined, () => {});
-      } else if (gltfLoader && bldgModels.length && i === 5) {
-        const pickB = bldgModels[i % bldgModels.length];
-        gltfLoader.load("./" + pickB.path, gltf => {
-          const m = gltf.scene.clone(), b = new THREE.Box3().setFromObject(m), szv = new THREE.Vector3(); b.getSize(szv);
-          m.scale.setScalar(2.1 / (Math.max(szv.x, szv.y, szv.z) || 1));
-          m.position.set(0, getHillHeight(0, 0), 0);
-          scatterGroup.add(m);
-        }, undefined, () => {});
+      };
+
+      [
+        ["college", -8.65, -2.35, 2.8],
+        ["career_office", 8.55, -2.55, 2.8],
+        ["shop_cafe", 0.25, 9.15, 2.25],
+        ["house_starter", 4.35, -9.05, 2.0],
+        ["mansion", -4.25, 9.05, 3.0]
+      ].forEach(([key, x, z, size]) => addLifeAsset(key, x, z, size, () => makeBuildingFallback(key)));
+      addLifeAsset("bridge", -9.1, 4.55, 3.65, makeBridgeFallback);
+      addLifeAsset("spin_wheel", 0, 0, 3.7, makeWheelFallback);
+
+      [
+        [-6.4, -6.4], [6.25, -6.55], [-6.5, 6.25], [6.45, 6.1]
+      ].forEach(([x, z]) => addLifeAsset("streetlamp", x, z, 2.45, makeLampFallback));
+      addLifeAsset("archway", 0, -7.45, 3.4, () => {
+        const group = new THREE.Group(), stone = boxMaterial(0xa58a78), cap = boxMaterial(0x4c3548);
+        [-1.15, 1.15].forEach(x => {
+          addPart(group, new THREE.BoxGeometry(0.35, 1.65, 0.38), stone, x, 0.82, 0);
+          addPart(group, new THREE.BoxGeometry(0.52, 0.18, 0.52), cap, x, 1.7, 0);
+        });
+        addPart(group, new THREE.BoxGeometry(2.55, 0.28, 0.4), cap, 0, 1.9, 0);
+        makeSign(group, "LIFE", 0xfbbf24, 0, 1.9, 0.22, 1.15);
+        return group;
+      });
+      addLifeAsset("landmark_fountain", 0, 4.1, 2.15, () => {
+        const group = new THREE.Group(), stone = boxMaterial(0xc4a2a3, 0.48, 0.18);
+        addPart(group, new THREE.CylinderGeometry(0.92, 1.02, 0.25, 24), stone, 0, 0.13, 0);
+        addPart(group, new THREE.CylinderGeometry(0.68, 0.76, 0.16, 24), boxMaterial(0x7dd3fc, 0.25, 0.3), 0, 0.31, 0);
+        addPart(group, new THREE.CylinderGeometry(0.15, 0.22, 0.62, 12), stone, 0, 0.62, 0);
+        addPart(group, new THREE.CylinderGeometry(0.42, 0.52, 0.15, 20), stone, 0, 0.98, 0);
+        addPart(group, new THREE.SphereGeometry(0.17, 12, 10), boxMaterial(0x7dd3fc, 0.2, 0.35), 0, 1.2, 0);
+        return group;
+      });
+      [
+        { x: -5.3, z: -8.2, type: "bench" },
+        { x: 6.7, z: 8.5, type: "bench" },
+        { x: -6.4, z: 0.2, type: "sign" },
+        { x: 6.3, z: 0.3, type: "sign" },
+        { x: -2.8, z: -7.9, type: "shrub" },
+        { x: 2.8, z: 7.9, type: "shrub" }
+      ].forEach(prop => {
+        const pathKey = prop.type === "shrub" ? "araxhs_low_poly_6022" : "streetlamp";
+        addLifeAsset(pathKey, prop.x, prop.z, prop.type === "bench" ? 1.2 : 0.85,
+          () => makeRoadsideFallback(prop.type),
+          prop.type === "shrub" ? (boardProps[pathKey] || ("./models/board/" + pathKey + ".glb")) : false);
+      });
+      if (gltfLoader && treeModels.length) {
+        [
+          [-10.2, -6.1], [10.1, 5.4], [-1.1, 10.6], [1.0, -10.6]
+        ].forEach(([x, z], index) => {
+          const fallback = makeRoadsideFallback("shrub");
+          fallback.position.set(x, getHillHeight(x, z), z);
+          scatterGroup.add(fallback);
+          const pick = treeModels[index % treeModels.length];
+          gltfLoader.load("./" + pick.path, gltf => {
+            const model = groundModel(gltf.scene.clone(true), x, z, 1.65);
+            shadowize(model);
+            if (isBlossom) model.traverse(child => {
+              if (child.isMesh && child.material) {
+                child.material = child.material.clone();
+                child.material.color.setHex(0xf9a8d4);
+              }
+            });
+            scatterGroup.remove(fallback);
+            scatterGroup.add(model);
+          }, undefined, () => {});
+        });
+      }
+    } else {
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2 + 0.2, rad = (i % 2 === 0) ? 9.4 : 4.2;
+        const sx = Math.cos(ang) * rad, sz = Math.sin(ang) * rad, sy = getHillHeight(sx, sz);
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.7, 8), new THREE.MeshStandardMaterial({ color: 0x5c3a21 }));
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.0, 8), new THREE.MeshStandardMaterial({ color: isBlossom ? 0xf472b6 : 0x166534 }));
+        trunk.position.set(sx, sy + 0.35, sz); crown.position.set(sx, sy + 0.95, sz);
+        scatterGroup.add(trunk, crown);
+        if (gltfLoader && treeModels.length && i < 4) {
+          const pick = treeModels[i % treeModels.length];
+          gltfLoader.load("./" + pick.path, gltf => {
+            const m = groundModel(gltf.scene.clone(), sx, sz, 1.35);
+            if (isBlossom) m.traverse(ch => { if (ch.isMesh && ch.material) { ch.material = ch.material.clone(); ch.material.color.setHex(0xf9a8d4); } });
+            scatterGroup.remove(trunk, crown); scatterGroup.add(m);
+          }, undefined, () => {});
+        } else if (i === 5) {
+          const buildingFallback = new THREE.Group();
+          const buildingBase = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 1.35), new THREE.MeshStandardMaterial({ color: 0x9a6b55, roughness: 0.78 }));
+          const buildingRoof = new THREE.Mesh(new THREE.ConeGeometry(1.25, 0.75, 4), new THREE.MeshStandardMaterial({ color: 0x5b2333, roughness: 0.72 }));
+          buildingBase.position.y = 0.75;
+          buildingRoof.position.y = 1.875;
+          buildingFallback.position.y = getHillHeight(0, 0);
+          buildingFallback.add(buildingBase, buildingRoof);
+          scatterGroup.add(buildingFallback);
+          if (gltfLoader && bldgModels.length) {
+            const pickB = bldgModels[i % bldgModels.length];
+            gltfLoader.load("./" + pickB.path, gltf => {
+              const m = groundModel(gltf.scene.clone(), 0, 0, 2.1);
+              scatterGroup.remove(buildingFallback);
+              scatterGroup.add(m);
+            }, undefined, () => {});
+          }
+        }
       }
     }
     if (decalTexs.length) {
@@ -740,14 +1051,14 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
 
     roadCurves.forEach(roadCurve => {
       const stripeGeo = new THREE.TubeGeometry(roadCurve, 120, 0.08, 6, game.mode !== "life");
-      stripeGeo.scale(1, 0.18, 1);
+      flattenTube(stripeGeo, roadCurve, 120, 6, 0.18);
       const stripeMesh = new THREE.Mesh(stripeGeo, new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.85 }));
-      stripeMesh.position.y = 0.03; this.boardGroup.add(stripeMesh);
+      stripeMesh.position.y = 0.12; this.boardGroup.add(stripeMesh);
     });
 
     this.tileMarkers = [];
     for (let t = 0; t < 16; t++) {
-      const markerPoint = mainTrackPoints[t], tx = markerPoint.x, tz = markerPoint.z, ty = getHillHeight(tx, tz) + 0.14;
+      const markerPoint = mainTrackPoints[t], tx = markerPoint.x, tz = markerPoint.z, ty = getHillHeight(tx, tz) + 0.36;
       const isM = t % 4 === 0;
       const pad = new THREE.Mesh(new THREE.CylinderGeometry(isM ? 0.56 : 0.42, isM ? 0.62 : 0.48, 0.12, 20), new THREE.MeshStandardMaterial({ color: isM ? 0xfbbf24 : 0x38bdf8, emissive: isM ? 0xd97706 : 0x0284c7, emissiveIntensity: isM ? 0.95 : 0.6 }));
       pad.position.set(tx, ty, tz); this.boardGroup.add(pad); this.tileMarkers.push({ mesh: pad, isMilestone: isM });

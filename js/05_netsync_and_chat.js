@@ -118,11 +118,20 @@ function sendQuickChatMessage(openShareSheet) {
   if (!text) return;
   const slot = typeof NetSync !== "undefined" && NetSync.partnerSlot === "partner2" ? "p2" : "p1";
   const senderName = slot === "p1" ? appData.p1Name : appData.p2Name;
-  input.value = "";
-  getQuickChatHistory();
-  pushSystemChatMessage(slot, senderName, text, "", "chat");
-  getQuickChatHistory();
+  const message = {
+    sender: slot,
+    name: senderName,
+    text,
+    timestamp: Date.now(),
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+  };
+  const history = getQuickChatHistory();
+  history.push(message);
+  window.chatHistory = history;
+  localStorage.setItem("afterHoursChat", JSON.stringify(history));
   renderQuickChatLog();
+  sendNetPacket({ type: "CHAT", payload: message });
+  input.value = "";
   if (!openShareSheet) return;
   if (navigator.share) {
     try {

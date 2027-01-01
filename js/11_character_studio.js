@@ -148,13 +148,36 @@
       const response = await fetch("./asset_map.json");
       if (!response.ok) throw new Error("Asset map request failed (HTTP " + response.status + ").");
       const assetMap = await response.json();
-      if (!Array.isArray(assetMap.models)) throw new Error("Asset map does not contain a model list.");
-      this.models = assetMap.models.filter(model =>
-        model && typeof model.path === "string" &&
-        /^models\//i.test(model.path) && /\.glb$/i.test(model.path)
-      );
-      if (!this.models.length) throw new Error("No GLB models were found under models/.");
+      const toCatalogModels = (category, entries) => Object.entries(entries && typeof entries === "object" ? entries : {}).map(([id, value]) => {
+        if (typeof value !== "string" || !/\.glb$/i.test(value)) return null;
+        let path = value.replace(/^\.?\//, "").replace(/\\/g, "/");
+        if (category === "avatars") path = path.replace(/^models\/avatars\//i, "models/avatar/");
+        return {
+          id,
+          name: id.replace(/[_-]+/g, " ").replace(/\b\w/g, character => character.toUpperCase()),
+          file: path.split("/").pop(),
+          path,
+          category
+        };
+      }).filter(Boolean);
+      this.models = [
+        ...toCatalogModels("avatars", assetMap.avatars),
+        ...toCatalogModels("accessories", assetMap.accessories)
+      ].filter(model => this.isSafeCharacterCatalogModel(model));
+      if (!this.models.length) throw new Error("No GLB models were found in the avatars or accessories categories.");
       this.populateModelSelects();
+    },
+
+    isSafeCharacterCatalogModel(model) {
+      if (!model || typeof model.path !== "string") return false;
+      if (!/^models\//i.test(model.path) || !/\.glb$/i.test(model.path)) return false;
+      if (!["avatars", "accessories"].includes(String(model.category || "").toLowerCase())) return false;
+      const searchable = [model.id, model.name, model.file, model.path]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .replace(/[_/.-]+/g, " ");
+      return !/\b(?:boardprops?|walls?|wallpapers?|floors?|flooring|ceilings?|roofs?|doors?|doorframes?|windows?|rooms?|house|houses|mansion|building|buildings|architecture|interiorwall|exterior|stair|stairs|staircase|column|columns|balcony|balconies|cornice|trim|brick|overhang|foundation|foundations|archway)\b/.test(searchable);
     },
 
     getCharacterState() {
@@ -280,19 +303,7 @@
     },
 
     getSelectableCharacterModels() {
-      const selectableCategories = new Set(["avatar", "clothing_accessories", "pet_accessories", "props", "household_items"]);
-      const architecturalOrNonHandheld = /\b(?:walls?|wallpapers?|floors?|flooring|ceilings?|roofs?|doors?|doorframes?|windows?|windowshutters?|rooms?|houses?|stairs?|staircases?|terrain|buildings?|structures?|architecture|furniture|furnishings?|chairs?|desks?|tables?|sofas?|couches?|beds?|cabinets?|shelves|shelving|lockers?|vanity|brick|columns?|balconies|foundations?|beams?|atm|decals?|signposts?|acunits?|barrels?|bollards?|drains?|manholes?|manholecovers?|satellite dishes?|satellitedishes?|exterior borders?|exteriorborders?|crates?|chests?|support)\b/;
-      return this.models.filter(model => {
-        const category = String(model.category || "").replace(/^models\/?/i, "").toLowerCase();
-        if (category === "avatar") return true;
-        if (!selectableCategories.has(category)) return false;
-        const searchable = [model.name, model.file, model.path, category]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase()
-          .replace(/[_/.-]+/g, " ");
-        return !architecturalOrNonHandheld.test(searchable);
-      });
+      return this.models.filter(model => this.isSafeCharacterCatalogModel(model));
     },
 
     populateModelSelects() {
@@ -495,7 +506,13 @@
       const path = select ? select.value : state[slot].model;
       const token = ++studio.token;
       this.clearStudioModel();
-      if (!this.getSelectableCharacterModels().some(model => model.path === path)) return;
+      if (!this.loader || !this.getSelectableCharacterModels().some(model => model.path === path)) {
+        studio.model = this.createFallbackStudioAvatar(slot);
+        studio.scene.add(studio.model);
+        this.applyStudioStyle();
+        this.setStatus("Preview ready with a clean procedural character fallback.", false);
+        return;
+      }
       this.loader.load("./" + path, gltf => {
         const model = gltf.scene;
         if (token !== studio.token || !studio.scene) {
@@ -524,7 +541,11 @@
         this.applyStudioStyle();
         this.setStatus("Preview ready. Drag to rotate; scroll for a slight zoom.", false);
       }, undefined, error => {
-        if (token === studio.token) this.setStatus("Could not load preview model: " + (error && error.message ? error.message : "model load failed"), true);
+        if (token !== studio.token) return;
+        studio.model = this.createFallbackStudioAvatar(slot);
+        studio.scene.add(studio.model);
+        this.applyStudioStyle();
+        this.setStatus("That GLB is not available yet; using a clean procedural character fallback.", false);
       });
     },
 
@@ -1591,6 +1612,12 @@
       const avatar = new THREE.Group();
       const outfit = new THREE.MeshStandardMaterial({ color: slot === "p1" ? 0xf43f5e : 0x38bdf8, roughness: 0.72 });
       const skin = new THREE.MeshStandardMaterial({ color: 0xd8a27e, roughness: 0.82 });
+      outfit.userData.studioGroup = "outfit";
+      outfit.userData.studioBaseColor = outfit.color.clone();
+      outfit.userData.studioBaseMap = null;
+      skin.userData.studioGroup = "body";
+      skin.userData.studioBaseColor = skin.color.clone();
+      skin.userData.studioBaseMap = null;
       const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.92, 12), outfit);
       body.position.y = 0.75;
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), skin);
@@ -1599,6 +1626,33 @@
       const player = this.getHouseState().players[slot];
       avatar.position.set(player.x, player.y, player.z);
       avatar.name = "characterStudio-" + slot + "-fallback";
+      return avatar;
+    },
+
+    createFallbackStudioAvatar(slot) {
+      const avatar = new THREE.Group();
+      const outfit = new THREE.MeshStandardMaterial({ color: slot === "p1" ? 0xf43f5e : 0x38bdf8, roughness: 0.72 });
+      const skin = new THREE.MeshStandardMaterial({ color: 0xd8a27e, roughness: 0.82 });
+      const hair = new THREE.MeshStandardMaterial({ color: 0x6b3f2a, roughness: 0.86 });
+      outfit.userData.studioGroup = "outfit";
+      outfit.userData.studioBaseColor = outfit.color.clone();
+      outfit.userData.studioBaseMap = null;
+      skin.userData.studioGroup = "body";
+      skin.userData.studioBaseColor = skin.color.clone();
+      skin.userData.studioBaseMap = null;
+      hair.userData.studioGroup = "hair";
+      hair.userData.studioBaseColor = hair.color.clone();
+      hair.userData.studioBaseMap = null;
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.92, 12), outfit);
+      body.position.y = 0.75;
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.18, 10), skin);
+      neck.position.y = 1.25;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), skin);
+      head.position.y = 1.48;
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.245, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.48), hair);
+      hairCap.position.y = 1.56;
+      avatar.add(body, neck, head, hairCap);
+      avatar.name = "characterStudio-" + slot + "-procedural-fallback";
       return avatar;
     },
 
@@ -1656,9 +1710,19 @@
         return;
       }
       this.loadedPaths[slot] = "";
-      if (!path) return;
-
       const currentAvatar = this.avatarMeshes[slot];
+      if (currentAvatar) {
+        this.scene.remove(currentAvatar);
+        this.disposeModel(currentAvatar);
+        this.avatarMeshes[slot] = null;
+      }
+      if (!path || !this.loader) {
+        this.avatarMeshes[slot] = this.createFallbackAvatar(slot);
+        this.scene.add(this.avatarMeshes[slot]);
+        this.setStatus("Using a clean procedural character fallback.", false);
+        return;
+      }
+
       this.setStatus("Loading " + (slot === "p1" ? appData.p1Name : appData.p2Name) + "'s avatar…", false);
       this.loader.load("./" + path, gltf => {
         const model = gltf.scene;
@@ -1699,11 +1763,9 @@
         this.setStatus("Both avatars are ready in the home scene.", false);
       }, undefined, error => {
         if (token !== this.loadTokens[slot]) return;
-        if (!this.avatarMeshes[slot]) {
-          this.avatarMeshes[slot] = this.createFallbackAvatar(slot);
-          this.scene.add(this.avatarMeshes[slot]);
-        }
-        this.setStatus("Could not load " + path + ": " + (error && error.message ? error.message : "model load failed"), true);
+        this.avatarMeshes[slot] = this.createFallbackAvatar(slot);
+        this.scene.add(this.avatarMeshes[slot]);
+        this.setStatus("That GLB is not available yet; using a clean procedural character fallback.", false);
       });
     },
 

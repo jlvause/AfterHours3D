@@ -358,6 +358,323 @@
     Engine3D.carMeshes[pk] = holder;
   }
 
+  function architectureMaterial(color, roughness, metalness) {
+    return new THREE.MeshStandardMaterial({
+      color,
+      roughness: roughness === undefined ? 0.72 : roughness,
+      metalness: metalness === undefined ? 0.02 : metalness
+    });
+  }
+
+  function addArchitecturePart(parent, geometry, material, x, y, z, rotationY) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    if (rotationY) mesh.rotation.y = rotationY;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function createArchitectureFallback(style, color, label) {
+    const group = new THREE.Group();
+    const wall = architectureMaterial(style === "hotel" ? 0xf2d9c8 : 0xf5e7d4);
+    const trim = architectureMaterial(color, 0.48, 0.12);
+    const roof = architectureMaterial(style === "hotel" ? 0x43233b : 0x5d3049, 0.58);
+    const glass = architectureMaterial(0x9bd8e8, 0.24, 0.18);
+    const dark = architectureMaterial(0x321a2b, 0.68);
+    const gold = architectureMaterial(0xf6c868, 0.35, 0.42);
+    const width = style === "hotel" ? 2.75 : (style === "house" ? 2.5 : 3.1);
+    const floors = style === "hotel" ? 4 : (style === "house" ? 1 : 2);
+    const floorHeight = style === "hotel" ? 0.76 : 0.88;
+    const bodyHeight = floors * floorHeight;
+
+    addArchitecturePart(group, new THREE.BoxGeometry(width + 0.32, 0.22, 2.55), dark, 0, 0.11, 0);
+    addArchitecturePart(group, new THREE.BoxGeometry(width + 0.12, bodyHeight, 2.28), wall, 0, 0.22 + bodyHeight / 2, 0);
+    addArchitecturePart(group, new THREE.BoxGeometry(width + 0.34, 0.15, 2.48), trim, 0, 0.22 + bodyHeight, 0);
+
+    if (style === "hotel") {
+      addArchitecturePart(group, new THREE.BoxGeometry(width + 0.5, 0.22, 2.65), roof, 0, 0.33 + bodyHeight, 0);
+      addArchitecturePart(group, new THREE.BoxGeometry(1.05, 0.5, 0.18), gold, 0, 0.42 + bodyHeight, 1.34);
+    } else {
+      const roofMesh = addArchitecturePart(group, new THREE.ConeGeometry(width * 0.78, 1.18, 4), roof, 0, 0.55 + bodyHeight, 0, Math.PI / 4);
+      roofMesh.scale.z = 0.82;
+      addArchitecturePart(group, new THREE.BoxGeometry(width + 0.46, 0.12, 2.62), trim, 0, 0.27 + bodyHeight, 0);
+      if (style !== "house") {
+        addArchitecturePart(group, new THREE.BoxGeometry(0.55, 1.05, 1.1), wall, -width * 0.55, 0.72, -0.18);
+        addArchitecturePart(group, new THREE.ConeGeometry(0.52, 0.72, 4), roof, -width * 0.55, 1.58, -0.18, Math.PI / 4);
+      }
+    }
+
+    for (let floor = 0; floor < floors; floor++) {
+      const y = 0.42 + floor * floorHeight;
+      const windowCount = style === "hotel" ? 3 : 2;
+      for (let windowIndex = 0; windowIndex < windowCount; windowIndex++) {
+        const x = windowCount === 3 ? (windowIndex - 1) * 0.78 : (windowIndex === 0 ? -0.68 : 0.68);
+        addArchitecturePart(group, new THREE.BoxGeometry(0.43, 0.48, 0.08), trim, x, y, 1.18);
+        addArchitecturePart(group, new THREE.BoxGeometry(0.31, 0.36, 0.1), glass, x, y, 1.235);
+        addArchitecturePart(group, new THREE.BoxGeometry(0.35, 0.045, 0.13), gold, x, y - 0.23, 1.25);
+        addArchitecturePart(group, new THREE.BoxGeometry(0.035, 0.38, 0.04), trim, x, y, 1.29);
+      }
+    }
+
+    addArchitecturePart(group, new THREE.BoxGeometry(0.54, 1.02, 0.12), dark, 0, 0.72, 1.2);
+    addArchitecturePart(group, new THREE.BoxGeometry(0.38, 0.82, 0.08), trim, 0, 0.72, 1.28);
+    addArchitecturePart(group, new THREE.SphereGeometry(0.055, 10, 8), gold, 0.13, 0.72, 1.34);
+    if (style !== "house") {
+      [-1, 1].forEach(side => {
+        const column = addArchitecturePart(group, new THREE.CylinderGeometry(0.09, 0.12, 1.48, 10), gold, side * 0.48, 0.99, 1.42);
+        column.position.y = 0.99;
+        addArchitecturePart(group, new THREE.BoxGeometry(0.23, 0.12, 0.23), trim, side * 0.48, 1.77, 1.42);
+        addArchitecturePart(group, new THREE.BoxGeometry(0.23, 0.12, 0.23), trim, side * 0.48, 0.21, 1.42);
+      });
+    }
+    if (label) {
+      const signCanvas = document.createElement("canvas");
+      signCanvas.width = 512;
+      signCanvas.height = 128;
+      const context = signCanvas.getContext("2d");
+      context.fillStyle = "#281323";
+      context.fillRect(0, 0, signCanvas.width, signCanvas.height);
+      context.strokeStyle = "#f6c868";
+      context.lineWidth = 8;
+      context.strokeRect(5, 5, 502, 118);
+      context.fillStyle = "#fff7ed";
+      context.font = "bold 46px sans-serif";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(label.toUpperCase(), 256, 64, 470);
+      const sign = addArchitecturePart(
+        group,
+        new THREE.PlaneGeometry(1.55, 0.39),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas), side: THREE.DoubleSide }),
+        0,
+        0.22 + bodyHeight + (style === "hotel" ? 0.25 : 0.55),
+        0.08
+      );
+      sign.rotation.x = -0.12;
+    }
+    return group;
+  }
+
+  function createLandmarkFallback(kind, color, label) {
+    const group = new THREE.Group();
+    const stone = architectureMaterial(0xf0d6df, 0.58, 0.08);
+    const trim = architectureMaterial(color || 0xfb7185, 0.42, 0.18);
+    const gold = architectureMaterial(0xf6c868, 0.3, 0.48);
+    const dark = architectureMaterial(0x351b2b, 0.7);
+    const glass = architectureMaterial(0x94d8e8, 0.22, 0.24);
+
+    if (kind === "fountain") {
+      addArchitecturePart(group, new THREE.CylinderGeometry(2.15, 2.3, 0.34, 12), trim, 0, 0.17, 0);
+      addArchitecturePart(group, new THREE.CylinderGeometry(1.82, 1.98, 0.2, 12), stone, 0, 0.42, 0);
+      addArchitecturePart(group, new THREE.CylinderGeometry(0.28, 0.46, 1.85, 10), gold, 0, 1.37, 0);
+      addArchitecturePart(group, new THREE.CylinderGeometry(1.05, 0.7, 0.18, 12), trim, 0, 2.3, 0);
+      addArchitecturePart(group, new THREE.SphereGeometry(0.62, 16, 12), glass, 0, 2.78, 0);
+      for (let i = 0; i < 6; i++) {
+        const angle = i * Math.PI / 3;
+        addArchitecturePart(group, new THREE.SphereGeometry(0.16, 12, 10), gold, Math.cos(angle) * 1.55, 0.58, Math.sin(angle) * 1.55);
+      }
+    } else if (kind === "heart") {
+      addArchitecturePart(group, new THREE.CylinderGeometry(2.05, 2.3, 0.38, 8), dark, 0, 0.19, 0);
+      addArchitecturePart(group, new THREE.CylinderGeometry(1.72, 1.92, 0.28, 8), gold, 0, 0.52, 0);
+      addArchitecturePart(group, new THREE.BoxGeometry(0.72, 2.6, 0.72), stone, 0, 1.95, 0);
+      addArchitecturePart(group, new THREE.BoxGeometry(1.55, 0.24, 1.55), trim, 0, 3.28, 0);
+      const heart = addArchitecturePart(group, new THREE.OctahedronGeometry(1.08, 2), trim, 0, 4.45, 0);
+      heart.scale.set(1, 0.9, 0.58);
+      heart.rotation.z = Math.PI;
+      addArchitecturePart(group, new THREE.TorusGeometry(1.48, 0.075, 10, 36), gold, 0, 4.4, 0).rotation.x = Math.PI / 2;
+    } else if (kind === "go") {
+      addArchitecturePart(group, new THREE.BoxGeometry(3.8, 0.28, 0.7), dark, 0, 0.14, 0);
+      [-1.35, 1.35].forEach(x => {
+        addArchitecturePart(group, new THREE.BoxGeometry(0.32, 2.5, 0.38), stone, x, 1.4, 0);
+        addArchitecturePart(group, new THREE.BoxGeometry(0.58, 0.22, 0.58), gold, x, 2.72, 0);
+      });
+      addArchitecturePart(group, new THREE.BoxGeometry(3.25, 0.38, 0.48), trim, 0, 2.85, 0);
+      addArchitecturePart(group, new THREE.TorusGeometry(0.62, 0.1, 10, 28), gold, 0, 3.48, 0).rotation.x = Math.PI / 2;
+    } else if (kind === "jail") {
+      addArchitecturePart(group, new THREE.BoxGeometry(3.45, 2.65, 2.55), stone, 0, 1.34, 0);
+      addArchitecturePart(group, new THREE.ConeGeometry(2.15, 1.3, 4), trim, 0, 3.25, 0, Math.PI / 4);
+      addArchitecturePart(group, new THREE.BoxGeometry(1.05, 1.45, 0.16), dark, 0, 0.92, 1.34);
+      [-0.28, 0, 0.28].forEach(x => addArchitecturePart(group, new THREE.CylinderGeometry(0.035, 0.035, 1.35, 8), gold, x, 0.92, 1.45));
+      [-1, 1].forEach(x => addArchitecturePart(group, new THREE.BoxGeometry(0.5, 0.65, 0.08), glass, x, 1.85, 1.32));
+    } else if (kind === "vacation") {
+      addArchitecturePart(group, new THREE.CylinderGeometry(2.1, 2.25, 0.32, 10), stone, 0, 0.16, 0);
+      addArchitecturePart(group, new THREE.CylinderGeometry(1.55, 1.7, 0.3, 10), trim, 0, 0.44, 0);
+      for (let i = 0; i < 6; i++) {
+        const angle = i * Math.PI / 3;
+        const x = Math.cos(angle) * 1.25;
+        const z = Math.sin(angle) * 1.25;
+        addArchitecturePart(group, new THREE.CylinderGeometry(0.08, 0.12, 2.65, 10), gold, x, 1.75, z);
+      }
+      addArchitecturePart(group, new THREE.CylinderGeometry(1.85, 1.9, 0.24, 10), trim, 0, 3.13, 0);
+      addArchitecturePart(group, new THREE.ConeGeometry(2.1, 1.25, 8), gold, 0, 3.82, 0);
+    } else {
+      addArchitecturePart(group, new THREE.CylinderGeometry(1.9, 2.1, 0.3, 12), stone, 0, 0.15, 0);
+      addArchitecturePart(group, new THREE.ConeGeometry(1.75, 2.2, 8), trim, 0, 1.35, 0);
+      addArchitecturePart(group, new THREE.SphereGeometry(0.5, 14, 12), gold, 0, 2.7, 0);
+    }
+
+    if (label) {
+      const signCanvas = document.createElement("canvas");
+      signCanvas.width = 512;
+      signCanvas.height = 128;
+      const context = signCanvas.getContext("2d");
+      context.fillStyle = "#281323";
+      context.fillRect(0, 0, 512, 128);
+      context.strokeStyle = "#f6c868";
+      context.lineWidth = 8;
+      context.strokeRect(5, 5, 502, 118);
+      context.fillStyle = "#fff7ed";
+      context.font = "bold 46px sans-serif";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(label.toUpperCase(), 256, 64, 470);
+      const sign = addArchitecturePart(
+        group,
+        new THREE.PlaneGeometry(2.25, 0.56),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas), side: THREE.DoubleSide }),
+        0,
+        kind === "go" ? 2.85 : 2.05,
+        1.56
+      );
+      sign.rotation.x = -0.12;
+    }
+    return group;
+  }
+
+  function addBoardArchitecture(parent, scene, path, position, yaw, targetSize, fallback) {
+    const anchor = new THREE.Group();
+    anchor.position.set(position.x, position.y || 0.25, position.z);
+    anchor.rotation.y = yaw || 0;
+    parent.add(anchor);
+    anchor.add(fallback);
+
+    const loader = typeof getGLTFLoader === "function" ? getGLTFLoader() : null;
+    if (!loader) return;
+    try {
+      loader.load(path, gltf => {
+        if (Engine3D.scene !== scene || !anchor.parent || !gltf || !gltf.scene) return;
+        const model = gltf.scene;
+        const bounds = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        bounds.getSize(size);
+        const maxDimension = Math.max(size.x, size.y, size.z) || 1;
+        model.scale.setScalar(targetSize / maxDimension);
+        const scaledBounds = new THREE.Box3().setFromObject(model);
+        const center = new THREE.Vector3();
+        scaledBounds.getCenter(center);
+        model.position.set(-center.x, -scaledBounds.min.y, -center.z);
+        model.traverse(child => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+        anchor.remove(fallback);
+        anchor.add(model);
+      }, undefined, () => {
+        if (Engine3D.scene !== scene) return;
+      });
+    } catch (error) {
+      if (Engine3D.scene !== scene) return;
+      console.warn("Romantic Monopoly model could not be loaded:", path, error);
+    }
+  }
+
+  function addRomanticMonopolyArchitecture(scene) {
+    const board = Engine3D.boardGroup;
+    const propertyModels = [
+      "./models/buildings/building_small_1.glb",
+      "./models/buildings/building_medium_2_001.glb",
+      "./models/buildings/building_large_2.glb",
+      "./models/buildings/pixellabs_abandoned_house_3642.glb",
+      "./models/buildings/pixellabs_fantasy_house_3d_2879.glb",
+      "./models/buildings/pixellabs_fantasy_tower_3d_model_2690.glb",
+      "./models/buildings/pixellabs_floating_house_3416.glb",
+      "./models/buildings/pixellabs_shrine_3763.glb"
+    ];
+    const cornerModels = {
+      0: { path: "./models/romantic_monopoly/corners/go.glb", style: "go", label: "GO" },
+      10: { path: "./models/romantic_monopoly/corners/dog_house.glb", style: "jail", label: "Dog House" },
+      20: { path: "./models/romantic_monopoly/corners/vacation.glb", style: "vacation", label: "Vacation" },
+      30: { path: "./models/romantic_monopoly/corners/go_to_jail.glb", style: "jail", label: "Go to Jail" }
+    };
+
+    spaces.forEach((space, index) => {
+      if (space.kind !== "property") return;
+      const point = tilePosition(index);
+      const offset = tileSideOffset(index, 1.32);
+      const outwardX = -offset.x;
+      const outwardZ = -offset.z;
+      const yaw = Math.atan2(outwardX, outwardZ);
+      addBoardArchitecture(
+        board,
+        scene,
+        propertyModels[space.suite],
+        { x: point.x + offset.x, y: 0.24, z: point.z + offset.z },
+        yaw,
+        3.05,
+        createArchitectureFallback("estate", Number(space.color.replace("#", "0x")), space.name)
+      );
+    });
+
+    Object.keys(cornerModels).forEach(key => {
+      const index = Number(key);
+      const landmark = cornerModels[index];
+      const point = tilePosition(index);
+      const inward = tileSideOffset(index, 1.05);
+      addBoardArchitecture(
+        board,
+        scene,
+        landmark.path,
+        { x: point.x + inward.x, y: 0.24, z: point.z + inward.z },
+        Math.atan2(-point.x, -point.z),
+        4.25,
+        createLandmarkFallback(landmark.style, 0xfb7185, landmark.label)
+      );
+    });
+
+    addArchitecturePart(board, new THREE.CylinderGeometry(10.2, 10.8, 0.32, 32), architectureMaterial(0x2a1726), 0, 0.18, 0);
+    addArchitecturePart(board, new THREE.CylinderGeometry(9.7, 10, 0.12, 32), architectureMaterial(0x573047, 0.52), 0, 0.4, 0);
+    addBoardArchitecture(
+      board,
+      scene,
+      "./models/romantic_monopoly/landmarks/heart_monument.glb",
+      { x: 0, y: 0.48, z: 0 },
+      0,
+      6.2,
+      createLandmarkFallback("heart", 0xfb7185, "Love")
+    );
+    addBoardArchitecture(
+      board,
+      scene,
+      "./models/romantic_monopoly/landmarks/rose_fountain.glb",
+      { x: 0, y: 0.45, z: -6.9 },
+      0,
+      4.1,
+      createLandmarkFallback("fountain", 0xc084fc, "Rose Fountain")
+    );
+    addBoardArchitecture(
+      board,
+      scene,
+      "./models/house/mansion.glb",
+      { x: -6.8, y: 0.43, z: 2.1 },
+      Math.PI / 5,
+      4.35,
+      createArchitectureFallback("house", 0xfda4af, "Love House")
+    );
+    addBoardArchitecture(
+      board,
+      scene,
+      "./models/buildings/building_large_2.glb",
+      { x: 6.7, y: 0.43, z: 2.1 },
+      -Math.PI / 5,
+      5.35,
+      createArchitectureFallback("hotel", 0xfbbf24, "Rose Hotel")
+    );
+  }
+
   function renderMonopoly3D() {
     let canvas = document.getElementById("realistic3dCanvas");
     if (!canvas || !window.THREE_READY) return;
@@ -411,6 +728,7 @@
       Engine3D.boardGroup.add(label);
     });
 
+    addRomanticMonopolyArchitecture(scene);
     addPlayerToken("p1", 0xfb7185);
     addPlayerToken("p2", 0xfbbf24);
     const aspect = (canvas.clientWidth || 600) / (canvas.clientHeight || 420);
