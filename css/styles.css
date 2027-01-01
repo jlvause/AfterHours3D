@@ -7,7 +7,8 @@
   body.theme-emerald  { --bg: #05140e; --card-bg: #0b241a; --panel: #133829; --border: #1e523d; --accent: #34d399; }
 
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; background: radial-gradient(circle at top, #2d1124 0%, var(--bg) 78%); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+  html, body { margin: 0; }
+  body { background: radial-gradient(circle at top, #2d1124 0%, var(--bg) 78%); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
   header { padding: 10px 14px; background: rgba(20,10,18,0.96); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; z-index: 25; }
   header h1 { margin: 0; font-size: 1rem; color: #fda4af; }
   .pill { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: #160a13; border: 1px solid var(--gold); color: var(--gold); font-weight: 800; }
@@ -61,10 +62,13 @@
   .player-card.active-p2 { border-color: #fbbf24; }
   .spin-area { text-align: center; min-width: 210px; }
   .spinner-val { font-size: 1.1rem; font-weight: 900; color: var(--gold); min-height: 26px; }
-  .viewport-3d-shell { position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 2px solid var(--border); background: #0c060a; margin-bottom: 12px; }
-  #realistic3dCanvas { display: block; width: 100%; height: 420px; touch-action: none; cursor: grab; }
+  .viewport-3d-shell { position: relative; width: 100%; height: 420px; border-radius: 16px; overflow: hidden; border: 2px solid var(--border); background: #0c060a; margin-bottom: 12px; }
+  #realistic3dCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   .cam-bar { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; z-index: 8; }
   .cam-btn { background: rgba(18,8,15,0.86); color: #fdf2f8; border: 1px solid var(--gold); padding: 5px 9px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+  .driver-controls { position: absolute; z-index: 20; right: 12px; bottom: 42px; display: none; gap: 10px; pointer-events: auto; }
+  .driver-controls.active { display: flex; }
+  .driver-steer-btn { width: 58px; height: 52px; border: 1px solid var(--gold); border-radius: 12px; background: rgba(18,8,15,0.82); color: #fff; font-size: 1.4rem; font-weight: 900; touch-action: none; }
   .board-banner-overlay { position: absolute; bottom: 10px; left: 10px; right: 10px; background: rgba(18,8,15,0.72); border: 1px solid rgba(251,191,36,0.38); border-radius: 10px; padding: 7px 12px; font-size: 0.78rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; z-index: 8; backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
 
   .memory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
@@ -196,10 +200,10 @@
   }
 
   /* Floating Quick Chat Dock */
-  .qchat-dock { position: fixed; right: 12px; bottom: 12px; z-index: 58; width: min(320px, calc(100vw - 24px)); background: rgba(24,11,20,0.97); border: 2px solid #fb7185; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.6); }
+  .qchat-dock { position: fixed; right: 12px; bottom: 12px; z-index: 150; width: min(320px, calc(100vw - 24px)); background: rgba(24,11,20,0.97); border: 2px solid #fb7185; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.6); pointer-events: auto; }
   .qchat-dock.minimized { width: auto; border-radius: 999px; }
   .qchat-dock.minimized .qchat-body { display: none; }
-  .qchat-head { padding: 7px 12px; background: #140811; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 800; color: #fda4af; }
+  .qchat-head { padding: 7px 12px; background: #140811; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: grab; touch-action: none; user-select: none; font-size: 0.78rem; font-weight: 800; color: #fda4af; pointer-events: auto; }
   .qchat-body { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
   .qchat-log { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-size: 0.76rem; }
   .qchat-msg { padding: 5px 8px; border-radius: 9px; background: #2b1525; }
@@ -207,8 +211,10 @@
   .qchat-badge { background: #ef4444; color: #fff; font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; display: none; }
 
   /* Fullscreen viewport fallback for mobile */
-  .viewport-3d-shell.viewport-fullscreen { position: fixed !important; inset: 0 !important; z-index: 95 !important; border-radius: 0 !important; margin: 0 !important; border: none !important; height: 100vh !important; }
-  .viewport-3d-shell.viewport-fullscreen #realistic3dCanvas { height: 100vh !important; width: 100vw !important; }
+  html.board-fullscreen, html.board-fullscreen body { position: fixed; inset: 0; width: 100dvw; height: 100dvh; margin: 0; padding: 0; overflow: hidden; }
+  .viewport-3d-shell.viewport-fullscreen, html.board-fullscreen .viewport-3d-shell { position: fixed !important; inset: 0 !important; z-index: 95 !important; width: 100dvw !important; height: 100dvh !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important; border: none !important; overflow: hidden; }
+  .viewport-3d-shell.viewport-fullscreen #realistic3dCanvas, html.board-fullscreen #realistic3dCanvas { width: 100dvw !important; height: 100dvh !important; aspect-ratio: auto !important; }
+  @media (max-width: 520px) { .viewport-3d-shell { height: min(62dvh, 420px); } }
 
   /* API Key active badge */
   .api-active-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(134,239,172,0.14); border: 1px solid #86efac; color: #86efac; border-radius: 999px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }

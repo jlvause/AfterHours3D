@@ -132,7 +132,7 @@ function playV8EngineRev() { if (!soundOn) return; try { if (!audioCtx) audioCtx
 function startTimer(sec) { stopTimer(); let r = sec; const tick = () => { document.getElementById("timerDisplay").textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0"); if (r-- <= 0) { stopTimer(); playTone(880, 0.3); } }; tick(); timerInt = setInterval(tick, 1000); }
 function stopTimer() { if (timerInt) clearInterval(timerInt); }
 
-let game = { mode: null, turn: "p1", p1: { name: "Partner 1", pos: 0, sparks: 30 }, p2: { name: "Partner 2", pos: 0, sparks: 30 }, wheelAngle: 0 };
+let game = { mode: null, turn: "p1", p1: { name: "Partner 1", pos: 0, sparks: 30 }, p2: { name: "Partner 2", pos: 0, sparks: 30 }, wheelAngle: 0, routeChoices: { p1: {}, p2: {} } };
 let frozenTurns = { p1: 0, p2: 0 }, activeOverdrive = { p1: false, p2: false }, activeGhostTurns = { p1: 0, p2: 0 }, fleetSmokeActive = { p1: false, p2: false };
 let activeWager = { type: "none", label: "Just for Fun (No Stakes)" };
 
@@ -193,6 +193,7 @@ function restartActiveBoard(syncPeer = true) {
   activeOverdrive = { p1: false, p2: false };
   activeGhostTurns = { p1: 0, p2: 0 };
   fleetSmokeActive = { p1: false, p2: false };
+  game.routeChoices = { p1: {}, p2: {} };
   const sr = document.getElementById("spinResult"); if (sr) sr.textContent = "Ready (Reset!)";
   const ti = document.getElementById("turnIndicator"); if (ti) ti.textContent = "Turn: " + (appData.p1Name || "Partner 1");
   if (syncPeer) sendNetPacket({ type: "GAME_RESTART" });
@@ -205,23 +206,74 @@ function toggleBoardFullscreen() {
   const shell = document.getElementById("viewport3DShell");
   if (!shell) return;
   const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-  if (fsEl || shell.classList.contains("viewport-fullscreen")) {
+  const root = document.documentElement;
+  if (fsEl || shell.classList.contains("viewport-fullscreen") || root.classList.contains("board-fullscreen")) {
+    root.classList.remove("board-fullscreen");
     shell.classList.remove("viewport-fullscreen");
     if (fsEl && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     else if (fsEl && document.webkitExitFullscreen) try { document.webkitExitFullscreen(); } catch (e) {}
     const btn = document.getElementById("boardFullscreenBtn"); if (btn) btn.textContent = "⛶ Fullscreen";
   } else {
-    if (shell.requestFullscreen) {
-      shell.requestFullscreen().catch(() => { shell.classList.add("viewport-fullscreen"); });
-    } else if (shell.webkitRequestFullscreen) {
-      try { shell.webkitRequestFullscreen(); } catch (e) { shell.classList.add("viewport-fullscreen"); }
-    } else {
+    root.classList.add("board-fullscreen");
+    const useCssFallback = () => {
       shell.classList.add("viewport-fullscreen");
+      resizeThreeBoard();
+    };
+    if (root.requestFullscreen) {
+      try {
+        const request = root.requestFullscreen();
+        if (request && typeof request.catch === "function") request.catch(useCssFallback);
+      } catch (error) {
+        useCssFallback();
+      }
+    } else if (root.webkitRequestFullscreen) {
+      try { root.webkitRequestFullscreen(); } catch (e) { useCssFallback(); }
+    } else {
+      useCssFallback();
     }
     const btn = document.getElementById("boardFullscreenBtn"); if (btn) btn.textContent = "✕ Exit Full";
   }
-  setTimeout(() => { if (Engine3D.renderer && Engine3D.camera) { const c = document.getElementById("realistic3dCanvas"); const w = c.clientWidth || window.innerWidth, h = c.clientHeight || window.innerHeight; Engine3D.renderer.setSize(w, h, false); Engine3D.camera.aspect = w / h; Engine3D.camera.updateProjectionMatrix(); } }, 180);
+  setTimeout(resizeThreeBoard, 180);
 }
+
+let boardResizeObserver = null;
+function resizeThreeBoard() {
+  const canvas = document.getElementById("realistic3dCanvas");
+  if (!canvas) return;
+  const width = Math.max(1, canvas.clientWidth || window.innerWidth);
+  const height = Math.max(1, canvas.clientHeight || window.innerHeight);
+  if (canvas.dataset.fallback2d === "true" && (canvas.width !== width || canvas.height !== height)) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  if (!Engine3D.renderer || !Engine3D.camera) return;
+  Engine3D.renderer.setSize(width, height, false);
+  Engine3D.camera.aspect = width / height;
+  Engine3D.camera.updateProjectionMatrix();
+}
+function observeBoardCanvasSize(canvas) {
+  const shell = document.getElementById("viewport3DShell");
+  if (!canvas || !shell || typeof ResizeObserver === "undefined") return;
+  if (boardResizeObserver) boardResizeObserver.disconnect();
+  boardResizeObserver = new ResizeObserver(resizeThreeBoard);
+  boardResizeObserver.observe(shell);
+  boardResizeObserver.observe(canvas);
+}
+window.addEventListener("resize", resizeThreeBoard);
+window.addEventListener("orientationchange", resizeThreeBoard);
+function handleBoardFullscreenChange() {
+  const shell = document.getElementById("viewport3DShell");
+  const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  if (!isFull && shell) {
+    document.documentElement.classList.remove("board-fullscreen");
+    shell.classList.remove("viewport-fullscreen");
+  }
+  const button = document.getElementById("boardFullscreenBtn");
+  if (button) button.textContent = isFull ? "✕ Exit Full" : "⛶ Fullscreen";
+  resizeThreeBoard();
+}
+document.addEventListener("fullscreenchange", handleBoardFullscreenChange);
+document.addEventListener("webkitfullscreenchange", handleBoardFullscreenChange);
 
 function setBoardWeatherTheme() {
   const wSel = document.getElementById("boardWeatherSelect"), tSel = document.getElementById("boardThemeSelect");
@@ -273,6 +325,13 @@ function launchBoard(mode) {
 function returnToHub() { game.mode = null; document.getElementById("gameScreen").style.display = "none"; document.getElementById("hubScreen").style.display = "block"; }
 function setCameraPreset(p) {
   Engine3D.driverCam = (p === "driver");
+  Engine3D.driverSteer = 0;
+  Engine3D.driverLane = 0;
+  const driverControls = document.getElementById("driverControls");
+  if (driverControls) {
+    driverControls.classList.toggle("active", Engine3D.driverCam);
+    driverControls.setAttribute("aria-hidden", String(!Engine3D.driverCam));
+  }
   if (p === "top") { Engine3D.cam.pitch = 1.48; Engine3D.cam.zoom = 1.05; }
   else if (p === "close") { Engine3D.cam.pitch = 0.42; Engine3D.cam.zoom = 1.65; }
   else if (p === "angle") { Engine3D.cam.pitch = 0.68; Engine3D.cam.zoom = 1.0; }
@@ -287,6 +346,11 @@ function setCameraPreset(p) {
     });
   });
 }
+function setDriverSteering(direction) {
+  if (!Engine3D.driverCam) return;
+  Engine3D.driverSteer = Math.max(-1, Math.min(1, Number(direction) || 0));
+}
+window.setDriverSteering = setDriverSteering;
 
 function handlePrimaryAction() {
   const pk = game.turn || "p1", other = pk === "p1" ? "p2" : "p1";
@@ -306,6 +370,7 @@ function handlePrimaryAction() {
   if (sys.engine === "eng_hemi_v8") roll += 1;
 
   game[pk].pos += roll;
+  chooseLifeRoutes(pk, prevPos, game[pk].pos);
   appData.stats.rolls = (appData.stats.rolls || 0) + 1;
 
   const gap = game[other].pos - game[pk].pos;
@@ -333,6 +398,23 @@ function handlePrimaryAction() {
 
 function triggerCard(zone) { const c = drawFilteredCard(zone); if (c) openCardPresentationModal(c, false); }
 
+function chooseLifeRoutes(pk, fromPosition, toPosition) {
+  if (game.mode !== "life") return;
+  [5, 12].forEach(tile => {
+    for (let crossed = fromPosition + 1; crossed <= toPosition; crossed++) {
+      if (crossed % 16 !== tile) continue;
+      const lap = Math.floor(crossed / 16);
+      const key = lap + ":" + tile;
+      if (game.routeChoices[pk][key]) continue;
+      const firstOption = tile === 5 ? "College" : "Risky";
+      const secondOption = tile === 5 ? "Career" : "Safe";
+      const choice = confirm("Choose your road: OK for " + firstOption + ", Cancel for " + secondOption + ".");
+      game.routeChoices[pk][key] = choice ? "left" : "right";
+      sendNetPacket({ type: "LIFE_ROUTE_CHOICE", slot: pk, lap, tile, choice: game.routeChoices[pk][key] });
+    }
+  });
+}
+
 function replaceFallbackBoardCanvas(canvas) {
   if (!canvas || canvas.dataset.fallback2d !== "true") return canvas;
   const replacement = canvas.cloneNode(false);
@@ -343,8 +425,8 @@ function replaceFallbackBoardCanvas(canvas) {
   return replacement;
 }
 
-const Engine3D = {
-  cam: { yaw: 0, pitch: 0.68, zoom: 1.0 }, driverCam: false, petMesh: null,
+var Engine3D = window.Engine3D = {
+  cam: { yaw: 0, pitch: 0.68, zoom: 1.0 }, driverCam: false, driverSteer: 0, driverLane: 0, driverControlsBound: false, petMesh: null,
   scene: null, camera: null, renderer: null, boardGroup: null,
   carMeshes: { p1: null, p2: null }, tileMarkers: [], wheelieTimer: { p1: 0, p2: 0 }, orbitBound: false,
 
@@ -352,15 +434,15 @@ const Engine3D = {
     if (this.orbitBound) return;
     this.orbitBound = true;
     let dragging = false, px = 0, py = 0, pinchDist = 0;
-    c.addEventListener("pointerdown", e => { dragging = true; px = e.clientX; py = e.clientY; c.style.cursor = "grabbing"; });
+    c.addEventListener("pointerdown", e => { if (this.driverCam) return; dragging = true; px = e.clientX; py = e.clientY; c.style.cursor = "grabbing"; });
     window.addEventListener("pointerup", () => { dragging = false; c.style.cursor = "grab"; });
     c.addEventListener("pointermove", e => {
-      if (!dragging) return;
+      if (!dragging || this.driverCam) return;
       this.cam.yaw -= (e.clientX - px) * 0.01;
       this.cam.pitch = Math.max(0.22, Math.min(1.48, this.cam.pitch + (e.clientY - py) * 0.008));
       px = e.clientX; py = e.clientY;
     });
-    c.addEventListener("wheel", e => { e.preventDefault(); this.cam.zoom = Math.max(0.55, Math.min(2.2, this.cam.zoom - e.deltaY * 0.001)); }, { passive: false });
+    c.addEventListener("wheel", e => { e.preventDefault(); if (!this.driverCam) this.cam.zoom = Math.max(0.55, Math.min(2.2, this.cam.zoom - e.deltaY * 0.001)); }, { passive: false });
     c.addEventListener("touchstart", e => { if (e.touches.length === 2) pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }, { passive: true });
     c.addEventListener("touchmove", e => {
       if (e.touches.length === 2 && pinchDist > 0) {
@@ -369,6 +451,28 @@ const Engine3D = {
         pinchDist = nd;
       }
     }, { passive: true });
+  },
+
+  bindDriverControls() {
+    if (this.driverControlsBound) return;
+    this.driverControlsBound = true;
+    const pressed = new Set();
+    const isEditable = target => target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName));
+    window.addEventListener("keydown", event => {
+      if (!this.driverCam || !game.mode || isEditable(event.target)) return;
+      const key = event.key.toLowerCase();
+      if (!["arrowleft", "arrowright", "a", "d"].includes(key)) return;
+      event.preventDefault();
+      pressed.add(key);
+      this.driverSteer = pressed.has("arrowleft") || pressed.has("a") ? -1 : (pressed.has("arrowright") || pressed.has("d") ? 1 : 0);
+    });
+    window.addEventListener("keyup", event => {
+      const key = event.key.toLowerCase();
+      if (!["arrowleft", "arrowright", "a", "d"].includes(key)) return;
+      pressed.delete(key);
+      this.driverSteer = pressed.has("arrowleft") || pressed.has("a") ? -1 : (pressed.has("arrowright") || pressed.has("d") ? 1 : 0);
+    });
+    window.addEventListener("blur", () => { pressed.clear(); this.driverSteer = 0; });
   },
 
   loadTintedGLB(assetKey, tintHex, targetSize, onLoaded, customGlbPath = null) {
@@ -437,7 +541,8 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     c = replaceFallbackBoardCanvas(c);
     this.bindBoardOrbitControls(c);
     if (!this.renderer) this.renderer = new THREE.WebGLRenderer({ canvas: c, antialias: true });
-    this.renderer.setSize(c.clientWidth || 600, 420, false);
+    this.renderer.setSize(c.clientWidth || 600, c.clientHeight || 420, false);
+    this.bindDriverControls();
     this.scene = new THREE.Scene();
 
     const wId = appData.weatherState?.active || "clear";
@@ -469,7 +574,8 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
       this.boardGroup.add(dome);
     }
 
-    this.camera = new THREE.PerspectiveCamera(42, (c.clientWidth || 600) / 420, 0.1, 200);
+    this.camera = new THREE.PerspectiveCamera(42, (c.clientWidth || 600) / (c.clientHeight || 420), 0.1, 200);
+    observeBoardCanvasSize(c);
     const sun = new THREE.DirectionalLight(wId === "night" ? 0xc7d2fe : 0xfffbeb, wId === "night" ? 0.75 : 1.35); sun.position.set(14, 24, 16);
     this.scene.add(new THREE.AmbientLight(wId === "blossom" ? 0xfce7f3 : 0xffe4e6, 0.72), sun);
 
@@ -489,19 +595,102 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     }
     this.boardGroup.add(new THREE.Mesh(terrainGeo, terrainMat));
 
-    const roadPoints = [];
-    for (let i = 0; i <= 120; i++) {
-      const ang = (i / 120) * Math.PI * 2, rx = Math.cos(ang) * 6.8, rz = Math.sin(ang) * 6.8;
-      roadPoints.push(new THREE.Vector3(rx, getHillHeight(rx, rz) + 0.06, rz));
-    }
-    const roadCurve = new THREE.CatmullRomCurve3(roadPoints, true);
-    const roadGeo = new THREE.TubeGeometry(roadCurve, 140, 0.72, 8, true); roadGeo.scale(1, 0.12, 1);
+    const mainTrackPoints = Array.from({ length: 16 }, (_, index) => {
+      const angle = (index / 16) * Math.PI * 2;
+      const x = Math.cos(angle) * 6.8 + Math.sin(angle * 3) * 0.72;
+      const z = Math.sin(angle) * 6.8 + Math.cos(angle * 2) * 0.48;
+      return new THREE.Vector3(x, getHillHeight(x, z) + 0.06, z);
+    });
+    const lifeForkTiles = [5, 12];
+    const getForkPoint = (tile, side) => {
+      const before = mainTrackPoints[(tile + 15) % 16];
+      const after = mainTrackPoints[(tile + 1) % 16];
+      const tangentX = after.x - before.x, tangentZ = after.z - before.z;
+      const length = Math.hypot(tangentX, tangentZ) || 1;
+      const normalX = -tangentZ / length, normalZ = tangentX / length;
+      const base = mainTrackPoints[tile];
+      const x = base.x + normalX * side * 1.65;
+      const z = base.z + normalZ * side * 1.65;
+      return new THREE.Vector3(x, getHillHeight(x, z) + 0.13, z);
+    };
+    const getTileTrackPoint = (tile, slot, absolutePosition) => {
+      const index = ((tile % 16) + 16) % 16;
+      const point = mainTrackPoints[index].clone();
+      if (game.mode !== "life" || !lifeForkTiles.includes(index)) return point;
+      const lap = Math.floor(absolutePosition / 16);
+      const choice = game.routeChoices?.[slot]?.[lap + ":" + index] || "left";
+      const branch = getForkPoint(index, choice === "left" ? -1 : 1);
+      branch.y = getHillHeight(branch.x, branch.z) + 0.13;
+      return branch;
+    };
+    const roadCurves = game.mode === "life"
+      ? [
+          new THREE.CatmullRomCurve3(mainTrackPoints.slice(0, 5), false, "catmullrom", 0.5),
+          new THREE.CatmullRomCurve3(mainTrackPoints.slice(6, 12), false, "catmullrom", 0.5),
+          new THREE.CatmullRomCurve3([mainTrackPoints[13], mainTrackPoints[14], mainTrackPoints[15], mainTrackPoints[0]], false, "catmullrom", 0.5)
+        ]
+      : [new THREE.CatmullRomCurve3(mainTrackPoints, true, "catmullrom", 0.5)];
     const roadMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe185d, emissiveIntensity: 0.35, roughness: 0.42 });
     const rList = (window.ASSET_MAP?.textures || []).filter(t => t.category.indexOf("textures/roads/") === 0 && /diff|color|road/i.test(t.path));
     if (rList.length) {
       texLoader.load("./" + rList[0].path, tex => { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(8, 1); roadMat.map = tex; roadMat.emissiveIntensity = 0.12; roadMat.needsUpdate = true; });
     }
-    this.boardGroup.add(new THREE.Mesh(roadGeo, roadMat));
+    roadCurves.forEach(roadCurve => {
+      const roadGeo = new THREE.TubeGeometry(roadCurve, 120, 0.72, 8, game.mode !== "life");
+      roadGeo.scale(1, 0.12, 1);
+      this.boardGroup.add(new THREE.Mesh(roadGeo, roadMat));
+    });
+    if (game.mode === "life") {
+      const forkLabels = [
+        { tile: 5, labels: ["COLLEGE", "CAREER"], colors: [0x38bdf8, 0xfbbf24] },
+        { tile: 12, labels: ["RISKY", "SAFE"], colors: [0xf43f5e, 0x34d399] }
+      ];
+      forkLabels.forEach(fork => {
+        [-1, 1].forEach(side => {
+          const routePoint = getForkPoint(fork.tile, side);
+          routePoint.y = getHillHeight(routePoint.x, routePoint.z) + 0.13;
+          const start = mainTrackPoints[(fork.tile + 15) % 16].clone();
+          const end = mainTrackPoints[(fork.tile + 1) % 16].clone();
+          const routeCurve = new THREE.CatmullRomCurve3([start, routePoint, end], false, "catmullrom", 0.35);
+          const color = fork.colors[side < 0 ? 0 : 1];
+          const pathMat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.3, roughness: 0.5 });
+          const branchRoad = new THREE.TubeGeometry(routeCurve, 48, 0.48, 8, false);
+          branchRoad.scale(1, 0.12, 1);
+          this.boardGroup.add(new THREE.Mesh(branchRoad, pathMat));
+
+          const choicePad = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.55, 0.62, 0.16, 20),
+            new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.75 })
+          );
+          choicePad.position.set(routePoint.x, routePoint.y + 0.12, routePoint.z);
+          this.boardGroup.add(choicePad);
+
+          const post = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.055, 0.075, 1.15, 8),
+            new THREE.MeshStandardMaterial({ color: 0x8b5e3c, roughness: 0.8 })
+          );
+          post.position.set(routePoint.x, routePoint.y + 0.8, routePoint.z);
+          this.boardGroup.add(post);
+          const signCanvas = document.createElement("canvas");
+          signCanvas.width = 512; signCanvas.height = 192;
+          const signContext = signCanvas.getContext("2d");
+          signContext.fillStyle = "#160b17";
+          signContext.fillRect(0, 0, signCanvas.width, signCanvas.height);
+          signContext.strokeStyle = "#" + color.toString(16).padStart(6, "0");
+          signContext.lineWidth = 12;
+          signContext.strokeRect(6, 6, 500, 180);
+          signContext.fillStyle = "#fff";
+          signContext.font = "bold 58px sans-serif";
+          signContext.textAlign = "center";
+          signContext.textBaseline = "middle";
+          signContext.fillText(fork.labels[side < 0 ? 0 : 1], 256, 96);
+          const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(signCanvas), depthTest: false }));
+          sign.scale.set(2.55, 0.95, 1);
+          sign.position.set(routePoint.x, routePoint.y + 1.75, routePoint.z);
+          this.boardGroup.add(sign);
+        });
+      });
+    }
 
     // Scatter 3D trees, buildings, props & 2D transparent decals from asset_map.json
     const treeModels = (window.ASSET_MAP?.models || []).filter(m => m.category === "models/trees");
@@ -547,13 +736,16 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
       });
     }
 
-    const stripeGeo = new THREE.TubeGeometry(roadCurve, 140, 0.08, 6, true); stripeGeo.scale(1, 0.18, 1);
-    const stripeMesh = new THREE.Mesh(stripeGeo, new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.85 }));
-    stripeMesh.position.y = 0.03; this.boardGroup.add(stripeMesh);
+    roadCurves.forEach(roadCurve => {
+      const stripeGeo = new THREE.TubeGeometry(roadCurve, 120, 0.08, 6, game.mode !== "life");
+      stripeGeo.scale(1, 0.18, 1);
+      const stripeMesh = new THREE.Mesh(stripeGeo, new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.85 }));
+      stripeMesh.position.y = 0.03; this.boardGroup.add(stripeMesh);
+    });
 
     this.tileMarkers = [];
     for (let t = 0; t < 16; t++) {
-      const ang = (t / 16) * Math.PI * 2, tx = Math.cos(ang) * 6.8, tz = Math.sin(ang) * 6.8, ty = getHillHeight(tx, tz) + 0.14;
+      const markerPoint = mainTrackPoints[t], tx = markerPoint.x, tz = markerPoint.z, ty = getHillHeight(tx, tz) + 0.14;
       const isM = t % 4 === 0;
       const pad = new THREE.Mesh(new THREE.CylinderGeometry(isM ? 0.56 : 0.42, isM ? 0.62 : 0.48, 0.12, 20), new THREE.MeshStandardMaterial({ color: isM ? 0xfbbf24 : 0x38bdf8, emissive: isM ? 0xd97706 : 0x0284c7, emissiveIntensity: isM ? 0.95 : 0.6 }));
       pad.position.set(tx, ty, tz); this.boardGroup.add(pad); this.tileMarkers.push({ mesh: pad, isMilestone: isM });
@@ -642,10 +834,10 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
         const extraW = EXTRA_WHEELS_CATALOG.find(w => w.id === mods.wheels);
         const wr = extraW ? extraW.r : 0.18, ww = extraW ? extraW.w : 0.12, wcol = extraW ? extraW.col : 0x1e293b, wem = extraW ? extraW.em : 0x000000;
         const wheelGroups = [];
-        [[-0.45, wr, 0.44], [0.45, wr, 0.44], [-0.45, wr, -0.44], [0.45, wr, -0.44]].forEach(([wx, wy, wz]) => {
+        [[-0.45, 0.44], [0.45, 0.44], [-0.45, -0.44], [0.45, -0.44]].forEach(([wx, wz]) => {
           const wheelGroup = new THREE.Group();
           wheelGroup.name = "boardWheel";
-          wheelGroup.position.set(wx, wy, wz);
+          wheelGroup.position.set(wx, wr, wz);
           const wg = new THREE.CylinderGeometry(wr, wr, ww, 16); if (mods.wheels !== "hover_disc") wg.rotateZ(Math.PI / 2);
           const wm = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: wcol, emissive: wem, metalness: 0.6 }));
           wheelGroup.add(wm);
@@ -706,14 +898,26 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
 
     const loop = () => {
       if (!game.mode) return;
+      this.driverLane += (this.driverSteer - this.driverLane) * 0.14;
       ["p1", "p2"].forEach((pk, idx) => {
         const car = this.carMeshes[pk]; if (!car) return;
         const hasBooster = appData.carMods?.[pk]?.booster;
-        const hoverLift = hasBooster ? (0.95 + Math.sin(Date.now() * 0.006 + idx) * 0.14) : 0.12;
-        const progress = ((game[pk].pos % 16) / 16) * Math.PI * 2;
-        const radius = idx === 0 ? 6.45 : 7.15;
-        const nx = Math.cos(progress) * radius, nz = Math.sin(progress) * radius, ny = getHillHeight(nx, nz) + hoverLift;
-        const ax = Math.cos(progress + 0.08) * radius, az = Math.sin(progress + 0.08) * radius, ay = getHillHeight(ax, az) + hoverLift;
+        const hoverLift = hasBooster ? (0.95 + Math.sin(Date.now() * 0.006 + idx) * 0.14) : 0;
+        const absolutePosition = game[pk].pos;
+        const trackIndex = ((absolutePosition % 16) + 16) % 16;
+        const point = getTileTrackPoint(trackIndex, pk, absolutePosition);
+        const nextPoint = getTileTrackPoint(trackIndex + 1, pk, absolutePosition + 1);
+        const forwardX = nextPoint.x - point.x;
+        const forwardZ = nextPoint.z - point.z;
+        const forwardLength = Math.hypot(forwardX, forwardZ) || 1;
+        const normalX = -forwardZ / forwardLength, normalZ = forwardX / forwardLength;
+        const sameTile = game.p1.pos % 16 === game.p2.pos % 16;
+        const laneOffset = sameTile ? (idx === 0 ? -0.32 : 0.32) : 0;
+        const steeringOffset = this.driverCam && pk === (game.turn || "p1") ? this.driverLane * 1.15 : 0;
+        const nx = point.x + normalX * (laneOffset + steeringOffset);
+        const nz = point.z + normalZ * (laneOffset + steeringOffset);
+        const ny = getHillHeight(nx, nz) + hoverLift;
+        const ax = nx + forwardX / forwardLength, az = nz + forwardZ / forwardLength, ay = getHillHeight(ax, az) + hoverLift;
         car.position.set(nx, ny, nz);
         car.lookAt(ax, ay, az);
         if (car.userData.wheelGroups) {

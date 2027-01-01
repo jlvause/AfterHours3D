@@ -69,6 +69,15 @@
     return { x: point.x * 5, z: point.z * 5 };
   }
 
+  function tileSideOffset(index, distance) {
+    const previous = tileCoordinates((index + 39) % 40);
+    const next = tileCoordinates((index + 1) % 40);
+    const directionX = next.x - previous.x;
+    const directionZ = next.z - previous.z;
+    const length = Math.hypot(directionX, directionZ) || 1;
+    return { x: -directionZ / length * distance, z: directionX / length * distance };
+  }
+
   function countOwned(pk, indices) {
     return indices.reduce((count, index) => count + (owners[pk][index] === pk ? 1 : 0), 0);
   }
@@ -279,8 +288,8 @@
 
   function createTileTexture(space, index) {
     const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 512;
+    canvas.width = 768;
+    canvas.height = 768;
     const context = canvas.getContext("2d");
     const colors = {
       go: "#fbbf24", chest: "#c084fc", chance: "#fb7185", railroad: "#38bdf8",
@@ -288,25 +297,25 @@
     };
     const fill = space.kind === "property" ? space.color : (colors[space.kind] || "#f9a8d4");
     context.fillStyle = "#160b17";
-    context.fillRect(0, 0, 512, 512);
+    context.fillRect(0, 0, 768, 768);
     context.fillStyle = fill;
-    context.fillRect(14, 14, 484, 484);
-    context.fillStyle = "#1b0c1a";
-    context.fillRect(24, 24, 464, 464);
+    context.fillRect(14, 14, 740, 740);
+    context.fillStyle = "#120a14";
+    context.fillRect(27, 27, 714, 714);
     context.strokeStyle = fill;
-    context.lineWidth = 8;
-    context.strokeRect(29, 29, 454, 454);
+    context.lineWidth = 10;
+    context.strokeRect(34, 34, 700, 700);
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillStyle = fill;
-    context.font = "bold 30px sans-serif";
-    context.fillText(String(index).padStart(2, "0") + " · " + space.kind.toUpperCase(), 256, 92);
+    context.fillStyle = "#fff";
+    context.font = "bold 34px sans-serif";
+    context.fillText(String(index).padStart(2, "0") + " · " + space.kind.toUpperCase(), 384, 95, 660);
     const words = space.name.split(/\s+/);
     const lines = [];
     let line = "";
     words.forEach(word => {
       const candidate = line ? line + " " + word : word;
-      if (context.measureText(candidate).width > 410 && line) {
+      if (context.measureText(candidate).width > 650 && line) {
         lines.push(line);
         line = word;
       } else {
@@ -314,14 +323,20 @@
       }
     });
     if (line) lines.push(line);
-    context.fillStyle = "#fff7fb";
-    context.font = "bold 37px sans-serif";
-    const lineHeight = 46;
-    const firstLineY = 245 - ((lines.length - 1) * lineHeight) / 2;
-    lines.forEach((text, lineIndex) => context.fillText(text, 256, firstLineY + lineIndex * lineHeight, 420));
-    context.fillStyle = "#fbcfe8";
-    context.font = "23px sans-serif";
-    context.fillText(space.detail || "", 256, 420, 425);
+    context.fillStyle = "#fff";
+    context.font = "bold 72px sans-serif";
+    const lineHeight = 80;
+    const firstLineY = 345 - ((lines.length - 1) * lineHeight) / 2;
+    lines.forEach((text, lineIndex) => context.fillText(text, 384, firstLineY + lineIndex * lineHeight, 660));
+    context.fillStyle = "#fce7f3";
+    context.font = "bold 40px sans-serif";
+    context.fillText(space.detail || "", 384, 535, 650);
+    const price = space.kind === "property" ? 20 + space.suite * 5 : (space.kind === "railroad" || space.kind === "utility" ? 30 : 0);
+    if (price) {
+      context.fillStyle = "#fbbf24";
+      context.font = "bold 50px sans-serif";
+      context.fillText("PRICE " + price + " LOVE COINS", 384, 655, 660);
+    }
     return new THREE.CanvasTexture(canvas);
   }
 
@@ -398,7 +413,9 @@
 
     addPlayerToken("p1", 0xfb7185);
     addPlayerToken("p2", 0xfbbf24);
-    Engine3D.camera = new THREE.PerspectiveCamera(42, (canvas.clientWidth || 600) / (canvas.clientHeight || 420), 0.1, 220);
+    const aspect = (canvas.clientWidth || 600) / (canvas.clientHeight || 420);
+    Engine3D.camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 220);
+    if (typeof observeBoardCanvasSize === "function") observeBoardCanvasSize(canvas);
     const status = document.getElementById("stageStatusText");
     if (status) status.textContent = "Romantic Estates · 40 spaces · drag to orbit, scroll to zoom";
     const subStatus = document.getElementById("stageSubText");
@@ -408,11 +425,17 @@
       ["p1", "p2"].forEach((pk, playerIndex) => {
         const token = Engine3D.carMeshes[pk];
         if (!token) return;
-        const point = tilePosition(game[pk].pos % 40);
-        token.position.set(point.x + (playerIndex === 0 ? -0.82 : 0.82), 0, point.z);
+        const index = game[pk].pos % 40;
+        const point = tilePosition(index);
+        const offset = game.p1.pos % 40 === game.p2.pos % 40
+          ? tileSideOffset(index, playerIndex === 0 ? -0.9 : 0.9)
+          : { x: 0, z: 0 };
+        token.position.set(point.x + offset.x, 0, point.z + offset.z);
         token.rotation.y += 0.018;
       });
-      const distance = 79 / Engine3D.cam.zoom;
+      const verticalFovTangent = Math.tan(42 * Math.PI / 360);
+      const currentAspect = (canvas.clientWidth || 600) / (canvas.clientHeight || 420);
+      const distance = Math.max(82, 56 / (2 * verticalFovTangent * Math.max(currentAspect, 0.35))) / Engine3D.cam.zoom;
       Engine3D.camera.position.set(
         Math.sin(Engine3D.cam.yaw) * Math.cos(Engine3D.cam.pitch) * distance,
         Math.sin(Engine3D.cam.pitch) * distance,
@@ -432,13 +455,13 @@
     const context = canvas.getContext("2d");
     canvas.width = canvas.clientWidth || 600;
     canvas.height = canvas.clientHeight || 420;
-    const width = canvas.width;
-    const height = canvas.height;
-    const unit = Math.min(width, height) * 0.075;
-    const centerX = width / 2;
-    const centerY = height / 2;
     const draw = () => {
       if (game.mode !== "monopoly") return;
+      const width = canvas.width;
+      const height = canvas.height;
+      const unit = Math.min(width, height) * 0.075;
+      const centerX = width / 2;
+      const centerY = height / 2;
       context.fillStyle = "#100d13";
       context.fillRect(0, 0, width, height);
       context.fillStyle = "#241422";
@@ -455,10 +478,14 @@
         context.fillText(index + " " + space.name, x, y, unit * 0.88);
       });
       ["p1", "p2"].forEach((pk, playerIndex) => {
-        const point = tileCoordinates(game[pk].pos % 40);
+        const index = game[pk].pos % 40;
+        const point = tileCoordinates(index);
+        const offset = game.p1.pos % 40 === game.p2.pos % 40
+          ? tileSideOffset(index, playerIndex === 0 ? -0.18 : 0.18)
+          : { x: 0, z: 0 };
         context.fillStyle = playerIndex === 0 ? "#fb7185" : "#fbbf24";
         context.beginPath();
-        context.arc(centerX + point.x * unit + (playerIndex ? unit * 0.18 : -unit * 0.18), centerY + point.z * unit, unit * 0.15, 0, Math.PI * 2);
+        context.arc(centerX + (point.x + offset.x) * unit, centerY + (point.z + offset.z) * unit, unit * 0.15, 0, Math.PI * 2);
         context.fill();
       });
       requestAnimationFrame(draw);

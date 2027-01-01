@@ -83,7 +83,7 @@ let dependenciesLoading = null;
 /* =========================================================
    1. UNIFIED STATE, LOVE COINS, ZERO-GUILT STREAK & ASSETS
    ========================================================= */
-let appData = JSON.parse(localStorage.getItem("afterHoursSuiteV2")) || {
+var appData = JSON.parse(localStorage.getItem("afterHoursSuiteV2")) || {
   coins: 50, weeklyDone: 3, weeklyGoal: 4, freezeShields: 2,
   houseState: {
     activePartner: "p1",
@@ -163,6 +163,145 @@ let appData = JSON.parse(localStorage.getItem("afterHoursSuiteV2")) || {
     calendarAdded: 0, groceriesDone: 0, todosDone: 0, choresThanked: 0, memoriesSaved: 0, songsAdded: 0, usedTabs: []
   }
 };
+
+if (Object.getOwnPropertyDescriptor(window, "appData").configurable) {
+  Object.defineProperty(window, "appData", {
+    configurable: true,
+    get: () => appData,
+    set: value => { appData = value; }
+  });
+}
+
+let chatHistory = JSON.parse(localStorage.getItem("afterHoursChat")) || [
+  { sender: "p1", name: "Partner 1", text: "Welcome to our private space ❤️", time: "Now", coachNote: "Positive Love-Tone Filter is active." }
+];
+Object.defineProperty(window, "chatHistory", {
+  configurable: true,
+  get: () => chatHistory,
+  set: value => { chatHistory = value; }
+});
+
+function build204Trophies() {
+  const list = [];
+  const ladders = [
+    { cat: "games", icon: "🎲", stat: "rolls", baseTitle: "Board Roller", unit: "rolls in 3D games", steps: [1, 5, 10, 20, 35, 50, 75, 100, 150, 250] },
+    { cat: "games", icon: "🔥", stat: "nitroUses", baseTitle: "Nitro Speedster", unit: "Nitro boosts", steps: [1, 3, 5, 10, 20, 35] },
+    { cat: "games", icon: "📯", stat: "horns", baseTitle: "Road Comedian", unit: "horn honks", steps: [1, 5, 15, 30, 50] },
+    { cat: "games", icon: "🏆", stat: "gamesPlayed", baseTitle: "Game Night Host", unit: "3D game sessions", steps: [1, 3, 5, 10, 15, 25, 40, 60] },
+    { cat: "garage", icon: "🛠️", stat: "modsInstalled", baseTitle: "Custom Shop Builder", unit: "car upgrades installed", steps: [1, 3, 5, 8, 12, 18, 25, 35, 50] },
+    { cat: "garage", icon: "🎨", stat: "paintsChanged", baseTitle: "Master Auto Painter", unit: "custom paint resprays", steps: [1, 3, 5, 10, 15, 25] },
+    { cat: "garage", icon: "🪙", stat: "coinsEarned", baseTitle: "Love Coin Tycoon", unit: "total Love Coins earned", steps: [100, 250, 500, 1000, 1500, 2500, 4000, 6000, 10000] },
+    { cat: "garage", icon: "🛍️", stat: "coinsSpent", baseTitle: "Generous Spender", unit: "Love Coins spent in Store", steps: [50, 150, 300, 600, 1000, 2000, 3500, 5000] },
+    { cat: "daily", icon: "🧭", stat: "checkIns", baseTitle: "Emotional Check-In", unit: "capacity slider updates", steps: [1, 3, 7, 14, 25, 40, 60, 100] },
+    { cat: "daily", icon: "✨", stat: "blindReveals", baseTitle: "Blind-Reveal Sync", unit: "daily prompts answered", steps: [1, 3, 7, 14, 21, 30, 50, 75] },
+    { cat: "daily", icon: "🫙", stat: "gratitudeNotes", baseTitle: "Gratitude Collector", unit: "notes in Gratitude Jar", steps: [1, 3, 7, 15, 25, 40, 60, 100] },
+    { cat: "daily", icon: "💡", stat: "llActions", baseTitle: "Love Language Pro", unit: "micro-actions completed", steps: [1, 3, 7, 14, 25, 40, 60] },
+    { cat: "daily", icon: "🌿", stat: "weeklyDone", baseTitle: "Weekly Goal Hero", unit: "weekly connections", steps: [1, 2, 3, 4], isAppField: true },
+    { cat: "chat", icon: "💬", stat: "chatsSent", baseTitle: "Harmony Messenger", unit: "positive chat messages", steps: [1, 5, 15, 30, 50, 100, 200, 350] },
+    { cat: "chat", icon: "💋", stat: "flirtySent", baseTitle: "Smooth Flirt", unit: "Flirty Filter messages", steps: [1, 3, 7, 15, 25, 40, 60] },
+    { cat: "chat", icon: "💓", stat: "nudgesSent", baseTitle: "Quick Pulse Sender", unit: "Thinking of You pulses", steps: [1, 5, 12, 25, 50, 100] },
+    { cat: "chat", icon: "⏸️", stat: "pausesTaken", baseTitle: "Cool-Headed Partner", unit: "healthy 20-min pauses", steps: [1, 2, 5, 10] },
+    { cat: "chat", icon: "🕊️", stat: "repairsDone", baseTitle: "Repair Champion", unit: "post-conflict repairs", steps: [1, 2, 5, 10, 20] },
+    { cat: "quizzes", icon: "🎯", stat: "quizzesDone", baseTitle: "Compatibility Explorer", unit: "couples quizzes completed", steps: [1, 3, 6, 12, 20, 35, 50] },
+    { cat: "quizzes", icon: "🕵️", stat: "triviaWon", baseTitle: "Lie Detector", unit: "Two-Truths rounds solved", steps: [1, 3, 6, 12, 20] },
+    { cat: "quizzes", icon: "🌙", stat: "retrosDone", baseTitle: "State of Us Historian", unit: "monthly retros saved", steps: [1, 2, 3, 6, 12] },
+    { cat: "quizzes", icon: "🛋️", stat: "counselorUses", baseTitle: "Growth Mindset", unit: "counselor & analyzer runs", steps: [1, 3, 7, 15, 25] },
+    { cat: "quizzes", icon: "🔐", stat: "vaultPins", baseTitle: "Agreement Keeper", unit: "Vault & Agreement entries", steps: [1, 3, 7, 15, 25] },
+    { cat: "life", icon: "📅", stat: "calendarAdded", baseTitle: "Date Planner", unit: "shared calendar events", steps: [1, 3, 7, 15, 25, 40, 60] },
+    { cat: "life", icon: "🛒", stat: "groceriesDone", baseTitle: "Pantry Partner", unit: "grocery items checked off", steps: [1, 5, 15, 30, 60, 100, 150] },
+    { cat: "life", icon: "✅", stat: "todosDone", baseTitle: "Favor Finisher", unit: "partner to-dos completed", steps: [1, 3, 8, 15, 30, 50, 75] },
+    { cat: "life", icon: "💛", stat: "choresThanked", baseTitle: "Mental Load MVP", unit: "chore thank-yous sent", steps: [1, 3, 8, 15, 25, 40] },
+    { cat: "life", icon: "📸", stat: "memoriesSaved", baseTitle: "Memory Archivist", unit: "Memory Box items saved", steps: [1, 3, 7, 12, 18, 25] },
+    { cat: "life", icon: "🎵", stat: "songsAdded", baseTitle: "Soundtrack DJ", unit: "songs added to Soundtrack", steps: [1, 3, 7, 12, 20, 30] }
+  ];
+  const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  ladders.forEach(lad => {
+    lad.steps.forEach((target, idx) => {
+      list.push({ id: "tr_" + lad.stat + "_" + target, cat: lad.cat, icon: lad.icon, title: lad.baseTitle + " " + (roman[idx] || (idx + 1)), desc: "Reach " + target + " " + lad.unit + ".", stat: lad.stat, target, isAppField: !!lad.isAppField, reward: Math.min(100, 10 + (idx + 1) * 5) });
+    });
+  });
+  [
+    { id: "tr_spec_explorer", icon: "🧭", cat: "daily", title: "Full Suite Explorer", desc: "Visit all 7 main tabs.", reward: 35, check: () => (appData.stats.usedTabs?.length || 0) >= 7 },
+    { id: "tr_spec_boundary", icon: "💖", cat: "quizzes", title: "Mutual Spark Match", desc: "Reveal a match in Boundary Matcher.", reward: 25, check: () => Object.keys(appData.boundaries?.p1 || {}).some(k => ["yes", "maybe"].includes(appData.boundaries.p1[k]) && ["yes", "maybe"].includes(appData.boundaries.p2?.[k])) },
+    { id: "tr_spec_myspace", icon: "🌟", cat: "chat", title: "Top Friend #1", desc: "Post on Our Daily Bulletin Wall.", reward: 15, check: () => (appData.mySpace?.bulletins?.length || 0) >= 2 },
+    { id: "tr_spec_booster", icon: "🚀", cat: "garage", title: "Cleared for Takeoff", desc: "Equip the Hover Jet Booster Pack.", reward: 30, check: () => !!(appData.carMods?.p1?.booster || appData.carMods?.p2?.booster) },
+    { id: "tr_spec_spectrum", icon: "🌈", cat: "garage", title: "Custom Paint Artist", desc: "Unlock Full Color Spectrum Studio.", reward: 30, check: () => !!appData.carMods?.spectrumUnlocked },
+    { id: "tr_spec_coupon", icon: "🎟️", cat: "chat", title: "Coupon VIP", desc: "Buy or redeem a voucher.", reward: 20, check: () => (appData.wallet?.length || 0) >= 1 }
+  ].forEach(s => list.push(s));
+  return list.slice(0, 204);
+}
+
+const ALL_204_TROPHIES = build204Trophies();
+let activeTrophyFilter = "all";
+
+function setTrophyFilter(cat, btn) {
+  activeTrophyFilter = cat;
+  document.querySelectorAll("#trophyCatFilterBar .sub-pill").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderTrophyCase();
+}
+
+function evaluateAll204Trophies() {
+  if (!appData.trophies) appData.trophies = [];
+  const newly = [];
+  ALL_204_TROPHIES.forEach(t => {
+    if (appData.trophies.includes(t.id)) return;
+    const passed = typeof t.check === "function" ? t.check() : (t.stat && (t.isAppField ? (appData[t.stat] || 0) : (appData.stats[t.stat] || 0)) >= t.target);
+    if (passed) {
+      appData.trophies.push(t.id);
+      appData.coins += t.reward;
+      appData.stats.coinsEarned = (appData.stats.coinsEarned || 0) + t.reward;
+      newly.push(t);
+    }
+  });
+  if (appData.trophies.length >= 15 && !appData.carMods?.hoodTrophy) {
+    appData.carMods.hoodTrophy = true;
+    showToastBanner("🏆 15-Trophy Reward!", "Unlocked 3D Golden Hood Trophy Ornament!");
+  }
+  if (newly.length) {
+    playTone(960, 0.24);
+    showToastBanner("🏆 Trophy Unlocked: " + newly[0].title, "+" + newly.reduce((a, b) => a + b.reward, 0) + " Love Coins!");
+    renderTrophyCase();
+  }
+}
+
+function renderTrophyCase() {
+  const unlocked = appData.trophies || [], total = ALL_204_TROPHIES.length;
+  const ranks = ["Spark Rookies", "Cozy Companions", "Date Night Regulars", "Heart Syncers", "Road Trip Partners", "Harmony Builders", "Affection Pros", "Custom Garage Duo", "Bond Architects", "Power Couple", "Legendary Lovers", "Mythic Soulmates"];
+  if (document.getElementById("trophyCountBadge")) document.getElementById("trophyCountBadge").textContent = unlocked.length + "/" + total;
+  if (document.getElementById("trophyProgressHeadline")) document.getElementById("trophyProgressHeadline").textContent = unlocked.length + " / " + total + " Trophies Unlocked (" + (unlocked.length * 100) + " XP)";
+  if (document.getElementById("coupleRankBadge")) document.getElementById("coupleRankBadge").textContent = "Level " + (Math.floor(unlocked.length / 8) + 1) + " • " + ranks[Math.min(ranks.length - 1, Math.floor(unlocked.length / 17))];
+
+  const closestBar = document.getElementById("closestTrophiesBar");
+  if (closestBar) {
+    const lockedStats = ALL_204_TROPHIES.filter(t => !unlocked.includes(t.id) && t.stat).map(t => {
+      const cur = t.isAppField ? (appData[t.stat] || 0) : (appData.stats[t.stat] || 0);
+      return { ...t, cur, pct: Math.min(99, Math.round((cur / t.target) * 100)) };
+    }).sort((a, b) => b.pct - a.pct).slice(0, 3);
+    closestBar.innerHTML = '<div style="font-size:0.74rem;color:var(--gold);font-weight:800;margin-bottom:5px;">🎯 Closest to Unlocking:</div>' +
+      lockedStats.map(c => '<div style="font-size:0.76rem;margin-bottom:4px;"><div style="display:flex;justify-content:space-between;"><span>' + c.icon + ' ' + escapeHtml(c.title) + '</span><span>' + c.cur + ' / ' + c.target + ' (+' + c.reward + ' 🪙)</span></div><div style="background:#140811;height:5px;border-radius:999px;overflow:hidden;margin-top:2px;"><div style="background:var(--gold);height:100%;width:' + c.pct + '%;"></div></div></div>').join("");
+  }
+
+  const grid = document.getElementById("trophyCaseGrid");
+  if (!grid) return;
+  const filtered = ALL_204_TROPHIES.filter(t => {
+    if (activeTrophyFilter === "all") return true;
+    if (activeTrophyFilter === "unlocked") return unlocked.includes(t.id);
+    return t.cat === activeTrophyFilter;
+  });
+  grid.innerHTML = filtered.map(t => {
+    const isUnlocked = unlocked.includes(t.id);
+    const curVal = t.stat ? (t.isAppField ? (appData[t.stat] || 0) : (appData.stats[t.stat] || 0)) : (isUnlocked ? 1 : 0);
+    const targetVal = t.target || 1;
+    return '<div class="mode-card" style="border-color:' + (isUnlocked ? 'var(--gold)' : 'var(--border)') + ';opacity:' + (isUnlocked ? '1' : '0.68') + ';padding:11px;">' +
+      '<div><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:1.5rem;">' + (isUnlocked ? t.icon : '🔒') + '</span>' +
+      '<span class="badge ' + (isUnlocked ? 'badge-z1' : 'badge-z2') + '">' + (isUnlocked ? 'Unlocked' : curVal + '/' + targetVal + ' • +' + t.reward + ' 🪙') + '</span></div>' +
+      '<h3 style="margin:5px 0 3px;font-size:0.9rem;color:' + (isUnlocked ? 'var(--gold)' : 'var(--text)') + ';">' + escapeHtml(t.title) + '</h3>' +
+      '<p style="font-size:0.75rem;color:var(--muted);margin:0;">' + escapeHtml(t.desc) + '</p></div></div>';
+  }).join("");
+}
+
+window.evaluateAll204Trophies = evaluateAll204Trophies;
 
 const ASSET_MANIFEST = {
   car_default:         { glb: "models/vehicles/car_default.glb",             png: "images_2d/path_of_sparks/car_default.png",        fallbackEmoji: "🚗" },

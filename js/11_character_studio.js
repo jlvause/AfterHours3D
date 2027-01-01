@@ -57,6 +57,10 @@
     movement: null,
     houseSlots: {},
     wallMeshes: {},
+    garageRoom: null,
+    garageCarGroups: { p1: null, p2: null },
+    garageCarSignatures: { p1: "", p2: "" },
+    garageCarLoadTokens: { p1: 0, p2: 0 },
     decorPreview: null,
     houseState: null,
     loader: null,
@@ -771,6 +775,7 @@
       const living = room(0, materials.floor, "living");
       const bedroom = room(-12, materials.floor, "bedroom");
       const garage = room(12, new THREE.MeshStandardMaterial({ color: 0x59606b, roughness: 0.84 }), "garage");
+      this.garageRoom = garage;
 
       box(living, materials.rug, [4.1, 0.035, 3.1], [0, 0.02, 0.7]);
       box(living, materials.sofa, [4.1, 0.82, 0.72], [0, 0.57, -3.25]);
@@ -779,7 +784,7 @@
       box(living, materials.cushion, [1.05, 0.2, 0.65], [-0.95, 1.1, -3.02]);
       box(living, materials.cushion, [1.05, 0.2, 0.65], [0.95, 1.1, -3.02]);
       this.createFurnitureSlot("livingTable", living, [2.4, 0.64, -0.05], [2.4, 1.25, 0.16], "table");
-      this.createFurnitureSlot("fireplace", living, [-4.25, 0, -1.2], [1.6, 2.4, 0.16], "fireplace");
+      this.createFurnitureSlot("fireplace", living, [-3.15, 0, -4.94], [1.6, 2.4, 0.16], "fireplace");
       box(living, materials.glass, [3.2, 1.3, 0.06], [0, 2.2, -5.11]);
       [[-1.72, 2.2, -5.05], [1.72, 2.2, -5.05]].forEach(position =>
         box(living, materials.trim, [0.12, 1.55, 0.16], position));
@@ -793,10 +798,9 @@
       box(bedroom, materials.wood, [0.9, 0.7, 0.9], [-3.1, 0.35, -2.1]);
       box(bedroom, materials.wood, [0.9, 0.7, 0.9], [3.1, 0.35, -2.1]);
 
-      box(garage, materials.wood, [4.4, 0.32, 1.8], [0, 0.36, -2.0]);
-      box(garage, materials.cushion, [1.85, 0.5, 3.3], [0, 0.72, -2.0]);
-      box(garage, materials.metal, [0.35, 1.25, 0.35], [-1.4, 0.74, -3.2]);
-      box(garage, materials.metal, [0.35, 1.25, 0.35], [1.4, 0.74, -3.2]);
+      const bayLineMaterial = new THREE.MeshStandardMaterial({ color: 0xe2c979, roughness: 0.72 });
+      [-4.45, 0, 4.45].forEach(x => box(garage, bayLineMaterial, [0.055, 0.018, 8.2], [x, 0.01, 0]));
+      [-4.1, 4.1].forEach(z => box(garage, bayLineMaterial, [8.9, 0.018, 0.055], [0, 0.01, z]));
       box(garage, materials.glass, [3.8, 1.1, 0.06], [0, 2.05, -5.11]);
 
       const loft = new THREE.Group();
@@ -836,11 +840,26 @@
       this.stairRoot = stairRoot;
 
       const petBed = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.82, 0.18, 32), materials.sofa);
-      petBed.position.set(3.35, 0.1, 2.5);
+      petBed.position.set(-3.55, 0.1, 2.65);
       living.add(petBed);
       const petCushion = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.58, 0.12, 32), materials.cushion);
-      petCushion.position.set(3.35, 0.22, 2.5);
+      petCushion.position.set(-3.55, 0.22, 2.65);
       living.add(petCushion);
+      const bowlMaterial = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.68, roughness: 0.28 });
+      const foodMaterial = new THREE.MeshStandardMaterial({ color: 0x8b5e3c, roughness: 0.88 });
+      [-4.25, -3.35].forEach((x, index) => {
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.19, 0.16, 20), bowlMaterial);
+        bowl.position.set(x, 0.08, 3.9);
+        living.add(bowl);
+        if (index === 0) {
+          const food = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.025, 16), foodMaterial);
+          food.position.set(x, 0.17, 3.9);
+          living.add(food);
+        }
+      });
+      const petToy = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.48 }));
+      petToy.position.set(-2.55, 0.17, 2.45);
+      living.add(petToy);
 
       return house;
     },
@@ -904,6 +923,7 @@
         const equipped = appData.equippedFurniture[slotId] || (slotId === "fireplace" ? "fireplace_starter" : "table_starter");
         this.rebuildFurnitureSlot(slotId, equipped);
       });
+      this.syncGarageCars();
       const activeButton = document.getElementById("homeActivePartnerBtn");
       if (activeButton) activeButton.textContent = "🚶 " + (this.houseState.activePartner === "p1" ? appData.p1Name : appData.p2Name);
       if (shouldSave && typeof saveAppData === "function") saveAppData();
@@ -982,14 +1002,116 @@
         opening.userData.houseAction = "furniture";
         anchor.add(opening);
         const flame = new THREE.Mesh(new THREE.ConeGeometry(width * 0.16, height * 0.32, 7), new THREE.MeshBasicMaterial({ color: 0xff9f43 }));
-        flame.position.set(0, height * 0.45, 0.25);
+        flame.position.set(0, height * 0.45, 0.27);
         flame.rotation.x = Math.PI;
         flame.userData.houseAction = "furniture";
         anchor.add(flame);
+        const fireGlow = new THREE.Mesh(
+          new THREE.SphereGeometry(width * 0.1, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.55 })
+        );
+        fireGlow.position.set(0, height * 0.34, 0.27);
+        fireGlow.userData.houseAction = "furniture";
+        anchor.add(fireGlow);
+        const fireLight = new THREE.PointLight(0xff762e, 1.1, 3.2);
+        fireLight.position.set(0, height * 0.36, 0.48);
+        anchor.add(fireLight);
       }
       anchor.userData.slotId = slotId;
       anchor.userData.slotType = type;
       anchor.userData.houseAction = "furniture";
+    },
+
+    clearGarageCarGroup(group) {
+      if (!group) return;
+      group.traverse(object => {
+        if (!object.isMesh) return;
+        if (object.geometry) object.geometry.dispose();
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        materials.filter(Boolean).forEach(material => material.dispose());
+      });
+    },
+
+    addGarageCarFallback(group, slot) {
+      const mods = appData.carMods && appData.carMods[slot] || {};
+      const bodyColor = mods.body || (slot === "p1" ? "#fb7185" : "#38bdf8");
+      const bodyMaterial = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.42, roughness: 0.28 });
+      const glassMaterial = new THREE.MeshStandardMaterial({ color: 0x9bd5e8, metalness: 0.2, roughness: 0.2 });
+      const tireMaterial = new THREE.MeshStandardMaterial({ color: 0x17131b, roughness: 0.76 });
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.42, 2.45), bodyMaterial);
+      chassis.position.y = 0.53;
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.48, 1.2), glassMaterial);
+      cabin.position.set(0, 0.94, 0);
+      group.add(chassis, cabin);
+      [[-0.72, 0.3, 0.78], [0.72, 0.3, 0.78], [-0.72, 0.3, -0.78], [0.72, 0.3, -0.78]].forEach(([x, y, z]) => {
+        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.18, 20), tireMaterial);
+        wheel.geometry.rotateZ(Math.PI / 2);
+        wheel.position.set(x, y, z);
+        group.add(wheel);
+      });
+    },
+
+    syncGarageCars() {
+      if (!this.garageRoom) return;
+      ["p1", "p2"].forEach((slot, index) => {
+        const carId = appData.equippedCars && appData.equippedCars[slot] || "car_default";
+        const skinId = appData.equippedSkins && appData.equippedSkins[slot] && appData.equippedSkins[slot][carId] || "";
+        const skin = (VEHICLE_SKINS_MAP[carId] || []).find(item => item.skinId === skinId);
+        const mods = appData.carMods && appData.carMods[slot] || {};
+        const signature = [carId, skinId, mods.body || ""].join("|");
+        if (this.garageCarSignatures[slot] === signature) return;
+        this.garageCarSignatures[slot] = signature;
+        const loadToken = ++this.garageCarLoadTokens[slot];
+        const oldGroup = this.garageCarGroups[slot];
+        if (oldGroup) {
+          this.garageRoom.remove(oldGroup);
+          this.clearGarageCarGroup(oldGroup);
+        }
+        const group = new THREE.Group();
+        group.name = "garageCar-" + slot;
+        group.position.set(index === 0 ? -2.25 : 2.25, 0, -2.75);
+        group.rotation.y = Math.PI;
+        this.garageRoom.add(group);
+        this.garageCarGroups[slot] = group;
+        this.addGarageCarFallback(group, slot);
+
+        const asset = ASSET_MANIFEST[carId] || ASSET_MANIFEST.car_default;
+        const path = skin && skin.glb || asset.glb;
+        const loader = this.loader || getGLTFLoader();
+        if (!path || !loader) return;
+        loader.load("./" + path, gltf => {
+          if (this.garageCarLoadTokens[slot] !== loadToken || this.garageCarGroups[slot] !== group) return;
+          const model = gltf.scene.clone();
+          model.updateMatrixWorld(true);
+          const originalBounds = new THREE.Box3().setFromObject(model);
+          const originalSize = new THREE.Vector3();
+          originalBounds.getSize(originalSize);
+          if (!Number.isFinite(originalSize.x + originalSize.y + originalSize.z) || Math.max(originalSize.x, originalSize.y, originalSize.z) <= 0) return;
+          model.scale.setScalar(2.75 / Math.max(originalSize.x, originalSize.y, originalSize.z));
+          model.updateMatrixWorld(true);
+          const bounds = new THREE.Box3().setFromObject(model);
+          const center = new THREE.Vector3();
+          bounds.getCenter(center);
+          model.position.set(-center.x, -bounds.min.y, -center.z);
+          model.traverse(object => {
+            if (!object.isMesh) return;
+            if (object.geometry) object.geometry = object.geometry.clone();
+            const materials = Array.isArray(object.material) ? object.material : [object.material];
+            const tinted = materials.map(material => {
+              const clone = material.clone();
+              if (clone.color && mods.body) clone.color.set(mods.body);
+              return clone;
+            });
+            object.material = Array.isArray(object.material) ? tinted : tinted[0];
+          });
+          while (group.children.length) {
+            const child = group.children[0];
+            group.remove(child);
+            this.clearGarageCarGroup(child);
+          }
+          group.add(model);
+        }, undefined, () => {});
+      });
     },
 
     applyWallStyle(mesh, style) {
@@ -1648,11 +1770,12 @@
 
     focusRoom(roomName, button) {
       this.activeRoom = roomName;
+      if (roomName === "garage") this.syncGarageCars();
       const focus = {
         living: { x: 0, y: 4.2, z: 10.8, targetY: 1.25, targetZ: -0.3 },
         bedroom: { x: -12, y: 4.2, z: 10.8, targetY: 1.25, targetZ: -0.3 },
         garage: { x: 12, y: 4.2, z: 10.8, targetY: 1.25, targetZ: -0.3 },
-        pet: { x: 3, y: 4.2, z: 10.8, targetY: 1.25, targetZ: -0.3 },
+        pet: { x: -3.5, y: 4.2, z: 10.8, targetY: 1.25, targetZ: 2.65 },
         upstairs: { x: 5, y: 7, z: 9, targetX: 2, targetY: 2.4, targetZ: 0 }
       }[roomName] || { x: 0, y: 4.2, z: 10.8, targetY: 1.25, targetZ: -0.3 };
       if (this.camera && this.controls) {

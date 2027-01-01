@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>AfterHours 3D — Complete Couples Suite</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./images_2d/shared/app_icon_192.png">
@@ -10,13 +10,34 @@
 <meta name="theme-color" content="#12080f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="./js/01_boot_and_state.js"></script>
-<script src="./js/module_02.js"></script>
-<script src="./js/03_board_games_3d.js"></script>
-<script src="./js/04_board_games_3d.js"></script>
-<script src="./js/05_netsync_and_chat.js"></script>
-<script src="./js/06_home3d_scene.js"></script>
-<script src="./js/07_netsync_and_chat.js"></script>
+<script>
+(function () {
+  var cdn1 = "https://cdnjs." + "cloudflare.com" + "/ajax/libs/three.js/r128/three.min.js";
+  var cdn2 = "https://cdn." + "jsdelivr.net" + "/npm/three@0.128.0/examples/js/";
+  var peer = "https://unpkg.com" + "/peerjs@1.5.4/dist/peerjs.min.js";
+  var urls = [
+    cdn1,
+    cdn2 + "loaders/GLTFLoader.js",
+    cdn2 + "loaders/DRACOLoader.js",
+    cdn2 + "controls/OrbitControls.js",
+    peer
+  ];
+  for (var i = 0; i < urls.length; i++) {
+    document.write('<scr' + 'ipt src="' + urls[i] + '"><\/scr' + 'ipt>');
+  }
+})();
+</script>
+<script>window.THREE_READY = !!window.THREE;</script>
+<script src="./js/01_boot_and_state.js" defer></script>
+<script src="./js/module_02.js" defer></script>
+<script src="./js/06_home3d_scene.js" defer></script>
+<script src="./js/03_board_games_3d.js" defer></script>
+<script src="./js/05_netsync_and_chat.js" defer></script>
+<script src="./js/10_card_room_and_decks.js" defer></script>
+<script src="./js/11_character_studio.js" defer></script>
+<script src="./js/12_romantic_monopoly.js" defer></script>
+<script src="./js/13_visual_polish.js" defer></script>
+
 
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
@@ -714,6 +735,14 @@
           <button class="cam-btn" id="boardFullscreenBtn" onclick="toggleBoardFullscreen()">⛶ Fullscreen</button>
         </div>
         <canvas id="realistic3dCanvas"></canvas>
+        <div class="driver-controls" id="driverControls" aria-label="Driver steering controls" aria-hidden="true">
+          <button type="button" class="driver-steer-btn" aria-label="Steer left"
+            onpointerdown="setDriverSteering(-1)" onpointerup="setDriverSteering(0)"
+            onpointercancel="setDriverSteering(0)" onpointerleave="setDriverSteering(0)">◀</button>
+          <button type="button" class="driver-steer-btn" aria-label="Steer right"
+            onpointerdown="setDriverSteering(1)" onpointerup="setDriverSteering(0)"
+            onpointercancel="setDriverSteering(0)" onpointerleave="setDriverSteering(0)">▶</button>
+        </div>
         <div class="board-banner-overlay">
           <span id="stageStatusText">Drag to orbit 3D world • Pinch or scroll to zoom</span>
           <span id="stageSubText" style="color:var(--gold);font-weight:800;"></span>
@@ -1228,13 +1257,13 @@
     <button class="home3d-pill" id="camBedroomBtn" onclick="Home3D.focusRoom('bedroom', this)">🛏️ Bedroom</button>
     <button class="home3d-pill" id="camGarageBtn" onclick="Home3D.focusRoom('garage', this)">🏎️ Garage</button>
     <button class="home3d-pill" id="camPetBtn" onclick="Home3D.focusRoom('pet', this)">🐾 Pet Corner</button>
-    <button class="home3d-pill" onclick="toggleQuickChatDock(false)">💬 Quick Chat</button>
+    <button class="home3d-pill" onclick="toggleQuickChatDock(true)">💬 Quick Chat</button>
   </div>
 </section>
 
 <!-- FLOATING QUICK CHAT DOCK (Minimizable Bottom-Right) -->
 <div id="quickChatDock" class="qchat-dock minimized">
-  <div class="qchat-head" onclick="toggleQuickChatDock()">
+  <div class="qchat-head" id="quickChatHeader" role="button" tabindex="0" aria-expanded="false">
     <span>💬 Quick Chat <span class="qchat-badge" id="quickChatUnreadBadge">0</span></span>
     <span id="qchatToggleIcon">＋</span>
   </div>

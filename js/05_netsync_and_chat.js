@@ -12,6 +12,149 @@ function renderChatMessages() {
   if (typeof renderQuickChatLog === "function") renderQuickChatLog();
 }
 
+function toggleQuickChatDock(forceOpen) {
+  const dock = document.getElementById("quickChatDock");
+  if (!dock) return;
+  const isOpen = typeof forceOpen === "boolean" ? forceOpen : dock.classList.contains("minimized");
+  dock.classList.toggle("minimized", !isOpen);
+  const header = document.getElementById("quickChatHeader");
+  const icon = document.getElementById("qchatToggleIcon");
+  if (header) header.setAttribute("aria-expanded", String(isOpen));
+  if (icon) icon.textContent = isOpen ? "−" : "＋";
+  if (isOpen) {
+    renderQuickChatLog();
+    const input = document.getElementById("quickChatInput");
+    if (input) input.focus();
+  }
+}
+window.toggleQuickChatDock = toggleQuickChatDock;
+
+function renderQuickChatLog() {
+  const log = document.getElementById("quickChatLog");
+  if (!log || !Array.isArray(chatHistory)) return;
+  log.innerHTML = chatHistory.slice(-30).map(message =>
+    '<div class="qchat-msg ' + (message.sender === "p2" ? "p2" : "") + '"><strong>' +
+    escapeHtml(message.name || "Partner") + ':</strong> ' + escapeHtml(message.text || "") + "</div>"
+  ).join("");
+  log.scrollTop = log.scrollHeight;
+}
+window.renderQuickChatLog = renderQuickChatLog;
+
+function setupQuickChatDock() {
+  const dock = document.getElementById("quickChatDock");
+  const header = document.getElementById("quickChatHeader");
+  if (!dock || !header || header.dataset.dragBound === "true") return;
+  header.dataset.dragBound = "true";
+  let drag = null;
+  let suppressClickUntil = 0;
+  const clampPosition = (left, top) => ({
+    left: Math.max(0, Math.min(left, window.innerWidth - dock.offsetWidth)),
+    top: Math.max(0, Math.min(top, window.innerHeight - dock.offsetHeight))
+  });
+  header.addEventListener("pointerdown", event => {
+    if (event.button !== undefined && event.button !== 0) return;
+    const rect = dock.getBoundingClientRect();
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false };
+    if (header.setPointerCapture) header.setPointerCapture(event.pointerId);
+  });
+  header.addEventListener("pointermove", event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    const point = clampPosition(drag.left + dx, drag.top + dy);
+    dock.style.left = point.left + "px";
+    dock.style.top = point.top + "px";
+    dock.style.right = "auto";
+    dock.style.bottom = "auto";
+    event.preventDefault();
+  });
+  const finishDrag = event => {
+    if (!drag || (event && drag.id !== event.pointerId)) return;
+    if (drag.moved) suppressClickUntil = Date.now() + 400;
+    drag = null;
+  };
+  header.addEventListener("pointerup", finishDrag);
+  header.addEventListener("pointercancel", finishDrag);
+  header.addEventListener("click", event => {
+    if (Date.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClickUntil = 0;
+      return;
+    }
+    toggleQuickChatDock();
+  });
+  header.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleQuickChatDock();
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (dock.style.left || dock.style.top) {
+      const rect = dock.getBoundingClientRect();
+      const point = clampPosition(rect.left, rect.top);
+      dock.style.left = point.left + "px";
+      dock.style.top = point.top + "px";
+    }
+  });
+  renderQuickChatLog();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupQuickChatDock);
+else setupQuickChatDock();
+
+function sendQuickChatMessage(openShareSheet) {
+  const input = document.getElementById("quickChatInput");
+  const text = input ? input.value.trim() : "";
+  if (!text) return;
+  const slot = typeof NetSync !== "undefined" && NetSync.partnerSlot === "partner2" ? "p2" : "p1";
+  const senderName = slot === "p1" ? appData.p1Name : appData.p2Name;
+  input.value = "";
+  pushSystemChatMessage(slot, senderName, text, "", "chat");
+  if (!openShareSheet) return;
+  if (navigator.share) {
+    try {
+      navigator.share({ text }).catch(error => {
+        if (error && error.name !== "AbortError") showToastBanner("Share unavailable", "The message was sent in AfterHours chat.");
+      });
+    } catch (error) {
+      showToastBanner("Share unavailable", "The message was sent in AfterHours chat.");
+    }
+  } else {
+    const smsLink = document.createElement("a");
+    smsLink.href = "sms:?body=" + encodeURIComponent(text);
+    smsLink.click();
+  }
+}
+window.sendQuickChatMessage = sendQuickChatMessage;
+
+async function rewriteQuickChatFlirty() {
+  const input = document.getElementById("quickChatInput");
+  if (!input || !input.value.trim()) return;
+  const original = input.value.trim();
+  const apiKey = (localStorage.getItem("afterHoursGeminiKey") || "").trim();
+  if (apiKey) {
+    try {
+      const response = await fetch(getGeminiEndpoint(apiKey), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: "Rewrite this message to sound warm, playful, and flirty while keeping its meaning. Output only the rewritten message:\n" + original }] }] })
+      });
+      const data = await response.json();
+      const rewritten = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (rewritten) {
+        input.value = rewritten;
+        return;
+      }
+    } catch (error) {
+      console.warn("Quick Chat rewrite failed.", error);
+    }
+  }
+  input.value = original + " 😘✨";
+}
+window.rewriteQuickChatFlirty = rewriteQuickChatFlirty;
+
 async function generateSweetIdea() {
   const btn = document.getElementById("sweetIdeaBtn"), box = document.getElementById("chatInputBox");
   btn.disabled = true; btn.textContent = "Thinking...";
@@ -149,7 +292,40 @@ function speakVoiceConfirmation(reply) {
 /* =========================================================
    12. TWO-PHONE INTERNET SYNC (PEERJS WEBRTC + HEARTBEAT)
    ========================================================= */
-const NetSync = { peer: null, conn: null, role: "solo", code: "", pingTimer: null, peerOpenTimer: null, connOpenTimer: null, loadingPeerJs: false, lastPong: 0, wantReconnect: false };
+const NetSync = { peer: null, conn: null, role: "solo", code: "", partnerSlot: "partner1", pingTimer: null, peerOpenTimer: null, connOpenTimer: null, reconnectTimer: null, reconnectAttempt: 0, loadingPeerJs: false, lastPong: 0, wantReconnect: false };
+function persistPeerSession() {
+  if (!NetSync.code || !["host", "guest"].includes(NetSync.role)) return;
+  const saved = { code: NetSync.code.trim().toUpperCase(), role: NetSync.role, partnerSlot: NetSync.partnerSlot };
+  try {
+    localStorage.setItem("afterHoursSavedRoom", JSON.stringify(saved));
+    sessionStorage.setItem("afterHoursSavedRoom", JSON.stringify(saved));
+  } catch (error) {
+    console.warn("Could not persist the sync room details.", error);
+  }
+}
+function clearPersistedPeerSession() {
+  try {
+    localStorage.removeItem("afterHoursSavedRoom");
+    sessionStorage.removeItem("afterHoursSavedRoom");
+  } catch (error) {
+    console.warn("Could not clear the saved sync room.", error);
+  }
+}
+function getPersistedPeerSession() {
+  try {
+    const raw = localStorage.getItem("afterHoursSavedRoom") || sessionStorage.getItem("afterHoursSavedRoom");
+    const saved = raw ? JSON.parse(raw) : null;
+    if (!saved || !/^[A-Z0-9]{4}$/.test(String(saved.code || "").trim().toUpperCase()) || !["host", "guest"].includes(saved.role)) return null;
+    return {
+      code: String(saved.code).trim().toUpperCase(),
+      role: saved.role,
+      partnerSlot: saved.partnerSlot === "partner2" || saved.role === "guest" ? "partner2" : "partner1"
+    };
+  } catch (error) {
+    console.warn("Could not read the saved sync room.", error);
+    return null;
+  }
+}
 function mergeCharacterStudioState(localState, incomingState, incomingNames) {
   const merged = Object.assign({}, localState || {});
   ["p1", "p2"].forEach(slot => {
@@ -200,29 +376,43 @@ function clearNetTimeout(name) {
   }
 }
 function updateNetHudBadges(label, canRetry) {
-  const s1 = document.getElementById("netStatusText"); if (s1) s1.textContent = label;
-  const s2 = document.getElementById("netSyncBtn"); if (s2) s2.textContent = label.indexOf("Connected") === 0 ? ("🌐 2-Phone: Live (" + NetSync.code + ")") : label.indexOf("Room") === 0 ? ("🌐 Hosting: " + NetSync.code) : "🌐 2-Phone: Solo";
-  const s3 = document.getElementById("homeNetPill"); if (s3) s3.textContent = label.indexOf("Connected") === 0 ? ("🟢 Live " + NetSync.code) : (label.indexOf("Room") === 0 ? ("🟡 Host " + NetSync.code) : "🌐 Sync");
+  const isRelayStatus = label.indexOf("Live (") === 0 || label.indexOf("Partner Online (") === 0;
+  const statusLabel = NetSync.wantReconnect && NetSync.code && (!NetSync.conn || !NetSync.conn.open) && isRelayStatus
+    ? "Reconnecting to Room " + NetSync.code + " (relay active)..."
+    : label;
+  const s1 = document.getElementById("netStatusText"); if (s1) s1.textContent = statusLabel;
+  const reconnecting = statusLabel.indexOf("Reconnecting") !== -1;
+  const s2 = document.getElementById("netSyncBtn"); if (s2) s2.textContent = statusLabel.indexOf("Connected") === 0 ? ("🌐 2-Phone: Live (" + NetSync.code + ")") : reconnecting ? ("🔄 Reconnecting: " + NetSync.code) : statusLabel.indexOf("Room") === 0 ? ("🌐 Hosting: " + NetSync.code) : "🌐 2-Phone: Solo";
+  const s3 = document.getElementById("homeNetPill"); if (s3) s3.textContent = statusLabel.indexOf("Connected") === 0 ? ("🟢 Live " + NetSync.code) : reconnecting ? ("🔄 Reconnecting " + NetSync.code) : (statusLabel.indexOf("Room") === 0 ? ("🟡 Host " + NetSync.code) : "🌐 Sync");
   const retryButton = document.getElementById("netRetryBtn");
   if (retryButton) retryButton.style.display = canRetry ? "inline-block" : "none";
 }
 function reportPeerError(label, error) {
   const detail = error && (error.type || error.message) ? (error.type || error.message) : "unknown error";
-  updateNetHudBadges(label + " (" + detail + "). Check your connection and retry.", true);
-  if (typeof showToastBanner === "function") showToastBanner("🌐 Sync connection failed", detail);
+  if (NetSync.wantReconnect) {
+    updateNetHudBadges("Reconnecting to Room " + NetSync.code + " (" + detail + ")...", true);
+    scheduleNetReconnect();
+  } else {
+    updateNetHudBadges(label + " (" + detail + "). Check your connection and retry.", true);
+    if (typeof showToastBanner === "function") showToastBanner("🌐 Sync connection failed", detail);
+  }
 }
 function startPeerOpenTimeout(peer) {
   clearNetTimeout("peerOpenTimer");
   NetSync.peerOpenTimer = setTimeout(() => {
     if (NetSync.peer !== peer || peer.open) return;
-    updateNetHudBadges("PeerJS signaling timed out. Check your connection and retry.", true);
+    updateNetHudBadges("Reconnecting to Room " + NetSync.code + " — signaling timed out...", true);
+    scheduleNetReconnect();
   }, 15000);
 }
 function startConnectionOpenTimeout(conn) {
   clearNetTimeout("connOpenTimer");
   NetSync.connOpenTimer = setTimeout(() => {
     if (NetSync.conn !== conn || conn.open) return;
-    updateNetHudBadges("Room connection timed out. Check the room code and retry.", true);
+    try { conn.close(); } catch (error) {}
+    NetSync.conn = null;
+    updateNetHudBadges("Reconnecting to Room " + NetSync.code + " — connection timed out...", true);
+    scheduleNetReconnect();
   }, 15000);
 }
 function startNetHeartbeat() {
@@ -231,10 +421,21 @@ function startNetHeartbeat() {
   NetSync.pingTimer = setInterval(() => {
     if (NetSync.conn && NetSync.conn.open) {
       sendNetPacket({ type: "PING", ts: Date.now() });
-    } else if (NetSync.wantReconnect && NetSync.code && !document.hidden) {
-      attemptNetReconnect();
+    } else if (NetSync.wantReconnect && NetSync.code && !document.hidden &&
+        (NetSync.role !== "host" || !NetSync.peer || NetSync.peer.destroyed || !NetSync.peer.open)) {
+      scheduleNetReconnect();
     }
   }, 5000);
+}
+function scheduleNetReconnect() {
+  if (!NetSync.code || !NetSync.wantReconnect || NetSync.reconnectTimer || (NetSync.conn && NetSync.conn.open)) return;
+  const delay = Math.min(30000, 1000 * Math.pow(2, NetSync.reconnectAttempt));
+  NetSync.reconnectAttempt = Math.min(NetSync.reconnectAttempt + 1, 5);
+  updateNetHudBadges("Reconnecting to Room " + NetSync.code + "...", true);
+  NetSync.reconnectTimer = setTimeout(() => {
+    NetSync.reconnectTimer = null;
+    if (!document.hidden) attemptNetReconnect();
+  }, delay);
 }
 function attemptNetReconnect() {
   if (!NetSync.code || !NetSync.wantReconnect) return;
@@ -253,23 +454,32 @@ function attemptNetReconnect() {
   }
   if (NetSync.role === "guest") {
     try {
-      if (!NetSync.peer || NetSync.peer.destroyed) {
+      if (!NetSync.peer || NetSync.peer.destroyed || !NetSync.peer.open) {
+        if (NetSync.peer) try { NetSync.peer.destroy(); } catch (error) {}
+        NetSync.peer = null;
         openGuestPeerWithCode(NetSync.code);
       } else {
         const c = NetSync.peer.connect("afterhours-" + NetSync.code, { reliable: true });
         bindNetConnection(c);
       }
-      updateNetHudBadges("Reconnecting (" + NetSync.code + ")...");
+      updateNetHudBadges("Reconnecting to Room " + NetSync.code + "...", true);
     } catch (error) {
       reportPeerError("Could not reconnect to Room " + NetSync.code, error);
     }
-  } else if (NetSync.role === "host" && (!NetSync.peer || NetSync.peer.destroyed)) {
-    openHostPeerWithCode(NetSync.code);
+  } else if (NetSync.role === "host") {
+    if (!NetSync.peer || NetSync.peer.destroyed || !NetSync.peer.open) {
+      if (NetSync.peer) try { NetSync.peer.destroy(); } catch (error) {}
+      NetSync.peer = null;
+      openHostPeerWithCode(NetSync.code);
+    }
   }
 }
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && NetSync.wantReconnect && NetSync.code) {
-    if (!NetSync.conn || !NetSync.conn.open) attemptNetReconnect();
+    if (!NetSync.conn || !NetSync.conn.open) {
+      clearNetTimeout("reconnectTimer");
+      attemptNetReconnect();
+    }
     else sendNetPacket({ type: "PING", ts: Date.now() });
   }
 });
@@ -278,6 +488,8 @@ function bindNetConnection(conn) {
   startConnectionOpenTimeout(conn);
   conn.on("open", () => {
     clearNetTimeout("connOpenTimer");
+    clearNetTimeout("reconnectTimer");
+    NetSync.reconnectAttempt = 0;
     NetSync.wantReconnect = true;
     NetSync.lastPong = Date.now();
     updateNetHudBadges("Connected (" + NetSync.role.toUpperCase() + " • Room " + NetSync.code + ")", false);
@@ -343,13 +555,21 @@ function bindNetConnection(conn) {
     if (pkt.type === "GAME_RESTART") {
       if (typeof restartActiveBoard === "function") restartActiveBoard(false);
     }
+    if (pkt.type === "LIFE_ROUTE_CHOICE" && (pkt.slot === "p1" || pkt.slot === "p2") &&
+        Number.isInteger(Number(pkt.lap)) && [5, 12].includes(Number(pkt.tile)) &&
+        (pkt.choice === "left" || pkt.choice === "right") && typeof game !== "undefined") {
+      if (!game.routeChoices) game.routeChoices = { p1: {}, p2: {} };
+      if (!game.routeChoices[pkt.slot]) game.routeChoices[pkt.slot] = {};
+      game.routeChoices[pkt.slot][Number(pkt.lap) + ":" + Number(pkt.tile)] = pkt.choice;
+    }
     if (pkt.type === "PET_ACTION" && pkt.action) {
       if (window.Home3D && Home3D.triggerPetEffect) Home3D.triggerPetEffect(pkt.action, false);
     }
   });
   conn.on("close", () => {
     clearNetTimeout("connOpenTimer");
-    updateNetHudBadges(NetSync.wantReconnect ? "Disconnected — Reconnecting..." : "Disconnected", NetSync.wantReconnect);
+    if (NetSync.wantReconnect) scheduleNetReconnect();
+    else updateNetHudBadges("Disconnected", false);
   });
   conn.on("error", error => {
     clearNetTimeout("connOpenTimer");
@@ -377,8 +597,10 @@ function getWebRtcIceConfig() {
 }
 
 function openHostPeerWithCode(code) {
-  try { localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code: String(code).trim().toUpperCase(), role: "host" })); if (window.connectRelayRoom) window.connectRelayRoom(code); } catch(e) {}
-  NetSync.role = "host"; NetSync.code = code; NetSync.wantReconnect = true;
+  NetSync.role = "host"; NetSync.code = String(code).trim().toUpperCase(); NetSync.partnerSlot = "partner1";
+  persistPeerSession();
+  if (window.connectRelayRoom) window.connectRelayRoom(code);
+  NetSync.wantReconnect = true;
   const codeDisplay = document.getElementById("hostCodeDisplay");
   if (codeDisplay) codeDisplay.textContent = code;
   updateNetHudBadges("Opening Room " + code + "...");
@@ -407,7 +629,9 @@ function hostTwoPhoneRoom() {
   const code = Math.random().toString(36).substring(2, 6).toUpperCase();
   NetSync.role = "host";
   NetSync.code = code;
+  NetSync.partnerSlot = "partner1";
   NetSync.wantReconnect = true;
+  persistPeerSession();
   const codeDisplay = document.getElementById("hostCodeDisplay");
   if (codeDisplay) codeDisplay.textContent = code;
   updateNetHudBadges("Loading PeerJS to open Room " + code + "...");
@@ -423,13 +647,9 @@ function joinTwoPhoneRoom() {
   const code = codeInput ? codeInput.value.trim().toUpperCase() : "";
   if (code.length !== 4) return alert("Enter the 4-letter Room Code shown on Phone 1.");
   disconnectTwoPhone();
-  NetSync.role = "guest"; NetSync.code = code; NetSync.wantReconnect = true;
-  try {
-    localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code, role: "guest" }));
-    if (window.connectRelayRoom) window.connectRelayRoom(code);
-  } catch (error) {
-    console.warn("Could not persist the sync room code.", error);
-  }
+  NetSync.role = "guest"; NetSync.code = code; NetSync.partnerSlot = "partner2"; NetSync.wantReconnect = true;
+  persistPeerSession();
+  if (window.connectRelayRoom) window.connectRelayRoom(code);
   updateNetHudBadges("Loading PeerJS to join Room " + code + "...");
   window.ensurePeerJs().then(() => {
     openGuestPeerWithCode(code);
@@ -439,7 +659,9 @@ function joinTwoPhoneRoom() {
 }
 function openGuestPeerWithCode(code) {
   NetSync.role = "guest";
-  NetSync.code = code;
+  NetSync.code = String(code).trim().toUpperCase();
+  NetSync.partnerSlot = "partner2";
+  persistPeerSession();
   NetSync.wantReconnect = true;
   updateNetHudBadges("Connecting to Room " + code + "...");
   try {
@@ -472,11 +694,14 @@ function retryTwoPhoneConnection() {
   }
   clearNetTimeout("peerOpenTimer");
   clearNetTimeout("connOpenTimer");
+  clearNetTimeout("reconnectTimer");
   if (NetSync.conn) try { NetSync.conn.close(); } catch (error) {}
   NetSync.conn = null;
   if (NetSync.peer) try { NetSync.peer.destroy(); } catch (error) {}
   NetSync.peer = null;
   NetSync.wantReconnect = true;
+  NetSync.reconnectAttempt = 0;
+  persistPeerSession();
   updateNetHudBadges("Retrying Room " + code + "...");
   window.ensurePeerJs().then(() => {
     if (role === "host") openHostPeerWithCode(code);
@@ -489,13 +714,43 @@ function disconnectTwoPhone() {
   NetSync.wantReconnect = false;
   clearNetTimeout("peerOpenTimer");
   clearNetTimeout("connOpenTimer");
+  clearNetTimeout("reconnectTimer");
   if (NetSync.pingTimer) { clearInterval(NetSync.pingTimer); NetSync.pingTimer = null; }
   if (NetSync.conn) try { NetSync.conn.close(); } catch (e) {}
   NetSync.conn = null;
   if (NetSync.peer) try { NetSync.peer.destroy(); } catch (e) {}
-  NetSync.peer = null; NetSync.role = "solo"; NetSync.code = "";
+  NetSync.peer = null; NetSync.role = "solo"; NetSync.code = ""; NetSync.partnerSlot = "partner1"; NetSync.reconnectAttempt = 0;
+  clearPersistedPeerSession();
+  if (window.RelaySync) {
+    window.RelaySync.roomCode = "";
+    if (window.RelaySync.client) {
+      try { window.RelaySync.client.end(true); } catch (error) {}
+      window.RelaySync.client = null;
+      window.RelaySync.connected = false;
+      window.RelaySync.connecting = false;
+    }
+  }
   updateNetHudBadges("Disconnected", false);
 }
+
+function restoreSavedPeerSession() {
+  const saved = getPersistedPeerSession();
+  if (!saved) return;
+  NetSync.role = saved.role;
+  NetSync.code = saved.code;
+  NetSync.partnerSlot = saved.partnerSlot;
+  NetSync.wantReconnect = true;
+  updateNetHudBadges("Reconnecting to Room " + saved.code + "...", true);
+  window.ensurePeerJs().then(() => {
+    if (!NetSync.wantReconnect || NetSync.code !== saved.code) return;
+    if (NetSync.role === "host") openHostPeerWithCode(saved.code);
+    else openGuestPeerWithCode(saved.code);
+  }).catch(error => {
+    reportPeerError("PeerJS could not be loaded", error);
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restoreSavedPeerSession);
+else setTimeout(restoreSavedPeerSession, 0);
 
 /* =========================================================
    13. 9-CATEGORY DECK ENGINE, LOCAL/CLOUD AI BATCH GENERATOR

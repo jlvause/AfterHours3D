@@ -91,7 +91,12 @@
     if (!clean) return;
     RelaySync.roomCode = clean;
     try {
-      localStorage.setItem("afterHoursSavedRoom", JSON.stringify({ code: clean, role: role || "host" }));
+      const savedRole = role || "host";
+      const partnerSlot = (typeof NetSync !== "undefined" && NetSync.partnerSlot) ||
+        (savedRole === "guest" ? "partner2" : "partner1");
+      const saved = { code: clean, role: savedRole, partnerSlot };
+      localStorage.setItem("afterHoursSavedRoom", JSON.stringify(saved));
+      sessionStorage.setItem("afterHoursSavedRoom", JSON.stringify(saved));
     } catch (e) {}
   }
 
