@@ -508,35 +508,68 @@
   }
 
   window.completeRomanticMonopolyCard = completeCard;
-  originalInit = Engine3D.init;
-  Engine3D.init = function () {
-    if (game.mode !== "monopoly") {
-      const panel = document.getElementById("boardControlsPanel");
-      if (panel) panel.style.display = "none";
-      return originalInit.apply(this, arguments);
-    }
-    renderPanel();
-    if (window.THREE_READY) renderMonopoly3D();
-    else renderMonopolyFallback();
-  };
+  function installMonopolyEngineOverride() {
+    const engine3D = window.Engine3D;
+    if (!engine3D) return;
+    if (engine3D.init && engine3D.init.romanticMonopolyOverride) return;
+    originalInit = engine3D.init;
+    const monopolyInit = function () {
+      if (game.mode !== "monopoly") {
+        const panel = document.getElementById("boardControlsPanel");
+        if (panel) panel.style.display = "none";
+        return originalInit.apply(this, arguments);
+      }
+      renderPanel();
+      if (window.THREE_READY) renderMonopoly3D();
+      else renderMonopolyFallback();
+    };
+    monopolyInit.romanticMonopolyOverride = true;
+    engine3D.init = monopolyInit;
+  }
+  if (window.Engine3D) installMonopolyEngineOverride();
+  else document.addEventListener("DOMContentLoaded", installMonopolyEngineOverride, { once: true });
 
-  originalLaunchBoard = launchBoard;
-  window.launchBoard = function (mode) {
-    if (mode === "monopoly") resetMonopolyState();
-    if (!window.THREE_READY && typeof loadDependencies === "function") {
-      const launchContext = this;
-      const launchArguments = arguments;
-      loadDependencies(() => originalLaunchBoard.apply(launchContext, launchArguments));
+  let launchBoardWait = null;
+  function installLaunchBoardOverride() {
+    if (typeof window.launchBoard !== "function") {
+      if (launchBoardWait === null) launchBoardWait = window.setInterval(installLaunchBoardOverride, 50);
       return;
     }
-    return originalLaunchBoard.apply(this, arguments);
-  };
+    if (launchBoardWait !== null) {
+      window.clearInterval(launchBoardWait);
+      launchBoardWait = null;
+    }
+    originalLaunchBoard = window.launchBoard;
+    window.launchBoard = function (mode) {
+      if (mode === "monopoly") resetMonopolyState();
+      if (!window.THREE_READY && typeof loadDependencies === "function") {
+        const launchContext = this;
+        const launchArguments = arguments;
+        loadDependencies(() => originalLaunchBoard.apply(launchContext, launchArguments));
+        return;
+      }
+      return originalLaunchBoard.apply(this, arguments);
+    };
+  }
+  installLaunchBoardOverride();
 
-  originalRestart = restartActiveBoard;
-  window.restartActiveBoard = function () {
-    if (game.mode === "monopoly") resetMonopolyState();
-    return originalRestart.apply(this, arguments);
-  };
+  let restartBoardWait = null;
+  function installRestartBoardOverride() {
+    if (typeof window.restartActiveBoard !== "function") {
+      if (restartBoardWait === null) restartBoardWait = window.setInterval(installRestartBoardOverride, 50);
+      return;
+    }
+    if (restartBoardWait !== null) {
+      window.clearInterval(restartBoardWait);
+      restartBoardWait = null;
+    }
+    originalRestart = window.restartActiveBoard;
+    window.restartActiveBoard = function () {
+      if (game.mode === "monopoly") resetMonopolyState();
+      return originalRestart.apply(this, arguments);
+    };
+  }
+  installRestartBoardOverride();
 
   const originalPrimaryAction = handlePrimaryAction;
   window.handlePrimaryAction = function () {

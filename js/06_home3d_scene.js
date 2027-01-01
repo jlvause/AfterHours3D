@@ -1,3 +1,5 @@
+var Engine3D = window.Engine3D = window.Engine3D || {};
+
 function addSingleCard() {
   const title = document.getElementById("newTitle").value.trim(), prompt = document.getElementById("newPrompt").value.trim();
   if (!title || !prompt) return;
@@ -425,7 +427,7 @@ function replaceFallbackBoardCanvas(canvas) {
   return replacement;
 }
 
-var Engine3D = window.Engine3D = {
+Object.assign(Engine3D, {
   cam: { yaw: 0, pitch: 0.68, zoom: 1.0 }, driverCam: false, driverSteer: 0, driverLane: 0, driverControlsBound: false, petMesh: null,
   scene: null, camera: null, renderer: null, boardGroup: null,
   carMeshes: { p1: null, p2: null }, tileMarkers: [], wheelieTimer: { p1: 0, p2: 0 }, orbitBound: false,
@@ -525,8 +527,8 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
         ctx.fillStyle = "#140811"; ctx.fillRect(0, 0, c.width, c.height);
         if (Preloaded2DImages.life_board) ctx.drawImage(Preloaded2DImages.life_board, c.width / 2 - 170, 25, 340, 340);
         else { ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 4; ctx.strokeRect(c.width / 2 - 160, 40, 320, 320); }
-        const p1Img = Preloaded2DImages[appData.equippedCars?.p1] || Preloaded2DImages.car_default;
-        const p2Img = Preloaded2DImages[appData.equippedCars?.p2] || Preloaded2DImages.car_default;
+        const p1Img = Preloaded2DImages[window.appData?.equippedCars?.p1] || Preloaded2DImages.car_default;
+        const p2Img = Preloaded2DImages[window.appData?.equippedCars?.p2] || Preloaded2DImages.car_default;
         const p1X = c.width / 2 - 110 + ((game.p1.pos % 8) * 26), p2X = c.width / 2 - 110 + ((game.p2.pos % 8) * 26);
         if (p1Img) ctx.drawImage(p1Img, p1X, 140, 56, 56); else { ctx.fillStyle = "#fb7185"; ctx.beginPath(); ctx.arc(p1X + 20, 165, 16, 0, Math.PI * 2); ctx.fill(); }
         if (p2Img) ctx.drawImage(p2Img, p2X, 215, 56, 56); else { ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(p2X + 20, 240, 16, 0, Math.PI * 2); ctx.fill(); }
@@ -545,8 +547,8 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     this.bindDriverControls();
     this.scene = new THREE.Scene();
 
-    const wId = appData.weatherState?.active || "clear";
-    const tId = appData.weatherState?.theme || (wId === "blossom" ? "blossom" : (wId === "snow" ? "snow" : "forest"));
+    const wId = window.appData?.weatherState?.active || "clear";
+    const tId = window.appData?.weatherState?.theme || (wId === "blossom" ? "blossom" : (wId === "snow" ? "snow" : "forest"));
     const wSpec = WEATHER_CATALOG.find(x => x.id === wId) || { id: wId, sky: wId === "night" ? 0x070a1c : (wId === "blossom" ? 0xfce7f3 : 0x1a0b1e), fog: wId === "night" ? 0x090e26 : (wId === "blossom" ? 0xfbcfe8 : 0x241022), particle: wId === "blossom" ? "petal" : (wId === "snow" ? "snow" : (wId === "rain" ? "rain" : null)) };
     this.scene.background = new THREE.Color(wSpec.sky);
     this.scene.fog = new THREE.FogExp2(wSpec.fog, wId === "blossom" ? 0.015 : 0.02);
@@ -557,7 +559,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     const texLoader = new THREE.TextureLoader();
     const skyFolder = wId === "night" ? "textures/sky/night" : "textures/sky/day";
     const skyPool = (window.ASSET_MAP?.textures || []).filter(t => t.category === skyFolder);
-    const chosenSky = (appData.weatherState?.skyPath && appData.weatherState.skyPath !== "sky_01") ? appData.weatherState.skyPath : (skyPool.length ? skyPool[0].path : "sky_01");
+    const chosenSky = (window.appData?.weatherState?.skyPath && window.appData.weatherState.skyPath !== "sky_01") ? window.appData.weatherState.skyPath : (skyPool.length ? skyPool[0].path : "sky_01");
     if (chosenSky && chosenSky !== "sky_01") {
       texLoader.load("./" + chosenSky, tex => {
         const dome = new THREE.Mesh(new THREE.SphereGeometry(95, 24, 16), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false }));
@@ -586,7 +588,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     for (let i = 0; i < posAttr.count; i++) posAttr.setY(i, getHillHeight(posAttr.getX(i), posAttr.getZ(i)));
     terrainGeo.computeVertexNormals();
     const isBlossom = (tId === "blossom" || wId === "blossom");
-    const terrainColor = game.mode === "battleship" ? 0x0c4a6e : (isBlossom ? 0xf9a8d4 : (appData.carMods?.carbonTable ? 0x1e293b : 0x3b162e));
+    const terrainColor = game.mode === "battleship" ? 0x0c4a6e : (isBlossom ? 0xf9a8d4 : (window.appData?.carMods?.carbonTable ? 0x1e293b : 0x3b162e));
     const terrainMat = new THREE.MeshStandardMaterial({ color: terrainColor, roughness: 0.78, metalness: 0.12 });
     const themeCat = tId === "blossom" ? "textures/terrain/leaves" : ("textures/terrain/" + tId);
     const tList = (window.ASSET_MAP?.textures || []).filter(t => t.category === themeCat && /diff|color|base/i.test(t.path));
@@ -772,9 +774,9 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     }
 
     const spawnPlayerToken = (pk, zOff) => {
-      const mods = appData.carMods?.[pk] || { body: pk === "p1" ? "#fb7185" : "#38bdf8", trim: "#ffffff" };
-      const bMods = appData.boardTokenMods?.[pk] || {};
-      const sys = appData.carPowerSystem?.[pk] || {};
+      const mods = window.appData?.carMods?.[pk] || { body: pk === "p1" ? "#fb7185" : "#38bdf8", trim: "#ffffff" };
+      const bMods = window.appData?.boardTokenMods?.[pk] || {};
+      const sys = window.appData?.carPowerSystem?.[pk] || {};
       const bodyHex = new THREE.Color(mods.body).getHex(), trimHex = new THREE.Color(mods.trim).getHex();
       const holder = new THREE.Group(); holder.position.set(-4, 0.45, zOff);
 
@@ -801,9 +803,9 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
         this.boardGroup.add(holder); this.carMeshes[pk] = holder; return;
       }
 
-      const eqCarId = appData.equippedCars?.[pk] || "car_default";
+      const eqCarId = window.appData?.equippedCars?.[pk] || "car_default";
       const specialSpec = SPECIAL_FLEET_CATALOG.find(x => x.carId === eqCarId);
-      const activeSkinId = appData.equippedSkins?.[pk]?.[eqCarId];
+      const activeSkinId = window.appData?.equippedSkins?.[pk]?.[eqCarId];
       const skinObj = (VEHICLE_SKINS_MAP[eqCarId] || []).find(s => s.skinId === activeSkinId);
 
       const fallbackGroup = new THREE.Group(); fallbackGroup.name = "placeholderCar";
@@ -879,8 +881,8 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
 
     // Optional Pet walking beside the active player on the track
     this.petMesh = null;
-    if (appData.walkPetOnBoard && Array.isArray(appData.pets) && appData.pets.length) {
-      const activePet = appData.pets[0];
+    if (window.appData?.walkPetOnBoard && Array.isArray(window.appData.pets) && window.appData.pets.length) {
+      const activePet = window.appData.pets[0];
       const petHolder = new THREE.Group();
       const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), new THREE.MeshStandardMaterial({ color: activePet.species === "cat" ? 0xf59e0b : 0xb45309 }));
       body.position.y = 0.24; petHolder.add(body);
@@ -901,7 +903,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
       this.driverLane += (this.driverSteer - this.driverLane) * 0.14;
       ["p1", "p2"].forEach((pk, idx) => {
         const car = this.carMeshes[pk]; if (!car) return;
-        const hasBooster = appData.carMods?.[pk]?.booster;
+        const hasBooster = window.appData?.carMods?.[pk]?.booster;
         const hoverLift = hasBooster ? (0.95 + Math.sin(Date.now() * 0.006 + idx) * 0.14) : 0;
         const absolutePosition = game[pk].pos;
         const trackIndex = ((absolutePosition % 16) + 16) % 16;
@@ -966,7 +968,7 @@ anim = () => { life++; puff.position.y += 0.035; puff.rotation.y += 0.08; puff.m
     };
     loop();
   }
-};
+});
 
 /* =========================================================
    15. PWA INSTALL PROMPT, SERVICE WORKER & HYDRATE ALL UI

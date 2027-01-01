@@ -83,7 +83,7 @@ let dependenciesLoading = null;
 /* =========================================================
    1. UNIFIED STATE, LOVE COINS, ZERO-GUILT STREAK & ASSETS
    ========================================================= */
-var appData = JSON.parse(localStorage.getItem("afterHoursSuiteV2")) || {
+let _appData = JSON.parse(localStorage.getItem("afterHoursSuiteV2")) || {
   coins: 50, weeklyDone: 3, weeklyGoal: 4, freezeShields: 2,
   houseState: {
     activePartner: "p1",
@@ -164,11 +164,12 @@ var appData = JSON.parse(localStorage.getItem("afterHoursSuiteV2")) || {
   }
 };
 
-if (Object.getOwnPropertyDescriptor(window, "appData").configurable) {
+const appDataDescriptor = Object.getOwnPropertyDescriptor(window, "appData");
+if (!appDataDescriptor || appDataDescriptor.configurable) {
   Object.defineProperty(window, "appData", {
     configurable: true,
-    get: () => appData,
-    set: value => { appData = value; }
+    get: () => _appData,
+    set: value => { _appData = value; }
   });
 }
 
@@ -256,11 +257,15 @@ function evaluateAll204Trophies() {
   });
   if (appData.trophies.length >= 15 && !appData.carMods?.hoodTrophy) {
     appData.carMods.hoodTrophy = true;
-    showToastBanner("🏆 15-Trophy Reward!", "Unlocked 3D Golden Hood Trophy Ornament!");
+    if (typeof showToastBanner === "function") {
+      showToastBanner("🏆 15-Trophy Reward!", "Unlocked 3D Golden Hood Trophy Ornament!");
+    }
   }
   if (newly.length) {
     playTone(960, 0.24);
-    showToastBanner("🏆 Trophy Unlocked: " + newly[0].title, "+" + newly.reduce((a, b) => a + b.reward, 0) + " Love Coins!");
+    if (typeof showToastBanner === "function") {
+      showToastBanner("🏆 Trophy Unlocked: " + newly[0].title, "+" + newly.reduce((a, b) => a + b.reward, 0) + " Love Coins!");
+    }
     renderTrophyCase();
   }
 }

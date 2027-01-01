@@ -31,14 +31,22 @@ window.toggleQuickChatDock = toggleQuickChatDock;
 
 function renderQuickChatLog() {
   const log = document.getElementById("quickChatLog");
-  if (!log || !Array.isArray(chatHistory)) return;
-  log.innerHTML = chatHistory.slice(-30).map(message =>
+  const history = getQuickChatHistory();
+  if (!log) return;
+  log.innerHTML = history.slice(-30).map(message =>
     '<div class="qchat-msg ' + (message.sender === "p2" ? "p2" : "") + '"><strong>' +
     escapeHtml(message.name || "Partner") + ':</strong> ' + escapeHtml(message.text || "") + "</div>"
   ).join("");
   log.scrollTop = log.scrollHeight;
 }
 window.renderQuickChatLog = renderQuickChatLog;
+
+function getQuickChatHistory() {
+  const history = Array.isArray(window.chatHistory) ? window.chatHistory : (Array.isArray(chatHistory) ? chatHistory : []);
+  if (chatHistory !== history) chatHistory = history;
+  if (window.chatHistory !== history) window.chatHistory = history;
+  return history;
+}
 
 function setupQuickChatDock() {
   const dock = document.getElementById("quickChatDock");
@@ -111,7 +119,10 @@ function sendQuickChatMessage(openShareSheet) {
   const slot = typeof NetSync !== "undefined" && NetSync.partnerSlot === "partner2" ? "p2" : "p1";
   const senderName = slot === "p1" ? appData.p1Name : appData.p2Name;
   input.value = "";
+  getQuickChatHistory();
   pushSystemChatMessage(slot, senderName, text, "", "chat");
+  getQuickChatHistory();
+  renderQuickChatLog();
   if (!openShareSheet) return;
   if (navigator.share) {
     try {
@@ -521,8 +532,11 @@ function bindNetConnection(conn) {
     }
     if (handleAvatarNetPacket(pkt)) return;
     if (pkt.type === "CHAT" && pkt.payload) {
-      chatHistory.push(pkt.payload);
-      localStorage.setItem("afterHoursChat", JSON.stringify(chatHistory));
+      const history = getQuickChatHistory();
+      history.push(pkt.payload);
+      window.chatHistory = history;
+      localStorage.setItem("afterHoursChat", JSON.stringify(history));
+      renderQuickChatLog();
       if (typeof renderChatMessages === "function") renderChatMessages();
       if (typeof triggerMessageNotification === "function") triggerMessageNotification(pkt.payload.name || "Partner", pkt.payload.text || "", "chat");
     }

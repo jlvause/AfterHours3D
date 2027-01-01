@@ -230,6 +230,24 @@ const DECAL_CATALOG = [
   { id: "crown_crest", name: "🏆 Championship Crest Stripe", cost: 40 }
 ];
 
+function buildCarDecalTexture(bodyHexStr, trimHexStr, decalId) {
+  const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = bodyHexStr || "#fb7185"; ctx.fillRect(0, 0, 256, 256);
+  ctx.fillStyle = trimHexStr || "#ffffff"; ctx.strokeStyle = trimHexStr || "#ffffff"; ctx.lineWidth = 8;
+  if (decalId === "racing_stripes") { ctx.fillRect(92, 0, 24, 256); ctx.fillRect(140, 0, 24, 256); }
+  else if (decalId === "checkered") { for (let y = 0; y < 256; y += 32) for (let x = 0; x < 256; x += 32) if (((x + y) / 32) % 2 === 0) ctx.fillRect(x, y, 32, 32); }
+  else if (["flames", "tribal", "shark_teeth"].includes(decalId)) { for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(0, i * 44); ctx.lineTo(140 + (i % 2) * 50, i * 44 + 18); ctx.lineTo(0, i * 44 + 36); ctx.fill(); } }
+  else if (["hearts", "roses", "cherry_blossom"].includes(decalId)) { ctx.font = "34px sans-serif"; for (let y = 36; y < 250; y += 64) for (let x = 24; x < 240; x += 64) ctx.fillText(decalId === "hearts" ? "♥" : (decalId === "roses" ? "❀" : "✿"), x, y); }
+  else if (["lightning", "circuit"].includes(decalId)) { for (let x = 32; x < 240; x += 56) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 22, 95); ctx.lineTo(x - 14, 140); ctx.lineTo(x + 18, 256); ctx.stroke(); } }
+  else if (["camo_urban", "leopard", "galaxy"].includes(decalId)) { for (let i = 0; i < 24; i++) { ctx.beginPath(); ctx.arc((i * 53) % 240 + 10, (i * 97) % 240 + 10, 14 + (i % 12), 0, Math.PI * 2); ctx.fill(); } }
+  else if (["carbon_weave", "cyber_grid", "diamonds"].includes(decalId)) { ctx.lineWidth = 4; for (let i = -256; i < 512; i += 28) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 256, 256); ctx.stroke(); ctx.beginPath(); ctx.moveTo(i + 256, 0); ctx.lineTo(i, 256); ctx.stroke(); } }
+  else if (["stars", "polka"].includes(decalId)) { for (let y = 28; y < 250; y += 52) for (let x = 28; x < 250; x += 52) { ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill(); } }
+  else if (["tiger", "zebra", "wings"].includes(decalId)) { for (let y = 16; y < 256; y += 34) { ctx.beginPath(); ctx.moveTo(0, y); ctx.quadraticCurveTo(128, y + 24, 256, y); ctx.stroke(); } }
+  else if (["rally_num", "crown_crest", "gold_leaf", "sunburst"].includes(decalId)) { ctx.beginPath(); ctx.arc(128, 128, 66, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = bodyHexStr || "#fb7185"; ctx.font = "bold 54px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(decalId === "rally_num" ? "01" : "★", 128, 130); }
+  return new THREE.CanvasTexture(canvas);
+}
+
 const EXTRA_WHEELS_CATALOG = [
   { id: "gold", name: "🛞 24K Gold Luxury Rims", cost: 35, r: 0.19, w: 0.14, col: 0xfbbf24, em: 0x78350f },
   { id: "monster", name: "🛞 Off-Road Monster Tires", cost: 35, r: 0.26, w: 0.20, col: 0x0f172a, em: 0x334155 },

@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  window.appData = window.appData || {};
+
   const TARGET_HEIGHT = 1.65;
   const PARTNER_POSITION = { p1: { x: -0.8, z: 1.55 }, p2: { x: 0.8, z: 1.55 } };
   const DRACO_DECODER_PATH = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/";
@@ -159,7 +161,7 @@
       if (!appData.characterStudio || typeof appData.characterStudio !== "object") {
         appData.characterStudio = {};
       }
-      const models = this.models;
+      const models = this.getSelectableCharacterModels();
       const findModel = pattern => models.find(model => pattern.test(model.path));
       const state = appData.characterStudio;
       state.p1 = state.p1 && typeof state.p1 === "object" ? state.p1 : {};
@@ -277,9 +279,25 @@
       this.closeStudioPreview();
     },
 
+    getSelectableCharacterModels() {
+      const selectableCategories = new Set(["avatar", "clothing_accessories", "pet_accessories", "props", "household_items"]);
+      const architecturalOrNonHandheld = /\b(?:walls?|wallpapers?|floors?|flooring|ceilings?|roofs?|doors?|doorframes?|windows?|windowshutters?|rooms?|houses?|stairs?|staircases?|terrain|buildings?|structures?|architecture|furniture|furnishings?|chairs?|desks?|tables?|sofas?|couches?|beds?|cabinets?|shelves|shelving|lockers?|vanity|brick|columns?|balconies|foundations?|beams?|atm|decals?|signposts?|acunits?|barrels?|bollards?|drains?|manholes?|manholecovers?|satellite dishes?|satellitedishes?|exterior borders?|exteriorborders?|crates?|chests?|support)\b/;
+      return this.models.filter(model => {
+        const category = String(model.category || "").replace(/^models\/?/i, "").toLowerCase();
+        if (category === "avatar") return true;
+        if (!selectableCategories.has(category)) return false;
+        const searchable = [model.name, model.file, model.path, category]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase()
+          .replace(/[_/.-]+/g, " ");
+        return !architecturalOrNonHandheld.test(searchable);
+      });
+    },
+
     populateModelSelects() {
       const modelsByCategory = new Map();
-      this.models.forEach(model => {
+      this.getSelectableCharacterModels().forEach(model => {
         const category = String(model.category || "models").replace(/^models\/?/, "") || "models";
         if (!modelsByCategory.has(category)) modelsByCategory.set(category, []);
         modelsByCategory.get(category).push(model);
@@ -477,7 +495,7 @@
       const path = select ? select.value : state[slot].model;
       const token = ++studio.token;
       this.clearStudioModel();
-      if (!this.models.some(model => model.path === path)) return;
+      if (!this.getSelectableCharacterModels().some(model => model.path === path)) return;
       this.loader.load("./" + path, gltf => {
         const model = gltf.scene;
         if (token !== studio.token || !studio.scene) {
@@ -1053,10 +1071,12 @@
 
     syncGarageCars() {
       if (!this.garageRoom) return;
+      const skinsMap = typeof VEHICLE_SKINS_MAP !== 'undefined' ? VEHICLE_SKINS_MAP : (window.VEHICLE_SKINS_MAP || {});
+      const manifest = typeof ASSET_MANIFEST !== 'undefined' ? ASSET_MANIFEST : (window.ASSET_MANIFEST || {});
       ["p1", "p2"].forEach((slot, index) => {
         const carId = appData.equippedCars && appData.equippedCars[slot] || "car_default";
         const skinId = appData.equippedSkins && appData.equippedSkins[slot] && appData.equippedSkins[slot][carId] || "";
-        const skin = (VEHICLE_SKINS_MAP[carId] || []).find(item => item.skinId === skinId);
+        const skin = (skinsMap[carId] || []).find(item => item.skinId === skinId);
         const mods = appData.carMods && appData.carMods[slot] || {};
         const signature = [carId, skinId, mods.body || ""].join("|");
         if (this.garageCarSignatures[slot] === signature) return;
@@ -1075,7 +1095,7 @@
         this.garageCarGroups[slot] = group;
         this.addGarageCarFallback(group, slot);
 
-        const asset = ASSET_MANIFEST[carId] || ASSET_MANIFEST.car_default;
+        const asset = manifest[carId] || manifest.car_default || {};
         const path = skin && skin.glb || asset.glb;
         const loader = this.loader || getGLTFLoader();
         if (!path || !loader) return;
